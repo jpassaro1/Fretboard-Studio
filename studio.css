@@ -223,3 +223,55 @@ body[data-stage=work][data-focus=true] #studio-work #keys,body[data-stage=work][
  .studio-worktop #studio-back{font-size:0;min-width:40px}.studio-worktop #studio-back::before{content:"‹";font-size:24px}
 }
 @media(orientation:landscape) and (max-height:540px){body[data-stage=work][data-focus=true] #studio-work .bar{top:49px}.studio-dialog{max-height:91dvh}}
+
+/* Studio 2.2: Settings belongs in persistent navigation, not the crowded masthead. */
+.wrap{padding-left:max(clamp(16px,4vw,40px),env(safe-area-inset-left));padding-right:max(clamp(16px,4vw,40px),env(safe-area-inset-right))}
+.studio-top{min-width:0;gap:8px;padding-top:max(14px,env(safe-area-inset-top))}
+.studio-mark{flex:1 1 auto;min-width:0}
+.studio-mark img{flex:none}
+.studio-word{min-width:0;overflow-wrap:anywhere}
+.studio-topright{flex:0 1 auto;min-width:0}
+.studio-topright .studio-iconbutton{flex:none}
+.studio-bottom{padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(safe-area-inset-right))}
+.studio-bottom>div{grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
+.studio-bottom button{min-width:0;padding-inline:0;min-height:48px}
+.studio-bottom button span{flex:none}
+.studio-focus-settings{display:none!important}
+body[data-stage=work][data-focus=true] .studio-focus-settings{display:inline-flex!important;align-items:center;justify-content:center;flex:none;min-width:44px;min-height:44px;font-size:21px;padding:0 6px;color:var(--brass)}
+body[data-stage=work][data-focus=true] .wrap{padding-left:max(clamp(10px,2vw,24px),env(safe-area-inset-left));padding-right:max(clamp(10px,2vw,24px),env(safe-area-inset-right))}
+body[data-stage=work][data-focus=true] .studio-worktop{top:env(safe-area-inset-top)}
+body[data-stage=work][data-focus=true] #studio-work .bar{top:calc(var(--studio-focus-toolbar,57px) + env(safe-area-inset-top))}
+.studio-worktop h2{min-width:0;overflow-wrap:anywhere}
+.studio-worksub{flex-wrap:wrap;column-gap:12px;row-gap:0}
+.studio-worksub #studio-fret-quick{color:var(--brass);text-align:center;min-height:44px}
+.studio-worksub #studio-work-goal{margin-left:auto}
+#studio-fret-section{background:#30251c;border:1px solid #795938!important;border-radius:12px;padding:14px!important;margin:12px 0 0}
+#studio-fret-section>span{font-weight:700;color:var(--ink)}
+#studio-fret-section #frets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#studio-fret-section #frets button{padding:0 7px;font-variant-numeric:tabular-nums;font-weight:700}
+#studio-fret-section #frets button[aria-pressed=true]{color:#21170f;border-color:#e8b768}
+#studio-fret-section .studio-fret-note{font-size:13px;margin:9px 0 0;color:var(--mute)}
+@media(max-width:700px){
+ .studio-topright .chip{min-width:44px;min-height:44px}
+ .studio-bottom button{font-size:clamp(10px,2.9vw,12px);min-height:57px}
+ .studio-bottom button span{font-size:22px}
+ .studio-bottom button:last-child{font-weight:700}
+ #studio-fret-section{grid-template-columns:1fr;gap:7px}
+ #studio-settings #set{padding:12px}
+ #studio-fret-section #frets button{min-height:44px}
+}
+@media(max-width:370px){
+ .studio-bottom{padding-left:max(3px,env(safe-area-inset-left));padding-right:max(3px,env(safe-area-inset-right))}
+ .studio-bottom>div{gap:1px}
+ .studio-bottom button{font-size:10px;letter-spacing:-.1px}
+ .studio-mark{gap:8px}
+ .studio-word{font-size:16px}
+ .studio-workactions{gap:3px}
+ body[data-stage=work][data-focus=true] .studio-worktop h2{font-size:18px}
+}
+@media(orientation:landscape) and (max-height:540px){
+ :root{--studio-nav:53px}
+ .studio-top{padding-top:max(7px,env(safe-area-inset-top))}
+ .studio-bottom button{min-height:44px;font-size:12px}
+ .studio-bottom button span{font-size:20px}
+}

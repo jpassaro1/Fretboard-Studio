@@ -21,3 +21,10 @@ Based on the original GitHub main commit 3bb051216bfcb04ac402bbf393a2215d9dcb30e
 ## GitHub Pages beta
 - Separately named installable PWA and independently namespaced local progress and cache so the original GitHub Pages trainer is not overwritten. Import an existing backup manually if desired.
 - Static assets and relative paths support hosting under a GitHub Pages repository subpath.
+
+## Studio 2.2 — accessible settings and fret range
+- Move Settings into the fixed bottom navigation on every regular screen, with an accessible settings button in Focus mode.
+- Make the 0–5, 0–7, 0–12 and 0–15 fret presets the first setting and show the active range on note-drill screens.
+- Honor the selected maximum for timed note-on-string exercises and the note drills in guided daily practice. The reference library, chord shapes, tabs and deliberate lesson positions remain available.
+- Improve narrow screen and landscape navigation, including safe-area padding and minimum tap sizes.
+- Preserve progress, instrument profiles and settings using the existing Studio beta local-storage keys.

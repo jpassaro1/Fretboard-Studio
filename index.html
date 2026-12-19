@@ -426,7 +426,7 @@ body.m-key #neckwrap,body.m-key #staff,body.m-key #hear,body.m-guide #neckwrap,b
 .gdcard>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.gdcard b{font:700 21px "Barlow Condensed",sans-serif}.gdcard small{color:var(--mute);font-size:12px}
 .gdcard p{margin:4px 0}.gdcard ul{margin:4px 0 8px;padding-left:20px;font-size:14px}.gdcard ul li{margin:2px 0}
 </style>
-<link rel="stylesheet" href="studio.css?v=34">
+<link rel="stylesheet" href="studio.css?v=35">
 </head>
 <body class="m-name" data-stage="studio">
 <div class="wrap">
@@ -434,7 +434,7 @@ body.m-key #neckwrap,body.m-key #staff,body.m-key #hear,body.m-guide #neckwrap,b
     <button class="studio-mark" data-studio-page="studio" aria-label="Fretboard Master home">
       <img src="icon-192.png" alt=""><span class="studio-word">Fretboard Master<small>Studio edition</small></span>
     </button>
-    <div class="studio-topright"><span class="instrument-label" id="studio-inst"></span><button class="chip" data-studio-page="settings" aria-label="Settings and backup">⚙ Settings</button></div>
+    <div class="studio-topright"><span class="instrument-label" id="studio-inst"></span></div>
   </div>
   <main id="studio-home" class="studio-screen" aria-label="Studio home">
     <div class="studio-hero">
@@ -680,8 +680,9 @@ body.m-key #neckwrap,body.m-key #staff,body.m-key #hear,body.m-guide #neckwrap,b
     <div class="studio-settings-help"><button class="chip" id="studio-settings-back">‹ Back</button> <button class="chip" data-studio-tool="guide">Open the complete guide</button></div>
   <details id="set" open>
     <summary>Practice settings</summary>
-    <div class="row"><span>Frets</span><div class="seg" id="frets">
-      <button data-max="5">0–5</button><button data-max="7">0–7</button><button data-max="12">0–12</button><button data-max="15">0–15</button></div></div>
+    <div class="row studio-fret-setting" id="studio-fret-section"><span>Practice fret range</span><div><div class="seg" id="frets" role="group" aria-label="Practice fret range">
+      <button data-max="5" aria-label="Frets 0 to 5, first five frets">0–5</button><button data-max="7" aria-label="Frets 0 to 7">0–7</button><button data-max="12" aria-label="Frets 0 to 12">0–12</button><button data-max="15" aria-label="Frets 0 to 15">0–15</button></div>
+      <p class="note studio-fret-note">0 is an open string. Select 0–5 to practice only the first five frets plus open strings. Reference maps and lessons may use other positions.</p></div></div>
     <div class="row"><span>Sheet music reader</span><div class="apibox"><p class="note">Paste an Anthropic API key to read photos of sheet music in My tabs. Get one at platform.claude.com and set a spending limit there. The key is stored only on this device and is never included in backups. Photos are sent to Anthropic to be read.</p>
       <div class="seg"><input type="password" id="apikey" placeholder="sk-ant-…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Anthropic API key"><button class="btn" id="apisave">Save key</button><button class="btn" id="apidel">Remove key</button></div><p class="tabcap"><span id="apistate"></span> <span id="apimsg" aria-live="polite"></span></p></div></div>
     <div class="row"><span>Instrument</span><div class="seg" id="inst"><button class="chip" data-inst="gtr">Guitar</button><button class="chip" data-inst="uke">Ukulele</button><button class="chip" data-inst="bari">Baritone uke</button></div></div>
@@ -701,7 +702,7 @@ body.m-key #neckwrap,body.m-key #staff,body.m-key #hear,body.m-guide #neckwrap,b
       <div id="bmsg" class="note" aria-live="polite"></div></div></div>
     <div class="row"><span>Progress</span><div><button class="btn warn" id="reset">Reset note mastery</button></div></div>
     <details class="studio-feature-notes"><summary>All feature notes</summary><p class="note">Lessons: a 6-level, 35-lesson guitar course. Each step opens the right tool, already set up. Compare: on Map → Scales &amp; arpeggios, add a second scale. Red notes are only in the first scale, blue only in the second, purple in both, with suggested pairs like major + minor pentatonic. Instrument: switch between guitar, ukulele (GCEA, high or low G, or D tuning) and baritone ukulele (DGBE). Guitar-only tools (solos, CAGED, triads, octave shortcuts, call and response) are hidden on ukulele. My tabs: write down riffs by tapping, playing, pasting tab or typing notes from sheet music, then play them back. Scale rules: the whole/half step pattern for every scale and the formula for every chord; the rule also shows above the neck when you pick a scale on the Map. Steps: learn how many half steps apart notes are on neighboring strings, to think about scales vertically. Key finder: paste a song's chords to get its key and the scales to learn. Keep screen awake (on by default) stops your phone from locking while the app is open. Guide: every tool explained; tap "? How this works" on any screen. Chords: changes in time, one-minute changes and strumming patterns. Games → Chord ear: name chord types by sound. Metronome: time signatures, subdivisions and tap tempo. Solos: loop chosen bars and speed up each pass. Tuner: auto, chromatic or one string at a time, with alternate tunings, reference tones and A4 calibration. Games: a 60-second challenge and call and response (the app plays a lick, you play it back). Map → Keys &amp; progressions: the chords in every key with common progressions to loop. Solos: ten original practice solos, easiest first, in any key, with tab, playback, slow-down and backing, plus ten real solos to learn next. Turn your phone sideways for a guitar-style neck; Low E on top shows it the way you see it while playing. Today: a guided 12-minute session that levels up as you improve. Tempo: metronome drills, on your guitar or in the app. Map also has triads and inversions, and backing tracks (drone, chord loop, 12-bar blues) to improvise over. Name it: a dot appears, you pick the note. Find it: you get a note and a string, you tap the fret. Read it: a note appears on the staff, you tap where it's played. Play it: play the note on your real guitar. With Start listening, the app hears it through the microphone (works in the installed iPhone app, not inside Claude). Without the mic, tap Show me to check yourself. Any spot with that exact pitch counts. Chords &amp; scales: name a chord or scale tone, then see every one of those tones on the neck. Explore shows any chord or scale as a map. Map: see your progress, every spot for the notes you pick (with a find-them-all game), any chord or scale across the neck or one position at a time, chords as tab in every position up the neck, and the five CAGED shapes with pentatonic or full-scale notes around them. Slow or wrong answers come up more often. Hear it first plays each note before you answer, to train your ear. The staff shows the real pitch on treble or bass clef. Guitar music is written an octave higher than it sounds, so switch the staff to Guitar to read it like guitar sheet music. On a keyboard, press A–G to answer and Enter for the next question.</p></details>
-    <p class="note">Studio edition 2.1 · based on version 27</p>
+    <p class="note">Studio edition 2.2 · based on version 27</p>
   </details>
   </main>
 </div>
@@ -711,9 +712,10 @@ body.m-key #neckwrap,body.m-key #staff,body.m-key #hear,body.m-guide #neckwrap,b
   <button data-studio-page="practice"><span aria-hidden="true">♫</span>Practice</button>
   <button data-studio-page="tools"><span aria-hidden="true">◉</span>Tools</button>
   <button data-studio-page="progress"><span aria-hidden="true">▥</span>Progress</button>
+  <button data-studio-page="settings" aria-label="Settings and backup"><span aria-hidden="true">⚙</span>Settings</button>
 </div></nav>
 
-<script src="studio-plus.js?v=34"></script>
+<script src="studio-plus.js?v=35"></script>
 <script>
 {
 const OPEN=[40,45,50,55,59,64], SN=['Low E','A','D','G','B','High E'], SL=['E','A','D','G','B','e'], TUNINGS=[];
@@ -1834,8 +1836,14 @@ const TSCH=makeSched(),F4ALL=[0,5,10,3,8,1,6,11,4,9,2,7],F4NAT=[0,5,11,4,9,2,7];
 let TP={beats:0,tgt:null,prev:null,n:0,hits:0,rn:0,rh:0,msg:'',onAt:0};
 const tpStrings=()=>{const all=[...OPEN.keys()],s=all.filter(i=>S.str[i]);return s.length?s:all};
 function tpTarget(b){
-  if(S.tp.task==='strings'){const ss=tpStrings(),ord=S.nat?F4NAT:F4ALL,pc=ord[Math.floor(b/ss.length)%ord.length],s=ss[b%ss.length];
-    const f=(pc-OPEN[s]%12+12)%12;return{s,f,pc,m:OPEN[s]+f,first:b%ss.length===0,next:ss[(b+1)%ss.length],nextPc:ord[Math.floor((b+1)/ss.length)%ord.length]}}
+  if(S.tp.task==='strings'){
+    const ss=tpStrings(),ord=S.nat?F4NAT:F4ALL;
+    const target=beat=>{const s=ss[beat%ss.length],pitches=ord.filter(pc=>(pc-OPEN[s]%12+12)%12<=S.maxF);
+      const pc=pitches[Math.floor(beat/ss.length)%pitches.length],f=(pc-OPEN[s]%12+12)%12;
+      return{s,pc,f}};
+    const {s,pc,f}=target(b),next=target(b+1);
+    return{s,f,pc,m:OPEN[s]+f,first:b%ss.length===0,next:next.s,nextPc:next.pc}
+  }
   const p=pick();last=key(p.s,p.f);return{s:p.s,f:p.f,pc:pcOf(p.s,p.f),m:OPEN[p.s]+p.f,first:b%8===0};
 }
 function tpRound(){
@@ -1955,7 +1963,7 @@ let TD=null,TDsum=null,tdIv=0;
 let TDY=Object.assign({lvl:0,streak:0,last:-1,sessions:0},load('fbstudio-beta-today')||{});
 const dayNo=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/86400000);
 function tdSteps(){
-  const L=TDY.lvl,d=dayNo(),lv=LV[L],read=L>=2&&d%2===1,lstr=L===0?OPEN.map((_,i)=>i<2?1:0):OPEN.map(()=>1),ss=lstr.filter(Boolean).length,base={str:lstr,nat:lv.nat,maxF:lv.maxF};
+  const L=TDY.lvl,d=dayNo(),lv=LV[L],read=L>=2&&d%2===1,lstr=L===0?OPEN.map((_,i)=>i<2?1:0):OPEN.map(()=>1),ss=lstr.filter(Boolean).length,base={str:lstr,nat:lv.nat,maxF:Math.min(lv.maxF,TD?TD.saved.maxF:S.maxF)};
   const key=KEYS[d%KEYS.length],pos=d%5+1,major=L>=2&&d%3===2;
   return[
    {t:'Warm up: name the notes',mode:'name',goal:15,cfg:base,how:'Tap the note for each dot. Say it out loud.'},
@@ -3612,7 +3620,7 @@ function studioSyncWork(){
  const opts=views.map(b=>`<option value="${b.dataset.v}">${b.textContent}</option>`).join('');
  if(picker.dataset.opts!==opts){picker.innerHTML=opts;picker.dataset.opts=opts}picker.value=S.mp.show;
  $('studio-work-title').textContent=studioTitle(S.mode);
- $('studio-inst').textContent=IN().n;StudioPlus.sync();
+ $('studio-inst').textContent=IN().n;const fretQuick=$('studio-fret-quick');if(fretQuick){fretQuick.textContent='Drill frets: 0–'+S.maxF;fretQuick.hidden=!['name','find','read','steps','guitar','tempo','games','today'].includes(S.mode)}StudioPlus.sync();
  if(document.body.dataset.stage==='work'){studioReturn=studioRoute(S.mode);studioNavActive(studioReturn);if(!TD){studioLast={mode:S.mode,view:S.mode==='map'?S.mp.show:undefined};save('fbstudio-beta-studio-last',studioLast)}}
 }
 function studioEnterWork(m){
@@ -3633,7 +3641,7 @@ function studioOpenSettings(){
  // Keep the current working tool visible to the engine while pausing the actual session.
  if(document.body.dataset.stage==='work'&&!studioPause())return;
  if(document.body.dataset.stage!=='settings')studioLastStage=document.body.dataset.stage;document.body.dataset.stage='settings';StudioPlus.focus(false);$('set').open=true;
- studioNavActive('tools');window.scrollTo(0,0);
+ studioNavActive('settings');window.scrollTo(0,0);
 }
 function studioLaunch(m,view){
  if(!STUDIO_MODES[m])return;

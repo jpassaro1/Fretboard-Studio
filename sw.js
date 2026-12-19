@@ -1,6 +1,6 @@
 // Studio beta: isolate this app's offline cache from the original trainer.
 const PREFIX='fbstudio-beta-';
-const VERSION=PREFIX+'v34';
+const VERSION=PREFIX+'v35';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./studio.css?v=34','./studio-plus.js?v=34','./studio-hero.webp','./studio-collection.webp'];
 const INDEX=new URL('./index.html',self.registration.scope).href;
 self.addEventListener('install',e=>e.waitUntil(caches.open(VERSION).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
