@@ -33,3 +33,9 @@ Based on the original GitHub main commit 3bb051216bfcb04ac402bbf393a2215d9dcb30e
 - Add a separate studio portrait of the family’s Leolani ukulele, generated from their reference photo.
 - Include the Leolani in the eight-instrument collection and the instrument chooser. Selecting it switches the trainer to the existing four-string GCEA ukulele mode and its own mastery records.
 - Keep all seven prior guitar portraits and profiles intact, retain baritone ukulele support, and cache the new portrait for offline use.
+
+## Studio 2.4 — Key Finder screenshot import
+- Read chord-sheet screenshots, including visible key and capo labels, using an on-device OCR reader loaded on demand. No paid API or image upload.
+- Attempt to read ASCII or graphical tab fret numbers with a selectable tuning; extract pitches for an editable review. A riff suggests possible keys, not a definitive song key. Standard staff notation is not supported by this import.
+- Keep manual chord entry, paste, example, and scale-map navigation; allow manually entered Notes: lines and printed keys.
+- Do not replace the existing input without confirmation. The screenshot is temporary and is not included in progress data.

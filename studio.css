@@ -278,3 +278,18 @@ body[data-stage=work][data-focus=true] #studio-work .bar{top:calc(var(--studio-f
 
 /* Leolani: its own portrait, independent of the seven-panel guitar artwork. */
 .studio-leolani-photo{background-image:url("studio-leolani.webp");background-size:cover;background-position:center center}
+
+/* Key Finder screenshot import */
+.kfimport{background:var(--card);border:1px solid #564437;border-radius:14px;padding:13px;margin:0 0 18px}
+.kfimport .kfh{margin:0 0 4px}
+.kfimport .note{margin:6px 0 10px}
+.kfimport .seg{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.kfimport button{min-height:44px}
+.kfimport button:disabled{opacity:.48;cursor:not-allowed}
+.kfimport-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:8px}
+.kfimport-fields label{display:flex;flex-direction:column;gap:4px;font:600 13px system-ui,sans-serif;color:var(--mute)}
+.kfimport-fields select{width:100%;min-height:44px;font-size:15px;padding:7px 9px}
+#kfpreview{display:block;max-height:260px;max-width:100%;width:auto;object-fit:contain;margin:12px auto;border:1px solid #564437;border-radius:8px}
+#kfscanstatus{overflow-wrap:anywhere}
+.kfscanhelp summary{color:var(--brass);font-size:13px;cursor:pointer}
+.kfscanhelp p{margin-bottom:0!important}

@@ -426,7 +426,7 @@ body.m-key #neckwrap,body.m-key #staff,body.m-key #hear,body.m-guide #neckwrap,b
 .gdcard>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.gdcard b{font:700 21px "Barlow Condensed",sans-serif}.gdcard small{color:var(--mute);font-size:12px}
 .gdcard p{margin:4px 0}.gdcard ul{margin:4px 0 8px;padding-left:20px;font-size:14px}.gdcard ul li{margin:2px 0}
 </style>
-<link rel="stylesheet" href="studio.css?v=36">
+<link rel="stylesheet" href="studio.css?v=37">
 </head>
 <body class="m-name" data-stage="studio">
 <div class="wrap">
@@ -591,12 +591,25 @@ body.m-key #neckwrap,body.m-key #staff,body.m-key #hear,body.m-guide #neckwrap,b
     <div class="seg"><button class="chip" id="mtacc">Accent beat 1</button><button class="btn" id="mttap">Tap tempo</button><button class="btn primary" id="mtgo">▶ Start</button></div>
   </div>
   <div id="kfview">
-    <label for="kftext" class="kflab">Paste a song's chords</label>
-    <p class="note">Find the song on Ultimate Guitar or any chord site. Copy the chords (lyrics are fine) and paste them here. You can also just type them, like G Em C D.</p>
+    <section class="kfimport" aria-label="Import a screenshot">
+      <h3 class="kfh">Read a screenshot</h3>
+      <p class="note">Choose a screenshot from Ultimate Guitar or another music app. Check the recognized music before finding the key.</p>
+      <div class="kfimport-fields">
+        <label>Screenshot type<select id="kfkind"><option value="chords">Chord sheet / key label</option><option value="tab">Tab / riff (fret numbers)</option></select></label>
+        <label id="kftuning-label" hidden>Tab tuning<select id="kftuning"><option value="guitar">Guitar · standard</option><option value="dropd">Guitar · Drop D</option><option value="uke">Ukulele · GCEA</option><option value="bari">Baritone ukulele · DGBE</option></select></label>
+      </div>
+      <input id="kfimage" type="file" accept="image/*" hidden>
+      <div class="seg"><button class="btn primary" id="kfpick">Choose screenshot</button><button class="btn" id="kfscan" disabled>Read screenshot</button><button class="btn" id="kfremove" hidden>Remove</button></div>
+      <img id="kfpreview" hidden alt="Selected screenshot for recognition">
+      <p class="note" id="kfscanstatus" aria-live="polite">The first scan downloads a text reader. Screenshots are processed on your device.</p>
+      <details class="kfscanhelp"><summary>Tips for better scans</summary><p class="note">Crop out menus and ads. For tabs, include all six guitar strings (or four ukulele strings) and clear fret numbers. Graphical tabs can be difficult to read; check the extracted notes. Standard notation alone is not supported. If the screenshot shows a capo or tuning, verify it in the text below.</p></details>
+    </section>
+    <label for="kftext" class="kflab">Chords or notes to analyze</label>
+    <p class="note">Paste chords, type them directly, or edit the imported text. For riffs, start a line with Notes: followed by the note names.</p>
     <textarea id="kftext" rows="7" placeholder="Capo 2&#10;G        Em&#10;Words of the song...&#10;C        D" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
     <div class="seg"><button class="btn primary" id="kfgo">Find the key</button><button class="btn" id="kfpaste">Paste</button><button class="btn" id="kfex">Try an example</button><button class="btn" id="kfclr">Clear</button></div>
     <div id="kfres" aria-live="polite"></div>
-    <p class="note">Everything stays on your device. Nothing is sent anywhere.</p>
+    <p class="note">Your text and screenshots stay on your device. Key and scale suggestions are estimates, especially for short riffs.</p>
   </div>
   <div id="lsview"></div>
   <div id="ruview">
@@ -702,7 +715,7 @@ body.m-key #neckwrap,body.m-key #staff,body.m-key #hear,body.m-guide #neckwrap,b
       <div id="bmsg" class="note" aria-live="polite"></div></div></div>
     <div class="row"><span>Progress</span><div><button class="btn warn" id="reset">Reset note mastery</button></div></div>
     <details class="studio-feature-notes"><summary>All feature notes</summary><p class="note">Lessons: a 6-level, 35-lesson guitar course. Each step opens the right tool, already set up. Compare: on Map → Scales &amp; arpeggios, add a second scale. Red notes are only in the first scale, blue only in the second, purple in both, with suggested pairs like major + minor pentatonic. Instrument: switch between guitar, ukulele (GCEA, high or low G, or D tuning) and baritone ukulele (DGBE). Guitar-only tools (solos, CAGED, triads, octave shortcuts, call and response) are hidden on ukulele. My tabs: write down riffs by tapping, playing, pasting tab or typing notes from sheet music, then play them back. Scale rules: the whole/half step pattern for every scale and the formula for every chord; the rule also shows above the neck when you pick a scale on the Map. Steps: learn how many half steps apart notes are on neighboring strings, to think about scales vertically. Key finder: paste a song's chords to get its key and the scales to learn. Keep screen awake (on by default) stops your phone from locking while the app is open. Guide: every tool explained; tap "? How this works" on any screen. Chords: changes in time, one-minute changes and strumming patterns. Games → Chord ear: name chord types by sound. Metronome: time signatures, subdivisions and tap tempo. Solos: loop chosen bars and speed up each pass. Tuner: auto, chromatic or one string at a time, with alternate tunings, reference tones and A4 calibration. Games: a 60-second challenge and call and response (the app plays a lick, you play it back). Map → Keys &amp; progressions: the chords in every key with common progressions to loop. Solos: ten original practice solos, easiest first, in any key, with tab, playback, slow-down and backing, plus ten real solos to learn next. Turn your phone sideways for a guitar-style neck; Low E on top shows it the way you see it while playing. Today: a guided 12-minute session that levels up as you improve. Tempo: metronome drills, on your guitar or in the app. Map also has triads and inversions, and backing tracks (drone, chord loop, 12-bar blues) to improvise over. Name it: a dot appears, you pick the note. Find it: you get a note and a string, you tap the fret. Read it: a note appears on the staff, you tap where it's played. Play it: play the note on your real guitar. With Start listening, the app hears it through the microphone (works in the installed iPhone app, not inside Claude). Without the mic, tap Show me to check yourself. Any spot with that exact pitch counts. Chords &amp; scales: name a chord or scale tone, then see every one of those tones on the neck. Explore shows any chord or scale as a map. Map: see your progress, every spot for the notes you pick (with a find-them-all game), any chord or scale across the neck or one position at a time, chords as tab in every position up the neck, and the five CAGED shapes with pentatonic or full-scale notes around them. Slow or wrong answers come up more often. Hear it first plays each note before you answer, to train your ear. The staff shows the real pitch on treble or bass clef. Guitar music is written an octave higher than it sounds, so switch the staff to Guitar to read it like guitar sheet music. On a keyboard, press A–G to answer and Enter for the next question.</p></details>
-    <p class="note">Studio edition 2.3 · based on version 27</p>
+    <p class="note">Studio edition 2.4 · based on version 27</p>
   </details>
   </main>
 </div>
@@ -715,7 +728,8 @@ body.m-key #neckwrap,body.m-key #staff,body.m-key #hear,body.m-guide #neckwrap,b
   <button data-studio-page="settings" aria-label="Settings and backup"><span aria-hidden="true">⚙</span>Settings</button>
 </div></nav>
 
-<script src="studio-plus.js?v=36"></script>
+<script src="studio-plus.js?v=37"></script>
+<script src="key-screenshot.js?v=37"></script>
 <script>
 {
 const OPEN=[40,45,50,55,59,64], SN=['Low E','A','D','G','B','High E'], SL=['E','A','D','G','B','e'], TUNINGS=[];
@@ -2587,7 +2601,7 @@ function kfParse(txt){
     // inline [G] style chords (ChordPro)
     line.replace(/\[([^\]\s]{1,12})\]/g,(a,c)=>{const ch=kfChord(c);if(ch)out.push(ch);return a});
     const plain=line.replace(/\[[^\]]*\]/g,' ').trim();if(!plain)continue;
-    if(/^\s*(tuning|capo|key|tempo|bpm|difficulty|author|strumming|chords used)\b/i.test(plain))continue;
+    if(/^\s*(tuning|capo|key|notes|tempo|bpm|difficulty|author|strumming|chords used)\b/i.test(plain))continue;
     const toks=plain.split(/[\s|]+/).filter(Boolean);let n=0;const got=[];
     for(const t of toks){if(KF_NEUTRAL.test(t))continue;n++;const ch=kfChord(t);if(ch)got.push(ch)}
     if(got.length&&got.length/n>=0.75)out.push(...got);
@@ -2598,7 +2612,11 @@ function kfParse(txt){
   const half=/half[\s-]*step\s*down|e♭\s*tuning|eb\s*tuning|tuning:\s*(e♭|eb|d#|d♯)\b|eb\s+ab\s+db\s+gb\s+bb\s+eb/i.test(txt);
   let stated=null;const km=txt.match(/\bkey\s*:\s*([A-G])([#b♯♭]?)\s*(m(?:in(?:or)?)?|maj(?:or)?)?(?![a-z])/i);
   if(km){const L=km[1].toUpperCase();if(KF_LET[L]!==undefined){const a=km[2];stated={t:(KF_LET[L]+(a==='#'||a==='♯'?1:a==='b'||a==='♭'?-1:0)+12)%12,mode:km[3]&&/^m(?!aj)/i.test(km[3])&&!/^maj/i.test(km[3])?'min':'maj'}}}
-  return{chords:out,capo,half,stated};
+  const notes=[];
+  for(const line of lines){const m=line.match(/^\s*Notes\s*:\s*(.*)$/i);if(!m)continue;
+    for(const word of m[1].split(/[\s,|]+/)){const n=word.match(/^([A-Ga-g])([#b♯♭]?)(?:[0-8])?$/);if(n)notes.push((KF_LET[n[1].toUpperCase()]+(n[2]==='#'||n[2]==='♯'?1:n[2]==='b'||n[2]==='♭'?-1:0)+12)%12)}
+  }
+  return{chords:out,capo,half,stated,notes};
 }
 const KF_SC={maj:[0,2,4,5,7,9,11],min:[0,2,3,5,7,8,10]};
 const KF_DQ={maj:{0:'maj',2:'min',4:'min',5:'maj',7:'maj',9:'min',11:'dim'},min:{0:'min',2:'dim',3:'maj',5:'min',7:'min',8:'maj',10:'maj'}};
@@ -2645,6 +2663,35 @@ function kfAnalyze(p){
   const margin=alt?best.s-alt.s:99;
   return{t,mode,rows,blues,rel,relClose:relS&&best.s-relS.s<2.5,alt:alt&&margin<1?alt:null,flavor:{b7:mode==='maj'&&has(10,'maj'),b3:mode==='maj'&&(has(3,'maj')||has(8,'maj')),iv:mode==='maj'&&has(5,'min'),IV:mode==='min'&&has(5,'maj'),V:mode==='min'&&has(7,'maj')}};
 }
+// Riffs contain pitches rather than chords. Rank possible tonal centers without claiming certainty.
+function kfNoteAnalyze(p){
+  const list=p.notes,distinct=[...new Set(list)];
+  if(distinct.length<3){
+    if(p.stated)return{t:p.stated.t,mode:p.stated.mode,evidence:'label'};
+    return{err:'notesfew'};
+  }
+  const scores=[];
+  for(const mode of ['maj','min'])for(let t=0;t<12;t++){
+    const sc=KF_SC[mode],degrees=list.map(n=>(n-t+12)%12),inside=degrees.filter(n=>sc.includes(n)).length;
+    const coverage=inside/list.length,uniqueFit=distinct.filter(n=>sc.includes((n-t+12)%12)).length/distinct.length;
+    const tonic=degrees.filter(n=>n===0).length/list.length;
+    const third=mode==='maj'?4:3;
+    let score=7*coverage+5*uniqueFit+1.5*tonic + (degrees[0]===0?.35:0)+(degrees.at(-1)===0?.5:0);
+    if(degrees.includes(third))score+=.18;if(degrees.includes(7))score+=.15;
+    if(!degrees.includes(0))score-=.6;
+    scores.push({t,mode,s:score,coverage});
+  }
+  scores.sort((a,b)=>b.s-a.s);
+  const best=scores[0],relative=scores.find(x=>x.t===(best.t+(best.mode==='maj'?9:3))%12&&x.mode!==best.mode),alternatives=scores.slice(1).filter(x=>x.s>=best.s-1.0).slice(0,3);
+  if(relative&&relative.coverage===best.coverage&&!alternatives.includes(relative)){if(alternatives.length>=3)alternatives.pop();alternatives.unshift(relative)}
+  return{...best,evidence:'notes',alternatives,distinct};
+}
+function kfEstimate(p){
+  if(p.notes.length)return kfNoteAnalyze(p);
+  const r=kfAnalyze(p);
+  if(r.err&&p.stated)return{t:p.stated.t,mode:p.stated.mode,evidence:'label'};
+  return r;
+}
 function kfKey(t,mode){return(mode==='maj'?KEYMAJ:KEYMIN)[t]+(mode==='maj'?' major':' minor')}
 function kfFret(t){const ord=[...OPEN.keys()].sort((x,y)=>OPEN[x]-OPEN[y]).slice(0,2),fr=i=>{const f=((t-OPEN[i])%12+12)%12;return `fret ${f||12}${f?'':' (or open)'}`};return `root on the ${SN[ord[0]]} string at ${fr(ord[0])}, or the ${SN[ord[1]]} string at ${fr(ord[1])}`}
 function kfRecs(r,root){
@@ -2673,13 +2720,14 @@ function kfRecs(r,root){
 }
 function kfRun(){
   const txt=$('kftext').value;try{localStorage.setItem('fbstudio-beta-kf',txt.slice(0,20000))}catch(e){}
-  const p=kfParse(txt),r=kfAnalyze(p);KF.res={p,r};kfRender();renderTop();
+  const p=kfParse(txt),r=kfEstimate(p);KF.res={p,r};kfRender();renderTop();
   const el=$('kfres'),bar=document.querySelector('.bar');if(el&&r&&!r.err)setTimeout(()=>scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-(bar?bar.offsetHeight:0)-8),behavior:'smooth'}),40);
 }
 function kfRender(){
   const el=$('kfres');if(!el)return;if(!KF.res){el.innerHTML='';return}
   const {p,r}=KF.res;
-  if(r.err){el.innerHTML=`<p class="kfwarn">${r.err==='none'?"I couldn't find any chord names. Paste the chord lines, for example: <b>G  Em  C  D</b>":'I only found one chord ('+r.chords[0].nm+'). Paste more of the song so I can work out the key.'}</p>`;return}
+  if(r.err){el.innerHTML=`<p class="kfwarn">${r.err==='notesfew'?"I need at least three distinct notes to make a useful guess. Add more of the riff or its chords.":r.err==='none'?"I couldn't find any chord names or notes. Try a clearer screenshot, paste chords (for example <b>G Em C D</b>), or enter Notes: A C# E.":'I only found one chord ('+r.chords[0].nm+'). Add more of the song so I can work out the key.'}</p>`;return}
+  if(r.evidence){kfRenderEvidence(el,p,r);return}
   const shift=(p.capo||0)-(p.half?1:0),snd=(r.t+shift+12)%12,shapes=kfKey(r.t,r.mode),sounds=kfKey(snd,r.mode);
   const recs=kfRecs(r,snd);
   let h=`<div class="kfkey"><small>${shift?'Sounds in':'Key'}</small><b>${sounds}</b>`;
@@ -2695,7 +2743,24 @@ function kfRender(){
   h+=`<div class="seg"><button class="btn" data-kfkeys="1">See all chords in ${sounds}</button></div>`;
   el.innerHTML=h;
 }
-function kfPrompt(){return[`<small>Key finder</small><span>${KF.res&&KF.res.r&&!KF.res.r.err?'Key: '+kfKey(((KF.res.r.t+(KF.res.p.capo||0)-(KF.res.p.half?1:0))%12+12)%12,KF.res.r.mode):'What scale fits a song?'}</span>`,'']}
+function kfSoundShift(p,r){return r.evidence==='label'?0:(p.capo||0)-(p.half?1:0)}
+function kfRenderEvidence(el,p,r){
+  const shift=kfSoundShift(p,r),snd=(r.t+shift+12)%12,name=kfKey(snd,r.mode);
+  const scaleId=r.mode==='maj'?'Mp':'mp',fullId=r.mode==='maj'?'ion':'aeo';
+  let h=`<div class="kfkey"><small>${r.evidence==='label'?'Key shown on sheet':'Possible key from riff'}</small><b>${name}</b><span>${r.evidence==='label'?'Using the printed key label; not independently verified from chords.':'A short riff does not establish the whole song’s key. Check against the backing chords.'}</span>`;
+  if(r.evidence==='notes'){
+    if(shift)h+=`<span>Adjusted for ${p.capo?'capo '+p.capo:''}${p.capo&&p.half?' and ':''}${p.half?'half-step-down tuning':''}.</span>`;
+    if(r.alternatives.length)h+=`<span>Other plausible keys: ${r.alternatives.map(x=>kfKey((x.t+shift+12)%12,x.mode)).join(', ')}.</span>`;
+    if(p.stated)h+=`<span>Printed key: ${kfKey(p.stated.t,p.stated.mode)}.</span>`;
+    h+=`<span>${Math.round(r.coverage*100)}% of recognized notes fit this scale.</span>`;
+  }else if(p.capo||p.half)h+='<span>Check whether the printed key describes sounding pitches or chord shapes; it has not been transposed automatically.</span>';
+  h+='</div>';
+  if(r.evidence==='notes')h+='<h3 class="kfh">Notes recognized</h3><div class="kfchords">'+r.distinct.map(n=>`<span>${KEYMIN[(n+shift+12)%12]}</span>`).join('')+'</div>';
+  h+='<h3 class="kfh">Scales to try</h3><ol class="kfrecs">'+[[scaleId,'Start with these five notes and listen against the song.'],[fullId,'Explore the full seven-note scale if it fits the harmony.']].map(([id,why])=>`<li><div><b>${(TT(id).m?KEYMIN:KEYMAJ)[snd]} ${TT(id).n}</b><p>${why}</p></div><button class="btn" data-kfmap="${id}" data-root="${snd}">Show on neck</button></li>`).join('')+'</ol>';
+  h+=`<div class="seg"><button class="btn" data-kfkeys="1">See all chords in ${name}</button></div>`;
+  el.innerHTML=h;
+}
+function kfPrompt(){return[`<small>Key finder</small><span>${KF.res&&KF.res.r&&!KF.res.r.err?(KF.res.r.evidence==='notes'?'Possible key: ':'Key: ')+kfKey(((KF.res.r.t+kfSoundShift(KF.res.p,KF.res.r))%12+12)%12,KF.res.r.mode):'What scale fits a song?'}</span>`,'']}
 const KF_EX=`Capo 2
 [Verse]
 G             Em
@@ -2708,7 +2773,7 @@ Sing it loud and sing it low
 G       D       C   G
 That's the only way I know`;
 function kfInit(){
-  if(kfInit.done)return;kfInit.done=1;
+  if(kfInit.done)return;kfInit.done=1;kfScreenshotInit();
   try{const s=localStorage.getItem('fbstudio-beta-kf');if(s)$('kftext').value=s}catch(e){}
   $('kfgo').addEventListener('click',kfRun);
   $('kfex').addEventListener('click',()=>{$('kftext').value=KF_EX;kfRun()});
@@ -2717,7 +2782,49 @@ function kfInit(){
     $('kftext').focus();$('kfres').innerHTML='<p class="kfwarn">Tap in the box, then tap Paste on your keyboard menu.</p>'});
   $('kfres').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
     if(b.dataset.kfmap){S.mp.show='scale';S.mp.type=b.dataset.kfmap;S.mp.root=+b.dataset.root;S.mp.pos=0;S.mp.cmp='';if(KF.res&&KF.res.r.blues&&b.dataset.kfmap==='mp'){S.mp.cmp='Mp';S.mp.cr=S.mp.root}setMode('map');scrollTo({top:0})}
-    else if(b.dataset.kfkeys&&KF.res){const r=KF.res.r,p=KF.res.p;S.mp.show='keys';S.mp.kq=r.mode;S.mp.root=((r.t+(p.capo||0)-(p.half?1:0))%12+12)%12;S.mp.kc=-1;S.mp.prog=0;setMode('map');scrollTo({top:0})}});
+    else if(b.dataset.kfkeys&&KF.res){const r=KF.res.r,p=KF.res.p;S.mp.show='keys';S.mp.kq=r.mode;S.mp.root=((r.t+kfSoundShift(p,r))%12+12)%12;S.mp.kc=-1;S.mp.prog=0;setMode('map');scrollTo({top:0})}});
+}
+
+function kfScreenshotInit(){
+  const file=$('kfimage'),preview=$('kfpreview'),status=$('kfscanstatus'),button=$('kfscan'),pick=$('kfpick'),remove=$('kfremove'),kind=$('kfkind'),tuning=$('kftuning');
+  let image=null,busy=false,version=0;
+  const sync=()=>{button.disabled=busy||!image;pick.disabled=busy;kind.disabled=busy;tuning.disabled=busy;remove.hidden=!image;remove.disabled=false;preview.hidden=!image};
+  const clear=()=>{version++;image=null;busy=false;preview.removeAttribute('src');file.value='';status.textContent='The first scan downloads a text reader. Screenshots are processed on your device.';sync()};
+  kind.addEventListener('change',()=>{$('kftuning-label').hidden=kind.value!=='tab'});
+  pick.addEventListener('click',()=>file.click());
+  remove.addEventListener('click',clear);
+  $('kfclr').addEventListener('click',clear);
+  async function choose(f){
+    if(!f)return;
+    const v=++version;
+    image=null;busy=true;preview.removeAttribute('src');status.textContent='Opening screenshot…';sync();
+    try{
+      if(f.size>25*1024*1024)throw new Error('Choose a screenshot under 25 MB.');
+      const c=await StudioScreenshot.decode(f);
+      if(v!==version)return;
+      image=c;preview.src=c.toDataURL('image/jpeg',.85);status.textContent='Ready. Choose the screenshot type, then tap Read screenshot.';
+    }catch(e){if(v===version)status.textContent=e.message||'Could not open this screenshot.'}
+    finally{if(v===version){busy=false;sync()}}
+  }
+  file.addEventListener('change',()=>{const f=file.files&&file.files[0];file.value='';choose(f)});
+  $('kfview').addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])].find(f=>f.type.startsWith('image/'));if(f){e.preventDefault();choose(f)}});
+  button.addEventListener('click',async()=>{
+    if(!image||busy)return;
+    const v=++version;busy=true;sync();
+    const tell=s=>{if(v===version)status.textContent=s};
+    try{
+      const r=await StudioScreenshot.read(image,kind.value,tuning.value,tell,()=>v===version);
+      if(v!==version)return;
+      if(!r.text){tell('No readable '+(kind.value==='tab'?'fret numbers':'chords or key label')+' found. Crop to the music, try the other screenshot type, or enter the music below. Your previous text was kept.');return}
+      const target=$('kftext');
+      // Preserve prior text until successful recognition; never replace edited input silently.
+      if(target.value.trim()&&target.value.trim()!==r.text.trim()&&!confirm('Replace the current Key Finder text with the recognized screenshot?')){tell('Previous text kept. Read the screenshot again when you are ready to replace it.');return}
+      target.value=r.text;KF.res=null;kfRender();renderTop();
+      tell((r.count?'Recognized '+r.count+' '+(r.kind==='tab'?'note'+(r.count===1?'':'s'):'chord'+(r.count===1?'':'s')):'Recognized a printed key')+'. Check the editable text below, including capo and tuning, then tap Find the key.');
+    }catch(e){tell(e.message||'Could not read the screenshot. Try a clearer image.')}
+    finally{if(v===version){busy=false;sync()}}
+  });
+  sync();
 }
 
 // ---------- Guide: every tool in one searchable list, plus a "?" help card on each screen ----------
@@ -2742,7 +2849,7 @@ const GUIDE=[
  {id:'mapkeys',sec:'Learn',t:'Map: keys & progressions',what:'The chords in every key, with common progressions to loop.',how:['Pick a key, major or minor.','Tap a chord to see it, or loop a progression.'],kw:'key chords diatonic progression roman numerals loop',go:{m:'map',show:'keys'}},
  {id:'rules',sec:'Learn',t:'Scale rules',what:'The step pattern behind every scale, like W W H W W W H for major, plus every chord formula.',how:['W is a whole step (2 frets). H is a half step (1 fret).','Pick a key to see the notes each rule makes.','Tap Show on neck to see that scale on the Map. The rule also shows above the neck there.','The Chords tab explains how chords are built: stacked 3rds, 7th chords, sus and add chords, and the chord pattern in every key.'],kw:'scale formula whole half step pattern w w h glossary rules modes chord formula intervals construction build chords triad stacking thirds diatonic',go:{m:'rules'}},
  {id:'theory',sec:'Learn',t:'Chords & scales quiz',what:'Learn the notes inside chords and scales.',how:['Quiz: name a chord or scale tone.','Explore: see any chord or scale as a map.','Choose which chords and scales to quiz in Settings.'],kw:'chord tones scale notes intervals degrees theory',go:{m:'theory'}},
- {id:'key',sec:'Learn',t:'Key finder',what:'Paste a song\'s chords and get its key and the best scales to solo with.',how:['Copy the chords from any chord site, like Ultimate Guitar.','Paste them in the box and tap Find the key.','Tap Show on neck to see a scale on the Map.','Capo and half-step-down notes are read automatically.'],kw:'song search key detect scale for song ultimate guitar capo improvise',go:{m:'key'}},
+ {id:'key',sec:'Learn',t:'Key finder',what:'Import a screenshot or paste chords and notes to estimate the key and scales.',how:['Choose a screenshot of a chord sheet or tab from Ultimate Guitar, or paste chords directly.','Read the screenshot and check the extracted music, including capo and tuning.','Tap Find the key, then Show on neck to see a scale on the Map.','Short riffs can fit several keys; compare with the song’s chords.'],kw:'song search key detect scale for song ultimate guitar capo improvise screenshot image photo tab riff OCR',go:{m:'key'}},
  {id:'guitar',sec:'Play',t:'Play it',what:'The app names a note. You play it on your real instrument.',how:['Tap Start listening. The app hears you through the mic.','The mic works in the installed app, not inside Claude.','No mic? Tap Show me to check yourself.'],kw:'microphone listen real guitar ukulele play note mic',go:{m:'guitar'}},
  {id:'solos',gtr:1,sec:'Play',t:'Solos',what:'Ten original practice solos, easiest first, in any key. Plus ten real solos to learn next.',how:['Pick a solo and a key.','Play along at a slower speed.','Loop the bars you\'re working on and speed up each pass.'],kw:'solo lead tab licks backing slow down loop',go:{m:'solos'}},
  {id:'tabs',sec:'Play',t:'My tabs',what:'Write down riffs and melodies as tab, save them, and play them back later to practice.',how:['Add notes by tapping the neck, by playing (the app listens), by pasting tab, or by typing notes from sheet music.','Photo of sheet music: snap a page and Claude reads the notes for you (needs internet and your own Anthropic API key, added in Settings).','When listening, single notes and strummed chords both go in. Chords are named and written as their common shape. Listen for lets you choose notes only or chords only.','Play loops the tab at any tempo, with a count-in.','Tap a column to select it, change its length, or replace a note.'],kw:'photo picture camera scan sheet music read ocr api key tab tabs write record recording transcribe save riff melody chord chords strum sheet music notes paste import playback loop',go:{m:'tabs'}},
@@ -3567,7 +3674,7 @@ const STUDIO_MODES={
  steps:['Steps','Intervals between strings','↕'],read:['Read it','Match written notes to the neck','♩'],tempo:['Tempo drills','Practice notes in time','◷'],
  chords:['Chord practice','Changes, speed and strumming','♬'],games:['Games','Timed challenge, call & response, chord ear','◇'],
  lessons:['Lessons','35 lessons, six levels','▤'],map:['Fretboard map','Study patterns across the neck','▥'],rules:['Scale rules','Scale steps and chord formulas','≡'],
- theory:['Chord & scale quiz','Explore or test your knowledge','♯'],key:['Key finder','Find the key and scales from song chords','♮'],
+ theory:['Chord & scale quiz','Explore or test your knowledge','♯'],key:['Key finder','Find keys and scales from screenshots or chords','♮'],
  guitar:['Play it','Play notes on your instrument','♫'],solos:['Solos','Learn, loop and slow down solos','♪'],tabs:['My tabs','Create, record, import and play tabs','▦'],
  tuner:['Tuner','Mic tuning and reference tones','◉'],metro:['Metronome','Tap tempo and time signatures','◷'],guide:['Guide','Find help for every feature','?']
 };

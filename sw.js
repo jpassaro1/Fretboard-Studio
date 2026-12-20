@@ -1,7 +1,7 @@
 // Studio beta: isolate this app's offline cache from the original trainer.
 const PREFIX='fbstudio-beta-';
-const VERSION=PREFIX+'v36';
-const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./studio.css?v=36','./studio-plus.js?v=36','./studio-hero.webp','./studio-collection.webp','./studio-leolani.webp'];
+const VERSION=PREFIX+'v37';
+const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./studio.css?v=37','./studio-plus.js?v=37','./key-screenshot.js?v=37','./studio-hero.webp','./studio-collection.webp','./studio-leolani.webp'];
 const INDEX=new URL('./index.html',self.registration.scope).href;
 self.addEventListener('install',e=>e.waitUntil(caches.open(VERSION).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VERSION&&k.startsWith(PREFIX)).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
