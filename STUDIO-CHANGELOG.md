@@ -28,3 +28,8 @@ Based on the original GitHub main commit 3bb051216bfcb04ac402bbf393a2215d9dcb30e
 - Honor the selected maximum for timed note-on-string exercises and the note drills in guided daily practice. The reference library, chord shapes, tabs and deliberate lesson positions remain available.
 - Improve narrow screen and landscape navigation, including safe-area padding and minimum tap sizes.
 - Preserve progress, instrument profiles and settings using the existing Studio beta local-storage keys.
+
+## Studio 2.3 — Leolani ukulele
+- Add a separate studio portrait of the family’s Leolani ukulele, generated from their reference photo.
+- Include the Leolani in the eight-instrument collection and the instrument chooser. Selecting it switches the trainer to the existing four-string GCEA ukulele mode and its own mastery records.
+- Keep all seven prior guitar portraits and profiles intact, retain baritone ukulele support, and cache the new portrait for offline use.

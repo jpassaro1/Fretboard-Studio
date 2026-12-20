@@ -148,7 +148,7 @@ body[data-stage=studio] #studio-home,body[data-stage=explore] #studio-explore,bo
 .studio-active-guitar{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#231b15;border:1px solid var(--line);border-radius:11px;padding:12px 15px;margin-bottom:12px;font-weight:650}
 .studio-active-guitar small{color:var(--mute);font-size:13px;font-weight:400;text-align:right}
 .studio-guitar-status{display:inline-block;background:var(--guitar-accent,#d8a45e);width:9px;height:9px;margin-right:8px;border-radius:50%;box-shadow:0 0 0 3px #ffffff13}
-.studio-rack{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;padding-bottom:6px}
+.studio-rack{display:grid;grid-template-columns:repeat(8,minmax(128px,1fr));gap:9px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;padding-bottom:6px}
 .studio-guitar-card{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:0;overflow:hidden;text-align:left;scroll-snap-align:start;cursor:pointer;display:flex;flex-direction:column}
 .studio-guitar-card[aria-pressed=true]{border:2px solid var(--instrument-accent);box-shadow:0 0 0 1px #d8a45e44}
 .studio-rack-photo,.studio-profile-photo{display:block;background-image:url('studio-collection.webp');background-size:700% 100%;background-position:var(--rack-x) center;background-repeat:no-repeat;aspect-ratio:0.438;width:100%;background-color:#302018}
@@ -211,10 +211,10 @@ body[data-stage=work][data-focus=true] #studio-work #keys,body[data-stage=work][
 .studio-profile-preview h3{margin:0;font-size:18px}
 .studio-profile-preview p{margin:4px 0;font-size:14px}
 .studio-fullwidth{width:100%;margin-top:8px}
-@media(max-width:900px){.studio-rack{grid-template-columns:repeat(7, minmax(137px,1fr))}}
+@media(max-width:900px){.studio-rack{grid-template-columns:repeat(8, minmax(137px,1fr))}}
 @media(max-width:700px){
  .studio-inst-button{display:none}.studio-iconbutton{padding:0 8px!important;min-width:44px;font-size:20px}
- .studio-iconbutton span{display:none}.studio-rack{grid-template-columns:repeat(7,132px);gap:9px}
+ .studio-iconbutton span{display:none}.studio-rack{grid-template-columns:repeat(8,132px);gap:9px}
  .studio-rack-photo{aspect-ratio:.438}
  .studio-topright{gap:6px}.studio-sectionhead{gap:7px}.studio-textbutton{font-size:13px}
  .studio-worktop{gap:5px}.studio-worktop h2{font-size:20px}.studio-worktop .chip{padding:0 8px}.studio-workactions{gap:4px}
@@ -275,3 +275,6 @@ body[data-stage=work][data-focus=true] #studio-work .bar{top:calc(var(--studio-f
  .studio-bottom button{min-height:44px;font-size:12px}
  .studio-bottom button span{font-size:20px}
 }
+
+/* Leolani: its own portrait, independent of the seven-panel guitar artwork. */
+.studio-leolani-photo{background-image:url("studio-leolani.webp");background-size:cover;background-position:center center}
