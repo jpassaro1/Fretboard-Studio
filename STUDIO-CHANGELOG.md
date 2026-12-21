@@ -51,3 +51,7 @@ Based on the original GitHub main commit 3bb051216bfcb04ac402bbf393a2215d9dcb30e
 ## Studio 2.6 — keep original tab files
 - Store original PDFs and supported images privately in IndexedDB along with the song excerpt. Save directly without OCR, or read the file for theory and keep the original after scanning. Reopen or download the saved source, edit attachments, or use a saved source for another analysis. A successful Key Finder import can transfer its original into a library draft.
 - Add a dedicated song practice-plan field for suggestions from ChatGPT; no paid API or account required. Text/progress backup includes plan and attachment metadata but not binary PDF/image contents, which can be separately downloaded. Files are local to the device/browser, not synced.
+
+## Song coaching update
+- Adds two built-in, tab-edition-specific Jimi Gibson lessons for Falling Down (Muse) and Bed of Roses (Bon Jovi), including scale maps, original drills, section references and independent three-pass mastery checkpoints.
+- Existing device libraries receive missing lessons once without replacing existing song notes, plans, files or learning-path progress. Source PDFs stay local and are not included in the public repository. Song lesson progress is self-assessed and backed up with the study data. Offline cache bumped to v42.

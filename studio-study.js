@@ -46,10 +46,196 @@ const levels=[
  ]}
 ];
 const all=levels.flatMap((l,i)=>l.lessons.map(o=>({...o,level:i}))), getLesson=id=>all.find(l=>l.id===id);
-const seed=()=>({practicePlan:'',id:'muse-falling-down',title:'Falling Down',artist:'Muse',starter:'muse',notes:'My focus: A major and minor pentatonic. Add the tab excerpts I am learning.',excerpts:[]});
-let state={v:1,tracks:{},songs:[seed()]};
+// Original coaching guides informed by the tab editions. Source PDFs, lyrics and song tab are not embedded.
+const COACH_GUIDES=[
+  {
+    "key": "muse",
+    "id": "muse-falling-down",
+    "title": "Falling Down",
+    "artist": "Muse",
+    "level": "Advanced beginner → intermediate",
+    "meter": "6/8 · printed ♩ = 58 (≈39 dotted-quarter pulses/min)",
+    "goal": "Play the eight-bar intro with a steady lilting pulse, clear sustained bass and controlled blues bends. Then use its ideas to learn the verse, chorus and outro.",
+    "source": "Based on the three-page Ultimate Guitar Pro guitar tab: intro bars 1–8, verses from 9, chorus from 25, final chorus 73–80 and outro 81–88. The ending marks ♩ = 55. Keep your own tab open alongside this lesson.",
+    "routine": "15–20 minutes: 4 min note/interval work, 4 min technique, 8 min focused tab loop, 2 min from memory. Start at the first unfinished stage, not the entire song.",
+    "scales": [
+      [
+        "A major pentatonic",
+        "A B C♯ E F♯",
+        "1 2 3 5 6 · bright major sound",
+        9,
+        "Mp"
+      ],
+      [
+        "A minor pentatonic",
+        "A C D E G",
+        "1 ♭3 4 5 ♭7 · blues/rock color",
+        9,
+        "mp"
+      ],
+      [
+        "A Mixolydian",
+        "A B C♯ D E F♯ G",
+        "1 2 3 4 5 6 ♭7 · contains A7",
+        9,
+        "mix"
+      ],
+      [
+        "A7 chord tones",
+        "A C♯ E G",
+        "1 3 5 ♭7 · tonic blues harmony",
+        9,
+        "7"
+      ]
+    ],
+    "stages": [
+      {
+        "title": "Hear and name A's two colors",
+        "ref": "Page 1 · intro, bars 1–2",
+        "tempo": "Free tempo → 25–30 dotted-quarter pulses",
+        "learn": "A is the home note. In bar 1 the open A bass and the A/C♯ fretted notes establish a major sound; bar 2 puts G natural against C♯, the characteristic A7 color. Major pentatonic and minor pentatonic share only A and E. The key isn't simply A major or A minor.",
+        "drill": "Play A major pentatonic up and down; say A, B, C♯, E, F♯. Do the same with A minor pentatonic (A, C, D, E, G). Play C then C♯ on the G string (frets 5 and 6) over a sustained A bass. Hear tension versus resolution. Name the four notes of A7 out loud.",
+        "apply": "Find the two upper notes at the start of the printed intro and identify their chord roles. Practice the first two bars without bends or speed; let the A bass ring without accidentally touching the neighboring strings.",
+        "check": "From memory, name and play both five-note scales, explain C versus C♯, and play bars 1–2 without stopping."
+      },
+      {
+        "title": "Control the half-step blues bends",
+        "ref": "Page 1 · bars 2, 4–5",
+        "tempo": "Free tempo → 30 dotted-quarter pulses",
+        "learn": "A half-step bend (½) raises pitch by one fret. The G-string C♯ bend has D as its target; the later G-string C bend approaches C♯, the major third. This is why blues phrasing can cross between major and minor sounds.",
+        "drill": "Play the target fret first, then bend from the fret below until the pitch matches. Use supporting fingers, turn the wrist gently, hold the target for a beat and release smoothly. Practice G string fret 5 to 6 and 6 to 7 as isolated drills. Mute adjacent strings.",
+        "apply": "Isolate each ½ marking in bars 2 and 4–5. First play the notes straight, then add the bend and release exactly where printed. Keep the open bass ringing when indicated; avoid bending the bass.",
+        "check": "Each bend matches its reference pitch by ear three times and releases cleanly; there is no unwanted string noise."
+      },
+      {
+        "title": "Connect the whole intro",
+        "ref": "Page 1 · bars 1–8; verse begins at 9",
+        "tempo": "28 → 34 → 39 dotted-quarter pulses",
+        "learn": "6/8 means six eighth-note subdivisions grouped in two pulses: ONE-two-three FOUR-five-six. Follow the tab's swing marking, ties and let-ring indications rather than flattening the rhythm. H is a hammer-on; play the following note with the fretting hand rather than picking again. The printed quarter-note tempo of 58 corresponds to about 39 dotted-quarter pulses per minute; use the recording to confirm feel.",
+        "drill": "Tap the two big beats and count the six subdivisions. On an open A bass, pick separate chord tones with even spacing, then vary their timing. Practice hammer-ons between D-string frets 2 and 4: E to F♯.",
+        "apply": "Loop bars 3–4, then 5–6, then 7–8. Join the full intro in two-bar chunks. Let long lower notes sustain, but mute when the harmony changes. Use the tab’s E7 sound in bar 6 to hear the pull back toward A.",
+        "check": "Play all eight intro bars three times at a comfortable tempo with steady pulse, clean hammer-ons and sustained notes. Increase speed only when relaxed."
+      },
+      {
+        "title": "Hear the harmony change",
+        "ref": "Page 1 · verse 9–24 and chorus 25–32",
+        "tempo": "32 → 39 dotted-quarter pulses",
+        "learn": "The verse revisits the opening vocabulary. The first chorus changes the bass/harmony: bar 25 outlines F♯m (F♯ A C♯), 26 F major (F A C), and 27 A major (A C♯ E). F major borrows the ♭VI color from A minor; the F and C are outside A major. Bar 6's E7 includes G♯, outside both A pentatonic sets. Target chord tones instead of applying one scale blindly.",
+        "drill": "Arpeggiate F♯m, F and A as separate chords: root, third, fifth. Say the third aloud. Practice changing a major third to minor and listen to the difference. On the A7 sound, play its four chord tones in no particular order.",
+        "apply": "Learn the verse by reusing the intro loops, then practice the chorus bars one chord at a time. Add the written arpeggios after the chord change feels automatic. Hear F natural vs F♯ in the bass.",
+        "check": "Identify those three chorus chords by their notes and play bars 25–27 in time with clean changes."
+      },
+      {
+        "title": "Perform, then improvise",
+        "ref": "Pages 2–3 · later verses, final chorus 73–80 and outro 81–88",
+        "tempo": "35 → 39 dotted-quarter pulses; ending ≈37",
+        "learn": "The final chorus moves from picked chord detail toward denser strumming; the outro returns to the intro's A-centered language. Dynamics, sustain and timing matter more than fretboard speed.",
+        "drill": "Make your own two-bar answer over a held A/A7 sound using A major pentatonic plus G as a color. Try a C-to-C♯ bend; end on A or E. Count 6/8 and leave space. This is an original exercise, not the song melody.",
+        "apply": "Play intro and verse together, then practice each transition into the chorus. Use the actual tab for the repeated strums and outro; compare with the recording at reduced speed, then normal speed.",
+        "check": "Play intro, one verse/chorus and outro without stopping; explain where the major/minor colors appear and recover from small mistakes without losing time."
+      }
+    ]
+  },
+  {
+    "key": "bon",
+    "id": "bon-jovi-bed-of-roses",
+    "title": "Bed of Roses",
+    "artist": "Bon Jovi",
+    "level": "Beginner-friendly foundations → intermediate lead",
+    "meter": "12/8 with 6/8 bars · printed ♩ = 82",
+    "goal": "Learn the recognizable lead intro in small phrases with accurate bend pitch, even vibrato and musical rests. Add the fills and solo only after the intro feels comfortable.",
+    "source": "Based on the three-page Ultimate Guitar Pro lead-guitar tab: intro bars 1–8, fills in 19/21 and 37/39–41, solo at 58–66 (pickup into 59), outro fill 83–85. Many verse/chorus bars are blank because this is a lead part, not a full acoustic accompaniment or piano chord chart.",
+    "routine": "15–20 minutes: 4 min scale/notes, 5 min bend and sustain, 8 min intro or current phrase loop, 2 min from memory. On acoustic, begin with unbent target notes; electric is easier for accurate high-fret bends.",
+    "scales": [
+      [
+        "D minor pentatonic",
+        "D F G A C",
+        "1 ♭3 4 5 ♭7 · lead box at fret 10",
+        2,
+        "mp"
+      ],
+      [
+        "F major pentatonic",
+        "F G A C D",
+        "1 2 3 5 6 · same notes, different root",
+        5,
+        "Mp"
+      ],
+      [
+        "F major",
+        "F G A B♭ C D E",
+        "1 2 3 4 5 6 7 · includes the intro's E",
+        5,
+        "ion"
+      ]
+    ],
+    "stages": [
+      {
+        "title": "Learn the notes under the lead",
+        "ref": "Page 1 · intro bars 1–8",
+        "tempo": "Free tempo, then 45–50 slow clicks",
+        "learn": "The lead is consistent with F-major harmony and its relative minor, D minor. D minor pentatonic and F major pentatonic have exactly the same five pitches, with different roots. E is in F major but outside those pentatonic scales; the intro uses E and raises it to F. A lead line alone cannot prove the full chord progression.",
+        "drill": "Play the D minor pentatonic box around fret 10: locate D and F on high E (10, 13); A and C on B (10, 13); F and G on G (10, 12). Say each pitch. Then play the F major scale and locate E and F on B string (17 and 18). The app scale map shows the note sets at other positions too.",
+        "apply": "Look at the first two bars and identify the B-string notes and the G-string landing note. Play the pitches without expressive markings first; do not worry about the exact speed yet.",
+        "check": "Name both related pentatonic scales, find D/F/A/C around fret 10, and identify the E-to-F bend target on B string."
+      },
+      {
+        "title": "Bend to the right note",
+        "ref": "Page 1 · intro bars 1–4",
+        "tempo": "No metronome until pitch is accurate",
+        "learn": "½ means a semitone and 1 means a whole tone (two frets). In the intro, B-string fret 17 sounds E; the half-step target is F (18). B-string fret 13 is C; the whole-step target is D (15). A curved arrow down means release toward the original pitch.",
+        "drill": "Sound the target note first, then bend the lower fret until it matches. Use ring finger with middle/index support and rotate your wrist. Hold briefly, release without re-picking and mute other strings. If needed use the target fret unbent as an easier version.",
+        "apply": "Practice the bend in bar 1, then isolate the two different bend sizes in bars 3–4. Avoid starting with the entire intro. Stop and relax if the hand gets tired.",
+        "check": "Hit the intended pitch and release smoothly on three repetitions of each bend. Do not count a pass if the note is sharp or flat."
+      },
+      {
+        "title": "Make the melody sing",
+        "ref": "Page 1 · intro bars 1–8",
+        "tempo": "45–55 dotted-quarter pulses; build toward recording",
+        "learn": "12/8 groups twelve eighth-note subdivisions into four big beats (ONE-two-three TWO-two-three THREE-two-three FOUR-two-three). The printed tempo is quarter note = 82; the equivalent dotted-quarter pulse is roughly 55 BPM. Wavy lines indicate vibrato, and ties are sustained notes, not extra attacks.",
+        "drill": "Hold a comfortable G-string A (14) for a full pulse, then add small even vibrato near the end. Alternate a sustained tone with a silent beat; tap the four big beats while counting the triplet subdivisions. Practice shifting from fret 10 to 13 and 15 to 17 without squeezing.",
+        "apply": "Loop bars 1–2, then 3–4. The related phrases in bars 5–8 reuse the same skills; join the first four and second four before playing the entire intro. Let notes ring through the ties, and match the recording’s phrasing.",
+        "check": "Play all eight bars with a clear pulse, in-tune bends, deliberate sustain and no unintended notes. Start without vibrato if necessary, then add it."
+      },
+      {
+        "title": "Add the fills and leave space",
+        "ref": "Pages 1–2 · bars 19, 21, 37, 39–41",
+        "tempo": "45–55 dotted-quarter pulses",
+        "learn": "The lead guitar often leaves entire measures silent so the vocal and accompaniment can carry the song. The bar 37 fill uses the D minor pentatonic region around fret 10; the long notes in the next pre-chorus need controlled vibrato and releases.",
+        "drill": "Play the D minor pentatonic in a descending direction, one note per big beat. Repeat with two notes then rest. Practice an unbent reference at the desired pitch for each whole-step bend, then match that pitch on the bend.",
+        "apply": "Practice each fill in isolation with generous rests. Listen to the recording to locate the entrances rather than filling empty tab bars with strumming. If you want to sing and accompany yourself, add a separate chord-sheet arrangement later.",
+        "check": "Enter and stop each studied fill at the right moment, keeping time through the silent measures."
+      },
+      {
+        "title": "Take on the solo and ending",
+        "ref": "Pages 2–3 · lead pickup 58, solo 59–66, final fill 83–85",
+        "tempo": "35–45 dotted-quarter pulses → recording speed",
+        "learn": "The solo jumps from lower positions into the 10th–17th fret area, combining D minor pentatonic/F-major colors with full-step bends and sustained notes. It also uses 6/8 bars between the 12/8 measures; count two big beats instead of four there.",
+        "drill": "Shift between a lower D minor pentatonic position and fret 10. Practice two-note original phrases, then pause. Isolate the high-string bend target before playing any fast run. For a long bent note, establish pitch before adding vibrato.",
+        "apply": "Use the tab to split the solo into small loops: 58–60, 61–62, 63–64, 65–66. Slow down dense notes and master transitions; save the last fill for after the solo. Play along at a reduced speed before trying the record tempo.",
+        "check": "Play the intro, selected fills and solo from your own tab with correct entries, bends and rests; maintain a steady pulse through the meter changes."
+      }
+    ]
+  }
+];
+const normalizedSong=s=>String(s||'').trim().toLowerCase();
+const guideFor=s=>s&&COACH_GUIDES.find(g=>normalizedSong(s.title)===normalizedSong(g.title)&&(!normalizedSong(s.artist)||normalizedSong(s.artist)===normalizedSong(g.artist)));
+const newGuidedSong=g=>({id:g.id,title:g.title,artist:g.artist,starter:g.key==='muse'?'muse':null,notes:'',practicePlan:'',excerpts:[],coachProgress:[]});
+const cleanCoachProgress=(p,g)=>Array.from({length:g?.stages.length||0},(_,i)=>Math.min(3,Math.max(0,Math.floor(Number(p?.[i])||0))));
+const stageProgress=s=>cleanCoachProgress(s.coachProgress,guideFor(s));
+function seedGuides(state){
+ if(state.coachSeeded)return false;
+ for(const g of COACH_GUIDES){
+  if(!state.songs.some(s=>guideFor(s)===g)){
+   if(state.songs.length<200)state.songs.push(newGuidedSong(g));
+  }
+ }
+ state.coachSeeded=true;
+ return true;
+}
+let state={v:1,tracks:{},songs:COACH_GUIDES.map(newGuidedSong),coachSeeded:true};
 function cleaned(x){
- const ret={v:1,tracks:{},songs:[]};if(!x||typeof x!=='object')return ret;
+ const ret={v:1,tracks:{},songs:[],coachSeeded:x?.coachSeeded===true};if(!x||typeof x!=='object')return ret;
  for(const inst of ['gtr','uke','bari']){
   const a=x.tracks?.[inst];if(!a||typeof a!=='object')continue;
   ret.tracks[inst]={cur:getLesson(a.cur)?a.cur:all[0].id,records:{}};
@@ -59,10 +245,10 @@ function cleaned(x){
   }}
  }
  const str=(s,n)=>String(typeof s==='string'?s:'').slice(0,n);
- if(Array.isArray(x.songs))ret.songs=x.songs.slice(0,200).filter(s=>s&&typeof s.id==='string'&&typeof s.title==='string'&&s.title.trim()).map(s=>({id:str(s.id,80),title:str(s.title,120),artist:str(s.artist,120),starter:s.starter==='muse'?'muse':null,notes:str(s.notes,8000),practicePlan:str(s.practicePlan,16000),excerpts:(Array.isArray(s.excerpts)?s.excerpts:[]).slice(0,50).filter(e=>e&&typeof e.id==='string'&&typeof e.text==='string').map(e=>({id:str(e.id,80),label:str(e.label,120),text:str(e.text,20000),comment:str(e.comment,3000),home:typeof e.home==='string'&&/^(auto|[0-9]{1,2}:(maj|min))$/.test(e.home)?e.home:'auto',saved:str(e.saved,40),attachments:(Array.isArray(e.attachments)?e.attachments:[]).slice(0,30).filter(f=>f&&typeof f.id==='string'&&typeof f.name==='string'&&/^[-a-z0-9]+$/i.test(f.id)).map(f=>({id:str(f.id,80),name:str(f.name,240),type:str(f.type,100),size:Math.max(0,Math.min(25*1024*1024,+f.size||0))}))}))}));
+ if(Array.isArray(x.songs))ret.songs=x.songs.slice(0,200).filter(s=>s&&typeof s.id==='string'&&typeof s.title==='string'&&s.title.trim()).map(s=>({id:str(s.id,80),title:str(s.title,120),artist:str(s.artist,120),coachProgress:cleanCoachProgress(s.coachProgress,guideFor(s)),starter:s.starter==='muse'?'muse':null,notes:str(s.notes,8000),practicePlan:str(s.practicePlan,16000),excerpts:(Array.isArray(s.excerpts)?s.excerpts:[]).slice(0,50).filter(e=>e&&typeof e.id==='string'&&typeof e.text==='string').map(e=>({id:str(e.id,80),label:str(e.label,120),text:str(e.text,20000),comment:str(e.comment,3000),home:typeof e.home==='string'&&/^(auto|[0-9]{1,2}:(maj|min))$/.test(e.home)?e.home:'auto',saved:str(e.saved,40),attachments:(Array.isArray(e.attachments)?e.attachments:[]).slice(0,30).filter(f=>f&&typeof f.id==='string'&&typeof f.name==='string'&&/^[-a-z0-9]+$/i.test(f.id)).map(f=>({id:str(f.id,80),name:str(f.name,240),type:str(f.type,100),size:Math.max(0,Math.min(25*1024*1024,+f.size||0))}))}))}));
  return ret;
 }
-try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved)state=cleaned(saved)}catch(e){}
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved){state=cleaned(saved);if(seedGuides(state))localStorage.setItem(KEY,JSON.stringify(state))}}catch(e){}
 let A,view='path',lessonId=null,phase='learn',run=null,notice='',activeSong=null,draft=null,pending=null,scanToken=0,scanBusy=false,saving=false,scanMsg='',libraryPrefill='',librarySource=null,lastInstrument=null,mic=null,micNonce=0,micMessage='',demoTimers=[];
 const uid=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
 // The actual source files live in IndexedDB. The normal study backup is metadata/text only.
@@ -293,8 +479,25 @@ function saveSuggestion(id){
  if(!x){x={id:uid(),title:s[0],artist:s[1],starter:id==='muse'?'muse':null,notes:s[2],excerpts:[]};state.songs.push(x);persist()}
  activeSong=x.id;draft=null;switchView('library')
 }
-function museGuide(){
- return '<section class="ss-card ss-muse"><div class="ss-eyebrow">Your current case study</div><h3>Why A major and A minor pentatonic?</h3><p>Chord charts for this song point toward A as home, with blues-influenced and borrowed minor harmony. Versions differ, so compare your actual tab with this guide.</p><div class="ss-compare"><div><b>A major pentatonic</b><p>A · B · C♯ · E · F♯</p>'+btn('scale','Show on fretboard','','data-root="9" data-type="Mp"')+'</div><div><b>A minor pentatonic</b><p>A · C · D · E · G</p>'+btn('scale','Show on fretboard','','data-root="9" data-type="mp"')+'</div></div><p><b>Listen for:</b> A and E are shared. C♯ is the major third of A; G fits A7. C natural is the minor-third blues color but can rub against an A major chord. Borrowed F or minor-IV sounds are not fully explained by either pentatonic scale.</p><p><b>Practice:</b> play A major pentatonic first, then A minor pentatonic. Over the chord changes, aim for chord tones; use occasional outside notes as passing colors, not an automatic rule.</p><div class="ss-actions">'+btn('scale','Compare both on the neck','','data-root="9" data-type="Mp" data-compare="mp"')+btn('lesson','Study A major pentatonic','','data-id="a-major-pent"')+'</div><p class="ss-muted">Reference chord charts: <a href="https://www.e-chords.com/chords/muse/falling-down" target="_blank" rel="noopener">E-Chords</a> · <a href="https://www.guitartabsexplorer.com/muse/falling-down-chords" target="_blank" rel="noopener">GuitarTabsExplorer</a>. No tab or recording is included.</p></section>'
+function coachGuide(s,message=''){
+ const g=guideFor(s);if(!g)return '';
+ const p=stageProgress(s),done=p.filter(n=>n===3).length,active=p.findIndex(n=>n<3);
+ const maps=g.scales.map(([title,notes,rule,root,type])=>'<div><b>'+esc(title)+'</b><p>'+esc(notes)+'</p><small>'+esc(rule)+'</small>'+btn('scale','Show on fretboard','','data-root="'+root+'" data-type="'+type+'"')+'</div>').join('');
+ return '<section class="ss-card ss-muse" id="ss-coach"><div class="ss-eyebrow">Jimi Gibson · Song lesson</div><h3>'+esc(g.title)+' — guided practice</h3><p><b>'+esc(g.level)+'</b><br>'+esc(g.meter)+' · standard tuning</p><p>'+esc(g.goal)+'</p><div class="ss-progress"><span>'+done+' of '+g.stages.length+' stages mastered</span><progress max="'+g.stages.length+'" value="'+done+'"></progress></div><p>'+esc(g.routine)+'</p><details class="ss-level"><summary><span><b>Tab reference</b><small>Open your own PDF alongside the lesson</small></span></summary><div class="ss-excerpt-saved"><p>'+esc(g.source)+'</p><p class="ss-muted">The original PDF is not bundled. Attach your copy under Tab and chord excerpts to view it on this device.</p></div></details><h3>Learn the scales and chord tones</h3><div class="ss-compare">'+maps+'</div><h3 style="margin-top:18px">Your practice path</h3><p>Learn the concept, play the drill, apply it to your own tab, then repeat until you can meet the mastery check three consecutive times. The checks are self-assessed, not microphone-graded. Complete each stage before logging progress on the next.</p>'+
+ g.stages.map((st,i)=>{
+  const locked=active>=0&&i>active,completed=p[i]===3,current=i===active;
+  return '<details class="ss-level" '+(current?'open':'')+'><summary><span><b>'+esc(st.title)+'</b><small>'+esc(st.ref)+'</small></span><span class="ss-state">'+(completed?'Mastered':locked?'Later':p[i]+'/3')+'</span></summary><div class="ss-excerpt-saved"><p class="ss-muted">'+esc(st.tempo)+'</p><p><b>Learn:</b> '+esc(st.learn)+'</p><p><b>Play:</b> '+esc(st.drill)+'</p><p><b>Apply to the tab:</b> '+esc(st.apply)+'</p><p class="ss-rule"><b>Mastery check:</b> '+esc(st.check)+'</p>'+(current?'<div class="ss-actions">'+btn('coach-pass','Clean pass','primary','data-i="'+i+'"')+btn('coach-repeat','Needs more practice','','data-i="'+i+'"')+'</div>':completed?'<p class="ss-muted">Mastered — revisit whenever you like.</p>':'<p class="ss-muted">Complete the preceding stages before logging mastery here.</p>')+'</div></details>'
+ }).join('')+(active===-1?'<p class="ss-status" role="status">All stages mastered. Revisit a difficult section whenever you need it.</p>':'')+(message?'<p class="ss-status" role="status">'+esc(message)+'</p>':'')+'</section>';
+}
+function recordCoach(s,i,pass){
+ const g=guideFor(s);if(!g)return '';
+ const p=stageProgress(s);if(i!==p.findIndex(n=>n<3)||i<0)return '';
+ const before=s.coachProgress;
+ p[i]=pass?p[i]+1:0;s.coachProgress=p;
+ if(!persist()){s.coachProgress=before;return 'Progress could not be saved. Try again after freeing device storage.'}
+ if(!pass)return 'Keep practicing this stage. Your consecutive-pass count has reset.';
+ if(p[i]===3)return i===g.stages.length-1?'Song lesson mastered!':'Stage mastered! The next stage is ready.';
+ return 'Clean pass recorded — '+p[i]+' of 3. Repeat the mastery check.';
 }
 function makeDraft(e=null,prefill='',source=null){draft={id:e?.id||uid(),label:e?.label||'Intro / riff',text:e?.text||prefill,comment:e?.comment||'',home:e?.home||(song(activeSong)?.starter==='muse'?'9:maj':'auto'),kind:'tab',tuning:'guitar',pageRange:'',attachments:(e?.attachments||[]).map(f=>({...f})),newFiles:new Map()};pending=null;scanMsg='';scanBusy=false;scanToken++;if(source){stageFiles([source]);pending=null;scanMsg='Original file attached from Key Finder. Save files & excerpt to keep it.'}render()}
 function homeOptions(v){return '<option value="auto" '+(v==='auto'?'selected':'')+'>Estimate from excerpt</option>'+['maj','min'].flatMap(m=>PC.map((n,i)=>'<option value="'+i+':'+m+'" '+(v===i+':'+m?'selected':'')+'>'+esc(n+' '+(m==='maj'?'major':'minor'))+'</option>')).join('')}
@@ -348,8 +551,8 @@ function draftHtml(){
 }
 function libraryHtml(){
  const s=song(activeSong);
- if(!s)return '<section class="ss-card"><h2>My song library</h2><p>Keep the music, theory and practice targets from every song you study. Original PDFs, images, practice plans and theory stay on this device.</p>'+btn('new-song','Add a song','primary')+'</section>'+state.songs.map(s=>'<button class="ss-songrow" data-ss="song" data-id="'+esc(s.id)+'"><span><strong>'+esc(s.title)+'</strong><small>'+esc(s.artist||'Unknown artist')+' · '+s.excerpts.length+' saved excerpt'+(s.excerpts.length===1?'':'s')+' · '+s.excerpts.reduce((n,e)=>n+(e.attachments||[]).length,0)+' files</small></span><span>Open</span></button>').join('')+(view==='library'&&activeSong==='new'?newSongHtml():'');
- return '<div class="ss-actions">'+btn('library-home','‹ My songs')+'</div><section class="ss-card"><h2>'+esc(s.title)+'</h2><p>'+esc(s.artist)+'</p>'+artistLink(s.title,s.artist)+'<label class="ss-song-notes">My practice notes<textarea id="ss-songnotes" rows="2" maxlength="8000">'+esc(s.notes)+'</textarea></label>'+btn('save-song-notes','Save notes')+'</section>'+'<details class="ss-level" '+(s.practicePlan?'open':'')+'><summary><span><b>ChatGPT practice plan</b><small>Personal coaching notes</small></span><span>Plan</span></summary><div class="ss-excerpt-saved"><p class="ss-muted">Upload a tab in your ChatGPT conversation, ask for a personalized plan, and paste the response here.</p><label>Practice plan<textarea id="ss-practice-plan" rows="6" maxlength="16000" placeholder="Paste your practice suggestions from ChatGPT…">'+esc(s.practicePlan||'')+'</textarea></label>'+btn('save-plan','Save practice plan','primary')+'</div></details>'+(s.starter==='muse'?museGuide():'')+
+ if(!s)return '<section class="ss-card"><h2>My song library</h2><p>Keep the music, theory and practice targets from every song you study. Original PDFs, images, practice plans and theory stay on this device.</p>'+btn('new-song','Add a song','primary')+'</section>'+state.songs.map(s=>'<button class="ss-songrow" data-ss="song" data-id="'+esc(s.id)+'"><span><strong>'+esc(s.title)+'</strong><small>'+esc(s.artist||'Unknown artist')+' · '+s.excerpts.length+' saved excerpt'+(s.excerpts.length===1?'':'s')+' · '+s.excerpts.reduce((n,e)=>n+(e.attachments||[]).length,0)+' files'+(guideFor(s)?' · Lesson: '+stageProgress(s).filter(n=>n===3).length+'/'+guideFor(s).stages.length:'')+'</small></span><span>Open</span></button>').join('')+(view==='library'&&activeSong==='new'?newSongHtml():'');
+ return '<div class="ss-actions">'+btn('library-home','‹ My songs')+'</div><section class="ss-card"><h2>'+esc(s.title)+'</h2><p>'+esc(s.artist)+'</p>'+artistLink(s.title,s.artist)+'<label class="ss-song-notes">My practice notes<textarea id="ss-songnotes" rows="2" maxlength="8000">'+esc(s.notes)+'</textarea></label>'+btn('save-song-notes','Save notes')+'</section>'+coachGuide(s)+'<details class="ss-level" '+(s.practicePlan&&!guideFor(s)?'open':'')+'><summary><span><b>ChatGPT practice plan</b><small>Personal coaching notes</small></span><span>Plan</span></summary><div class="ss-excerpt-saved"><p class="ss-muted">Upload a tab in your ChatGPT conversation, ask for a personalized plan, and paste the response here.</p><label>Practice plan<textarea id="ss-practice-plan" rows="6" maxlength="16000" placeholder="Paste your practice suggestions from ChatGPT…">'+esc(s.practicePlan||'')+'</textarea></label>'+btn('save-plan','Save practice plan','primary')+'</div></details>'+
  '<section class="ss-card"><h3>Tab and chord excerpts</h3><p>Save a complete PDF or study each riff/section separately. Scan only when you want theory.</p>'+btn('add-excerpt','Add image / PDF / text excerpt','primary')+'</section>'+draftHtml()+
  s.excerpts.map(e=>'<details class="ss-level"><summary><span><b>'+esc(e.label)+'</b><small>Saved '+esc(e.saved.slice(0,10))+'</small></span><span>'+((e.attachments||[]).length?(e.attachments.length+' file'+(e.attachments.length===1?'':'s')):'Theory')+'</span></summary><div class="ss-excerpt-saved">'+attachmentsHtml(e.attachments)+(e.text.trim()?'<details class="ss-recognized"><summary>Recognized music</summary><pre>'+esc(e.text)+'</pre></details>':'')+(e.comment?'<p><b>My notes:</b> '+esc(e.comment)+'</p>':'')+(e.text.trim()?analysisHtml(e.text,e.home):'<p class="ss-muted">Original file saved. Edit excerpt to add notes or scan music for theory.</p>')+'<div class="ss-actions">'+btn('edit-excerpt','Edit excerpt','','data-id="'+esc(e.id)+'"')+btn('delete-excerpt','Remove excerpt','warn','data-id="'+esc(e.id)+'"')+'</div></div></details>').join('')+
  '<div class="ss-actions">'+btn('delete-song','Remove song','warn')+'</div>'
@@ -406,6 +609,7 @@ function handle(e){
  const x=existing||{id:uid(),title,artist:artist||'',notes:'',excerpts:[]};if(!existing)state.songs.push(x);activeSong=x.id;const text=libraryPrefill,source=librarySource;libraryPrefill='';librarySource=null;persist();notice='';makeDraft(null,text,source);return}
  if(a==='song'){activeSong=id;draft=null;notice='';if(libraryPrefill||librarySource){const t=libraryPrefill,source=librarySource;libraryPrefill='';librarySource=null;makeDraft(null,t,source)}else render();A.scrollTop();return}
  const s=song(activeSong);if(!s)return;
+ if(a==='coach-pass'||a==='coach-repeat'){const msg=recordCoach(s,Number(b.dataset.i),a==='coach-pass');if(msg){const el=$('ss-coach');if(el){el.outerHTML=coachGuide(s,msg);const target=$('ss-coach')?.querySelector('details[open]');if(target&&a==='coach-pass'&&stageProgress(s)[Number(b.dataset.i)]===3)target.scrollIntoView({block:'nearest'});}}return}
  if(a==='save-plan'){s.practicePlan=$('ss-practice-plan').value.slice(0,16000);notice=persist()?'Practice plan saved.':'Practice plan could not be saved.';render();return}
  if(a==='view-file'){showFile(id);return}
  if(a==='use-file'&&draft&&!scanBusy){readDraft();const d=draft,meta=d.attachments.find(f=>f.id===id);if(!meta)return;(async()=>{try{const source=d.newFiles.get(id)|| (await fileRead(id))?.blob;if(draft!==d)return;if(!source)throw new Error('Original file is missing. Reattach it from Files.');pending=[new File([source],meta.name,{type:meta.type})];draft.pageRange='';scanMsg='Ready to read '+meta.name+'. Choose the pages and tap Read files.';render()}catch(e){scanMsg=e.message;render()}})();return}
@@ -432,7 +636,7 @@ function restore(raw){
   const b=state.tracks[inst]||(state.tracks[inst]=x.tracks[inst]);
   for(const [id,r] of Object.entries(x.tracks[inst].records)){const own=b.records[id];if(!own||r.mastered&&!own.mastered||r.passes>own.passes)b.records[id]=r;else if(r.guided)own.guided=true}
  }
- for(const s of x.songs){const own=state.songs.find(a=>a.id===s.id||a.title.toLowerCase()===s.title.toLowerCase()&&a.artist.toLowerCase()===s.artist.toLowerCase());if(!own)state.songs.push(s);else{if(!own.notes)own.notes=s.notes;if(!own.practicePlan)own.practicePlan=s.practicePlan;for(const e of s.excerpts)if(!own.excerpts.some(a=>a.id===e.id))own.excerpts.push(e)}}
+ for(const s of x.songs){const own=state.songs.find(a=>a.id===s.id||a.title.toLowerCase()===s.title.toLowerCase()&&a.artist.toLowerCase()===s.artist.toLowerCase());if(!own)state.songs.push(s);else{if(!own.notes)own.notes=s.notes;if(!own.practicePlan)own.practicePlan=s.practicePlan;if(guideFor(own)){const a=stageProgress(own),b=stageProgress(s);own.coachProgress=a.map((v,i)=>Math.max(v,b[i]||0))}for(const e of s.excerpts)if(!own.excerpts.some(a=>a.id===e.id))own.excerpts.push(e)}}
  persist();render();
 }
 function stageFiles(selected){
@@ -465,5 +669,5 @@ function init(adapter){
  document.addEventListener('visibilitychange',()=>{if(document.hidden){stopMic();stopDemo()}});
  render()
 }
-window.StudioStudy={init,render,pause,openLibrary,count,total:all.length,next:()=>A?next():null,backup:()=>state,restore,_test:{levels,all,buildPath,sequence,analysis,cleaned,fileType,fileWrite,fileRead}};
+window.StudioStudy={init,render,pause,openLibrary,count,total:all.length,next:()=>A?next():null,backup:()=>state,restore,_test:{levels,all,buildPath,sequence,analysis,cleaned,fileType,fileWrite,fileRead,guideFor,seedGuides,stageProgress,recordCoach,coachGuide}};
 })();
