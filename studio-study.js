@@ -322,29 +322,516 @@ const COACH_GUIDES=[
         "check": "Optional advanced goal: distinguish the major/minor colors, maintain the correct meter through the bridge, and play the ending in small sections at a comfortable tempo without tension or lost beats."
       }
     ]
-  }
+  },
+{
+  "key": "letitbe",
+  "id": "coach-let-it-be",
+  "title": "Let It Be",
+  "artist": "The Beatles",
+  "level": "Beginner · 2/5 for strumming; solo is intermediate+",
+  "meter": "4/4 · chart ♩ = 72 · C major · no capo",
+  "goal": "Your first acoustic song: relaxed, uninterrupted C-major chord changes. The supplied Pro PDF is the lead-guitar part; the accompaniment below is a simplified coaching arrangement, not a transcription of that track.",
+  "source": "The Beatles – Let It Be – Pro.pdf, 2 pages. Verse 1 starts m. 5; chorus m. 13; bridge mm. 33–35; lead solo mm. 36–44, with later fills and outro on page 2. The early verse and chorus staves are blank because this is the lead part. Use the recording or a separate chord/rhythm chart for exact accompaniment timing.",
+  "routine": "12–15 minutes: 3 minutes chord preparation, 5 minutes changes and pulse, 5 minutes playing with the recording. Start with the accompaniment; ignore lead notes until the core lesson is mastered.",
+  "scales": [
+    [
+      "C major",
+      "C D E F G A B",
+      " · I, IV, V and vi are the core harmonic family.",
+      0,
+      "ion"
+    ],
+    [
+      "C major triad",
+      "C E G",
+      " · I: home; listen for E, the major third.",
+      0,
+      "maj"
+    ],
+    [
+      "A minor triad",
+      "A C E",
+      " · vi: shares C and E with C major.",
+      9,
+      "min"
+    ],
+    [
+      "F major triad",
+      "F A C",
+      " · IV: an easy small F shape works on acoustic.",
+      5,
+      "maj"
+    ],
+    [
+      "G major triad",
+      "G B D",
+      " · V: B pulls toward C.",
+      7,
+      "maj"
+    ],
+    [
+      "C major pentatonic",
+      "C D E G A",
+      " · A useful starting color for lead phrases; follow the chord.",
+      0,
+      "Mp"
+    ]
+  ],
+  "coreStages": 4,
+  "stages": [
+    {
+      "title": "1. Four friendly chords",
+      "ref": "Foundation · open-position chord family",
+      "tempo": "50–60 BPM · one chord per four beats",
+      "learn": "C, G, Am and F. Shape notation runs low E to high e; x means mute. Open C x32010, G 320003, Am x02210; small F xx3211 (two-string mini-barre), or F/C x33211.",
+      "drill": "Pick each string individually, then gently strum. C ↔ Am: keep index on B1 and middle on D2; move ring finger. Practice C ↔ small F, then G ↔ C with relaxed fingers.",
+      "apply": "The lead PDF has rests before the solo; do not interpret blank bars as a chord chart. Use these as your accompaniment vocabulary.",
+      "check": "All four chord shapes ring clearly; perform eight steady C/Am and eight G/C changes without stopping."
+    },
+    {
+      "title": "2. Keep the pulse during a change",
+      "ref": "Original practice drill · C-major family",
+      "tempo": "55 → 72 BPM",
+      "learn": "I = C, IV = F, V = G, vi = Am. Use a small wrist motion; change during the last up-motion rather than interrupting time.",
+      "drill": "Play a practice loop C–Am–F–G, one bar per chord. Start with four downstrokes; then count 1 & 2 & 3 & 4 & with down/up hand motion. Sound only the numbered beats first; add a light upstroke once stable.",
+      "apply": "Listen to the first verse (m. 5) and chorus (m. 13). Identify the chord roots by ear; use a separate rhythm chart to place the actual changes.",
+      "check": "Three uninterrupted rounds of your drill at 72 BPM, with clean first beats and no extra pause."
+    },
+    {
+      "title": "3. Accompany the verse and chorus",
+      "ref": "Page 1 · mm. 5–16",
+      "tempo": "55 → 72 BPM",
+      "learn": "Recognize the difference between the C-major verse and chorus by listening. When two changes fit a bar, allow two beats per chord. Reduce F to the mini-barre if needed.",
+      "drill": "Practice the pairs C/G, Am/F and F/C in separate two-beat-change loops. Count through any rests; let the chord ring rather than filling all the space.",
+      "apply": "Use mm. 5–12 and 13–16 as listening landmarks. Play your simplified chord accompaniment with a chord chart or by ear, not the lead notes printed on this page.",
+      "check": "Accompany a verse and chorus at an easy tempo without losing the beat, then try the recording."
+    },
+    {
+      "title": "4. Play musically from beginning to end",
+      "ref": "Pages 1–2 · verse, chorus and outro landmarks",
+      "tempo": "72 BPM target · slower if needed",
+      "learn": "Support the song rather than overpower it: softer verses, slightly wider strums in the chorus, and gentle chord releases. Leave space around the solo.",
+      "drill": "Practice quiet downstrokes, then add a light upstroke on an offbeat. Record yourself and compare the pulse and changes to the song.",
+      "apply": "Follow the section landmarks in your PDF and the recording; keep strumming through the bridge/solo, using the rhythm chart for harmony.",
+      "check": "Finish an uninterrupted simplified accompaniment with clear chord changes, steady time and dynamic contrast."
+    },
+    {
+      "title": "Bonus. Learn the lead, one fragment at a time",
+      "ref": "Page 1 · bridge mm. 33–35 and solo mm. 36–44; page 2 fills",
+      "tempo": "35–50 BPM first · electric guitar easier",
+      "learn": "The lead includes sliding shapes, hammer-ons, pull-offs and full-step bends. A full-step bend must sound two frets higher; check against that target pitch. C major pentatonic is a starting point, not every note in the solo.",
+      "drill": "Play C major pentatonic ascending/descending; practice a single clean hammer-on and controlled bend separately. For bends, use supporting fingers and stay relaxed.",
+      "apply": "Choose one short phrase from your own PDF, starting at m. 36, and slow it down. Skip wide bends on acoustic until comfortable.",
+      "check": "Match the rhythm and pitch of one chosen two-bar fragment three times without excess tension."
+    }
+  ]
+},
+{
+  "key": "unwell",
+  "id": "coach-unwell",
+  "title": "Unwell",
+  "artist": "Matchbox Twenty",
+  "level": "Beginner–intermediate · 2.5/5 chorus; 3.5/5 full tab",
+  "meter": "4/4 · chart ♩ = 82 · A major · no capo",
+  "goal": "Develop flowing open-string chord changes and rhythmic accuracy. Learn the chorus first; the high-position pre-chorus and bridge can wait.",
+  "source": "Matchbox Twenty – Unwell – Pro.pdf, 3 pages. Intro mm. 1–8; verse begins m. 9 (this track is mostly silent there); high-position pre-chorus mm. 17–20; chorus mm. 21–28; verse 2 m. 29; chorus m. 41 and bridge mm. 49–56 on p. 2.",
+  "routine": "15 minutes: 4 minutes open voicings, 5 minutes changing chords, 6 minutes playing the chorus. Build speed only after the open strings ring cleanly.",
+  "scales": [
+    [
+      "A major",
+      "A B C♯ D E F♯ G♯",
+      " · A is the tonal home; learn the supporting chord family.",
+      9,
+      "ion"
+    ],
+    [
+      "A sus2",
+      "A B E",
+      " · Open B replaces C♯ in the intro/chorus voicing.",
+      9,
+      "sus2"
+    ],
+    [
+      "D sus2",
+      "D E A",
+      " · Open E replaces F♯; listen to the shared A and E.",
+      2,
+      "sus2"
+    ],
+    [
+      "F♯ minor 7",
+      "F♯ A C♯ E",
+      " · vi7; the tab uses a more open voicing with B and omits C♯, adding an 11th color.",
+      6,
+      "m7"
+    ],
+    [
+      "E major triad",
+      "E G♯ B",
+      " · V: G♯ leads back into A.",
+      4,
+      "maj"
+    ],
+    [
+      "C♯ minor triad",
+      "C♯ E G♯",
+      " · iii: harmonic color in the pre-chorus.",
+      1,
+      "min"
+    ]
+  ],
+  "coreStages": 4,
+  "stages": [
+    {
+      "title": "1. Open strings and shared fingers",
+      "ref": "Page 1 · mm. 1–4",
+      "tempo": "50–60 BPM · four beats per shape",
+      "learn": "The tab uses Asus2 (x02200), Dsus2 (xx0230), an open F♯-minor color (2x2200, F♯/E/A/B/E, no fifth) and E (022100). Keep the high E ringing; x = muted string. A chord with sus2 lacks a third.",
+      "drill": "Start with regular A, D, F♯m or F♯m7, and E if unfamiliar. Compare A to Asus2 and D to Dsus2. For the F♯ shape, use your index for low E2 and other fingers on D2/G2; mute A with index edge. Don't force the stretch.",
+      "apply": "Look at the single chord attacks in mm. 1–4. Compare the sound of those shapes to simpler A/D/F♯m/E alternatives.",
+      "check": "Each chord sounds clean alone, and you can move between the first two at 60 BPM eight times."
+    },
+    {
+      "title": "2. Chorus: steady acoustic groove",
+      "ref": "Page 1 · mm. 21–28",
+      "tempo": "50 → 82 BPM",
+      "learn": "The chorus has eighth-note motion with smaller sixteenth-note groups and tied attacks. A tie means hold rather than re-strike. Simplify the strum before copying details.",
+      "drill": "Use an original drill: Asus2 → Dsus2 → Asus2 → E, four beats per chord. Then practice the open F♯ shape into E separately. Let the hand swing down/up in eighths, even when you skip an attack.",
+      "apply": "Apply your simple downstroke or eighth-note pulse to the actual chorus chords in your PDF. Read its bar-by-bar shapes; don't chase every printed strum yet.",
+      "check": "Play the chorus twice at 60 BPM with correct chord starts, then increase toward 82."
+    },
+    {
+      "title": "3. From verse into chorus",
+      "ref": "Page 1 · mm. 9–28; page 2 mm. 29–48",
+      "tempo": "50–70 BPM",
+      "learn": "The first verse is mostly blank on this guitar part; the next verse uses less dense chords. The pre-chorus uses upper voicings over C♯m, F♯m, A and E harmony. Let the vocal space breathe.",
+      "drill": "Try C♯m x46654 or the small high-three-string version xxx654 (C♯ E G♯; play only the top three strings), and F♯m xx4222; practice changing from each into E. You may omit the first verse's printed rests or play quiet simplified accompaniment using a separate chord chart.",
+      "apply": "Listen through mm. 9–20 and enter the chorus at m. 21 exactly on time; compare second verse and chorus on p. 2.",
+      "check": "Enter the chorus at the right time three times, maintaining pulse even during sparse sections."
+    },
+    {
+      "title": "4. Bridge and whole-song accompaniment",
+      "ref": "Page 2 · mm. 49–56, then m. 57 onward",
+      "tempo": "60 → 82 BPM",
+      "learn": "The bridge alternates Dsus2 and a fuller F♯m barre shape, then E. The change from open to closed shape is the physical challenge.",
+      "drill": "Practice Dsus2 ↔ small F♯m xx4222: slow release, place fingertips, then squeeze only as much as necessary. Add light eighth-note strums. Use your own tab for the exact bridge.",
+      "apply": "Play the bridge into the final chorus. Keep your simplified strumming throughout and follow the recording's section order.",
+      "check": "Complete the bridge and chorus at 82 BPM with no stopped beats; then do a whole-song accompaniment pass."
+    },
+    {
+      "title": "Bonus. Match the upper-voicing tab",
+      "ref": "Page 1 · mm. 17–20; page 2 mm. 35–40",
+      "tempo": "40–60 BPM",
+      "learn": "These high-position chords and small arpeggios are a texture change, not a prerequisite to strumming the song. Learn the chord tone names before attempting quick travel up the neck.",
+      "drill": "Find C♯, F♯, A and E roots on the fretboard; then pick a three-note chord shape in the same region. Practice moving without gripping.",
+      "apply": "Isolate one chord from mm. 17–20 at a time; connect only two attacks before trying the complete phrase. Follow the PDF, including ties and rests.",
+      "check": "Play the four pre-chorus bars slowly from the source with clean voicing changes and accurate rhythm."
+    }
+  ]
+},
+{
+  "key": "holdmyhand",
+  "id": "coach-hold-my-hand",
+  "title": "Hold My Hand",
+  "artist": "Hootie & the Blowfish",
+  "level": "Intermediate · 3/5 no capo; easier with capo 2",
+  "meter": "4/4 · chart ♩ = 82 intro, 87 pre-chorus · B major",
+  "goal": "Train the relaxed pop-rock groove, muted strums and barre-chord changes. Standard tuning without a capo is the main path. Optional capo 2 lets you use A/D/E shapes while sounding B/E/F♯.",
+  "source": "Hootie the Blowfish – Hold My Hand – Pro.pdf, 4 pages. Intro mm. 1–4 and verse mm. 5–12 repeatedly use B and E; pre-chorus starts m. 13 (F♯ enters); chorus m. 29 (p. 2); solo backing m. 61 and outro m. 85 (p. 3). The notation is a rhythm part with frequent x-muted strums.",
+  "routine": "15 minutes: 5 minutes shapes, 5 minutes mute and groove, 5 minutes verse/chorus. If barre chords tire your hand, use the small shapes instead. Optional capo 2 is an alternative, not a tuning change.",
+  "scales": [
+    [
+      "B major",
+      "B C♯ D♯ E F♯ G♯ A♯",
+      " · I = B, IV = E, V = F♯. Same relationships as A/D/E or C/F/G.",
+      11,
+      "ion"
+    ],
+    [
+      "B major triad",
+      "B D♯ F♯",
+      " · I; use the small B shape or A-shape barre.",
+      11,
+      "maj"
+    ],
+    [
+      "E major triad",
+      "E G♯ B",
+      " · IV; B is the common tone with the tonic.",
+      4,
+      "maj"
+    ],
+    [
+      "F♯ major triad",
+      "F♯ A♯ C♯",
+      " · V; learn the compact voicing first.",
+      6,
+      "maj"
+    ]
+  ],
+  "coreStages": 4,
+  "stages": [
+    {
+      "title": "1. Learn the three-chord family",
+      "ref": "Page 1 · mm. 1–4 and 13–16",
+      "tempo": "50–60 BPM",
+      "learn": "Start with compact shapes: B xx4442, E xx2100 (or full open E 022100), F♯ xx4322. Full B x24442 and F♯ 244322 are later upgrades. Capo 2 alternative: use A, D, E relative to capo.",
+      "drill": "Sound each string, then practice B ↔ E, E ↔ F♯ and F♯ ↔ B at one change every four clicks. Try holding the fret-2 index mini-barre on the top two strings between B and F♯.",
+      "apply": "Compare the printed B/E verse shapes and F♯ in the pre-chorus. Use small shapes as a deliberate acoustic simplification; no capo needed.",
+      "check": "Eight clean changes of each pair at 60 BPM; no wrist pain or unwanted low strings."
+    },
+    {
+      "title": "2. Add the groove and muted attack",
+      "ref": "Page 1 · intro mm. 1–4 and verse mm. 5–12",
+      "tempo": "55 → 82 BPM",
+      "learn": "An x is a percussive muted attack. Release pressure on fretted strings; keep contact. On open strings, lightly touch them to mute. Keep wrist movement smooth; a mute is not a stopped strumming hand.",
+      "drill": "On one shape, count 1 & 2 & 3 & 4 &. Play downstrokes on beats 1 and 3, gentle muted attacks on 2 and 4, with silent up-motion. Add a light upstroke when steady. Then practice B/E every two beats.",
+      "apply": "Use the PDF's intro or verse. Begin with the chord changes only, then add a few printed x attacks. Copy the exact busy pattern only when ready.",
+      "check": "Play eight measures with clean chord starts and clearly percussive muted attacks without losing the beat."
+    },
+    {
+      "title": "3. Pre-chorus and chorus",
+      "ref": "Page 1 · mm. 13–16; page 2 mm. 29–36",
+      "tempo": "60 → 87 BPM",
+      "learn": "The V chord F♯ creates tension before resolving back to B. The chorus has quicker changes and sustained chords. A held chord should keep sounding while your hand keeps time.",
+      "drill": "Practice F♯/E/B with one bar per shape; then shorten to two beats each. Accent beats 2 and 4 softly. Lift pressure on muted hits, not the entire hand.",
+      "apply": "Follow the chord starts in the printed pre-chorus and chorus; keep the longer held E chord ringing where written in mm. 35–36.",
+      "check": "Play these two sections through with clean changes and no rushing, first slowed and then near chart tempo."
+    },
+    {
+      "title": "4. Play along from start to finish",
+      "ref": "Pages 1–4 · intro, verses, choruses, solo backing, outro",
+      "tempo": "82–87 BPM · follow chart tempo shifts",
+      "learn": "This is a rhythm guitar track even where the section is labelled Solo. Keep the groove simple; contrast the quieter verse with a stronger chorus.",
+      "drill": "Alternate four clean downstrokes and your light eighth-note groove. Take a short break if barre grip fatigues. Use the compact voicings consistently before adding full ones.",
+      "apply": "Play with the recording and your tab; keep accompanying during the solo backing on p. 3.",
+      "check": "Complete one uninterrupted accompaniment with steady timing and clean muted strokes."
+    },
+    {
+      "title": "Bonus. Full barres and printed rhythm",
+      "ref": "Page 1 · mm. 1–4, 13–16; page 2 chorus",
+      "tempo": "50–87 BPM",
+      "learn": "Build the A-shape B and E-shape F♯ barre chords with fingertip precision, then use short sixteenth-note groupings and controlled rests.",
+      "drill": "Hold each full shape for two seconds, release and recover. Practice slow changes with only the strings you can sound cleanly. Count 1 e & a before attempting sixteenths.",
+      "apply": "Use the printed chord grips and rhythms in short sections, never forcing endurance to keep up.",
+      "check": "Clean full-shape changes and one printed four-bar rhythm fragment three times."
+    }
+  ]
+},
+{
+  "key": "inmylife",
+  "id": "coach-in-my-life",
+  "title": "In My Life",
+  "artist": "The Beatles",
+  "level": "Intermediate · 3.5/5; simplified open shapes approachable",
+  "meter": "4/4 · chart ♩ = 103, brief 2/4 near ending · A major · no capo",
+  "goal": "Learn major-to-minor chord color, bass-led accompaniment and flowing changes. Study the open-position acoustic arrangement first; add the tab’s higher grips later.",
+  "source": "The Beatles – In My Life – Pro.pdf, 2 pages. Intro mm. 1–4, verse mm. 5–12, chorus mm. 13–20 (p. 1). Solo section mm. 39–46 shows this accompaniment track, followed by chorus m. 47 and outro m. 55 (p. 2); m. 58 is 2/4 before returning to 4/4.",
+  "routine": "15–18 minutes: 5 minutes chord pairs and D-to-Dm comparison; 5 minutes verse; 5 minutes chorus and play-along. Keep quarter notes until the changes are easy.",
+  "scales": [
+    [
+      "A major",
+      "A B C♯ D E F♯ G♯",
+      " · I, IV, V, vi; compare chromatic notes outside this scale.",
+      9,
+      "ion"
+    ],
+    [
+      "D major triad",
+      "D F♯ A",
+      " · IV: the F♯ is its major third.",
+      2,
+      "maj"
+    ],
+    [
+      "D minor triad",
+      "D F A",
+      " · Borrowed iv: only the third moves F♯ → F, making a bittersweet sound.",
+      2,
+      "min"
+    ],
+    [
+      "F♯ minor triad",
+      "F♯ A C♯",
+      " · vi: relative minor harmony.",
+      6,
+      "min"
+    ],
+    [
+      "G major triad",
+      "G B D",
+      " · Borrowed ♭VII in the chorus; G natural is outside A major.",
+      7,
+      "maj"
+    ],
+    [
+      "A major triad",
+      "A C♯ E",
+      " · I: your resolution point.",
+      9,
+      "maj"
+    ]
+  ],
+  "coreStages": 4,
+  "stages": [
+    {
+      "title": "1. Map the open shapes",
+      "ref": "Page 1 · mm. 1–12",
+      "tempo": "50–65 BPM",
+      "learn": "A x02220, E 022100, D xx0232, Dm xx0231, small F♯m xx4222. The printed track uses A and D higher on the neck too, but these are equivalent simpler voicings.",
+      "drill": "Alternate A/E eight times. Then D/Dm: keep ring on B3, move the top E string from fret 2 to fret 1 with the required refingering; keep G2. Hear F♯ become F. Pick chord tones separately.",
+      "apply": "Play the opening A/E harmony from mm. 1–4 and locate the D/Dm contrast in m. 7 and again m. 11.",
+      "check": "Eight A/E and D/Dm changes at 60 BPM with an audible, clean third change."
+    },
+    {
+      "title": "2. Verse: bass-to-strum movement",
+      "ref": "Page 1 · mm. 5–12",
+      "tempo": "55 → 85 BPM",
+      "learn": "The printed rhythm guitar has bass notes, chord attacks and lighter arpeggios. First play simplified strums; F♯m is a small closed shape that needs care.",
+      "drill": "On A and E practice a bass-root downstroke on 1 followed by a gentle chord on beats 2, 3, 4. Practice F♯m ↔ D and Dm ↔ A with two beats per shape.",
+      "apply": "Use your chart to follow the verse harmony, substituting the open chord shapes where the tab uses higher-position grips. Add bass notes only after the changes are smooth.",
+      "check": "Play mm. 5–12 accompaniment twice at 80 BPM without pausing when D changes quality."
+    },
+    {
+      "title": "3. Chorus: borrowed colors",
+      "ref": "Page 1 · mm. 13–20",
+      "tempo": "60 → 90 BPM",
+      "learn": "Notice F♯m, D/A, G and A in the chart. G is ♭VII in A major, another borrowed color. The later B-root power grip has no third; don't assume it is B minor from the tab alone.",
+      "drill": "Practice G ↔ A and F♯m ↔ D. Use a compact B5 x244xx for the printed B-root figure; practice moving B5 into D. Listen for the change from G natural to G♯ elsewhere.",
+      "apply": "Play the chorus from your PDF at a steady pulse: simplify repeated eighth-note attacks and let chords ring where needed.",
+      "check": "Play the chorus and return to the next section without losing time."
+    },
+    {
+      "title": "4. Accompany with dynamics and a clean ending",
+      "ref": "Pages 1–2 · entire song",
+      "tempo": "75 → 103 BPM",
+      "learn": "Treat the solo label as accompaniment, not the keyboard solo. Preserve the short two-beat measure near the ending; don't add two extra beats.",
+      "drill": "Rehearse lighter verse strumming and stronger chorus; count four beats in regular measures, then two in m. 58. Practice the ending slowly using the source.",
+      "apply": "Follow the entire arrangement, keeping open shapes and the original rhythm only where manageable.",
+      "check": "One uninterrupted simplified play-along with the ending counted correctly at a comfortable tempo; work gradually toward 103."
+    },
+    {
+      "title": "Bonus. Move the shapes up the neck",
+      "ref": "Page 1 · mm. 5–12; page 2 mm. 39–46",
+      "tempo": "45–65 BPM",
+      "learn": "The tab moves from open shapes into upper-position A, D and Dm grips and small bass fills. Identify the roots and thirds before changing position.",
+      "drill": "Find A at low E5 and D at A5. Practice a single high A grip, then the D-to-Dm change and release your hand between attempts.",
+      "apply": "Work from the source in two-bar snippets, gradually incorporating the bass notes and specific rhythms.",
+      "check": "Play one selected two-bar high-position excerpt with clear chord tones and bass attacks three times."
+    }
+  ]
+},
+{
+  "key": "beautifulmess",
+  "id": "coach-beautiful-mess",
+  "title": "A Beautiful Mess",
+  "artist": "Jason Mraz",
+  "level": "Challenging · 4.5/5 full arrangement; core is simplified",
+  "meter": "6/8 · chart ♩ = 60 at opening (swing indicated), later tempo/meter changes · E major · no capo",
+  "goal": "Start with a small, beautiful 6/8 acoustic accompaniment rather than the exact extended-chord and picking part. Revisit the original arrangement after mastering the other four lessons.",
+  "source": "Jason Mraz – A Beautiful Mess – Pro.pdf, 4 pages. Opening mm. 1–9 introduces partial G♯m7/F♯m7 and ringing upper A/B voicings; verse m. 10, pre-chorus m. 22, chorus m. 30 (p. 1); interlude m. 42 (p. 2), bridge m. 74 and final chorus m. 90 (p. 3). The ending changes tempo and briefly meter; follow the score, not a single fixed click.",
+  "routine": "10 minutes at first, after your easier songs: 3 minutes counting six, 3 minutes compact chord changes, 4 minutes one slow phrase. Full voicings and interlude are optional stretch work, not expected today.",
+  "scales": [
+    [
+      "E major",
+      "E F♯ G♯ A B C♯ D♯",
+      " · Tonal family; E is home. The actual part colors these chords with sevenths and open strings.",
+      4,
+      "ion"
+    ],
+    [
+      "G♯ minor 7",
+      "G♯ B D♯ F♯",
+      " · iii7; the high grips feature these chord tones.",
+      8,
+      "m7"
+    ],
+    [
+      "F♯ minor 7",
+      "F♯ A C♯ E",
+      " · ii7; a mellow minor-seventh sound.",
+      6,
+      "m7"
+    ],
+    [
+      "A add9",
+      "A C♯ E B",
+      " · IV color; open B and E ring against the movable A voicing.",
+      9,
+      "add9"
+    ],
+    [
+      "B major triad",
+      "B D♯ F♯",
+      " · V: later open strings add color beyond the triad.",
+      11,
+      "maj"
+    ]
+  ],
+  "coreStages": 3,
+  "stages": [
+    {
+      "title": "1. Feel two groups of three",
+      "ref": "Foundation · page 1 mm. 1–9",
+      "tempo": "40–50 dotted-quarter beats per minute for drill; not the printed quarter-note marking",
+      "learn": "6/8 has six eighth notes grouped 1-2-3, 4-5-6. Feel two big pulses. In a steady 6/8 drill, set the click to each dotted quarter and count three subdivisions between clicks.",
+      "drill": "On muted strings, make six small strokes; accent 1 and 4. On open E, play a soft bass note on 1 and light strum on 4. Use free wrist movement; no fingerpicking yet.",
+      "apply": "Listen to the intro and tap the two larger pulses. The chart's tempo marking uses a quarter note; this drill uses a dotted-quarter click intentionally, separate from the original swing feel.",
+      "check": "Count and play eight bars without losing the two-group feel."
+    },
+    {
+      "title": "2. Compact accompaniment chords",
+      "ref": "Page 1 · intro and verse mm. 2–21",
+      "tempo": "40–50 dotted-quarter BPM",
+      "learn": "Use E 022100, small G♯m xx6444, small F♯m xx4222, A x02220, B xx4442. These are triad simplifications, not the full tab. Add F♯m7 with xx2222 when comfortable (E/A/C♯/F♯).",
+      "drill": "Practice E ↔ A first, then G♯m ↔ F♯m and B ↔ E. Use a tiny barre if it is comfortable. One chord per six counts; then practice two chords per measure, three counts each.",
+      "apply": "Read the chord changes from the verse in your own tab, leaving out syncopated embellishments. Use the simpler grips and sustain notes instead of copying the picking. If a shape is too strenuous, play only its root and fifth.",
+      "check": "Play each pair cleanly eight times while counting six. No strain; don't rush the high-to-low changes."
+    },
+    {
+      "title": "3. A simplified verse and chorus",
+      "ref": "Page 1 · verse m. 10 and chorus m. 30; page 2 mm. 33–41",
+      "tempo": "40–50 dotted-quarter BPM · slow recording as needed",
+      "learn": "The arrangement blends E, G♯m7, F♯m7 and A/B harmonic colors. Simplify extensions to triads. In the chorus's later bars the F♯ dominant color can be simplified to F♯ major xx4322; hear the A♯ against earlier A natural.",
+      "drill": "Play bass on 1 and a gentle downstroke on 4; then optionally strum on 1 and 4. Practice a single quick A/B change with three counts each. Prioritize the compound pulse over exact embellishment.",
+      "apply": "Use the PDF section starts as landmarks and choose a short verse or chorus segment. Follow its harmony, substituting compact shapes. No need to tackle the interlude or ending yet.",
+      "check": "Accompany one verse or chorus at a slow tempo through its transitions. Complete core before attempting the bonus."
+    },
+    {
+      "title": "Bonus. Ringing voicings and exact picking",
+      "ref": "Pages 1–3 · mm. 22–29, 42–45, 82–89",
+      "tempo": "Start at half-speed with the source; count subdivisions",
+      "learn": "The printed voicings mix fretted bass and open treble strings. Aadd9 and B with open E make color tones, while the 2nd/4th-fret shapes introduce minor sevenths. 'Let ring' means sustain the notes; P.M. means palm mute. Slides need clean release.",
+      "drill": "Practice an Aadd9 x02420 or the high shape from the score; pick its strings one at a time. Compare G♯m7 and F♯m7 chord tones. Practice switching between similar high-position shapes while letting open strings sustain.",
+      "apply": "Pick two bars of the pre-chorus or interlude from your own PDF, slowly and with correct note lengths; later follow the changing meter and tempo near the ending. Do not attempt the whole arrangement until the earlier four songs feel secure.",
+      "check": "Three clean passes of your chosen two bars, with steady subdivisions and controlled ringing notes."
+    }
+  ]
+}
 ];
 const normalizedSong=s=>String(s||'').trim().toLowerCase();
-const guideFor=s=>s&&COACH_GUIDES.find(g=>normalizedSong(s.title)===normalizedSong(g.title)&&(!normalizedSong(s.artist)||normalizedSong(s.artist)===normalizedSong(g.artist)));
+const normalizedArtist=s=>{const a=normalizedSong(s);return ({'beatles':'the beatles','hootie':'hootie & the blowfish','hootie and the blowfish':'hootie & the blowfish','hootie  the blowfish':'hootie & the blowfish','matchbox 20':'matchbox twenty','matchbox20':'matchbox twenty'})[a]||a};
+const guideFor=s=>s&&COACH_GUIDES.find(g=>normalizedSong(s.title)===normalizedSong(g.title)&&(!normalizedArtist(s.artist)||normalizedArtist(s.artist)===normalizedArtist(g.artist)));
 const newGuidedSong=g=>({id:g.id,title:g.title,artist:g.artist,starter:g.key==='muse'?'muse':null,notes:'',practicePlan:'',excerpts:[],coachProgress:[]});
 const cleanCoachProgress=(p,g)=>Array.from({length:g?.stages.length||0},(_,i)=>Math.min(3,Math.max(0,Math.floor(Number(p?.[i])||0))));
 const stageProgress=s=>cleanCoachProgress(s.coachProgress,guideFor(s));
 const coreCount=g=>g.coreStages||g.stages.length;
 const coreDone=(s,g)=>stageProgress(s).slice(0,coreCount(g)).filter(n=>n===3).length;
-// v1 seeded Muse/Bon Jovi; v2 adds Santana without restoring previously deleted songs.
+// v1 seeded Muse/Bon Jovi; v2 added Santana; v3 adds acoustic songs, without restoring previously deleted songs.
+const guideVersion=g=>g.key==='muse'||g.key==='bon'?1:g.key==='santana'?2:3;
 function seedGuides(state){
  const version=state.coachSeededVersion??(state.coachSeeded?1:0);
- if(version>=2)return false;
+ if(version>=3)return false;
  for(const g of COACH_GUIDES){
-  if(version===1&&g.key!=='santana')continue;
+  if(guideVersion(g)<=version)continue;
   if(!state.songs.some(s=>guideFor(s)===g)&&state.songs.length<200)state.songs.push(newGuidedSong(g));
  }
- state.coachSeeded=true;state.coachSeededVersion=2;
+ state.coachSeeded=true;state.coachSeededVersion=3;
  return true;
 }
-let state={v:1,tracks:{},songs:COACH_GUIDES.map(newGuidedSong),coachSeeded:true,coachSeededVersion:2};
+let state={v:1,tracks:{},songs:COACH_GUIDES.map(newGuidedSong),coachSeeded:true,coachSeededVersion:3};
 function cleaned(x){
- const ret={v:1,tracks:{},songs:[],coachSeeded:x?.coachSeeded===true,coachSeededVersion:x?.coachSeededVersion===2?2:x?.coachSeeded===true?1:0};if(!x||typeof x!=='object')return ret;
+ const ret={v:1,tracks:{},songs:[],coachSeeded:x?.coachSeeded===true,coachSeededVersion:[1,2,3].includes(x?.coachSeededVersion)?x.coachSeededVersion:x?.coachSeeded===true?1:0};if(!x||typeof x!=='object')return ret;
  for(const inst of ['gtr','uke','bari']){
   const a=x.tracks?.[inst];if(!a||typeof a!=='object')continue;
   ret.tracks[inst]={cur:getLesson(a.cur)?a.cur:all[0].id,records:{}};
@@ -594,6 +1081,10 @@ function songScaleSteps(t){
  return end.slice(1).map((n,i)=>n-end[i]);
 }
 const songScaleRules={
+ maj:'Stack 1, 3 and 5. The major third is 4 semitones above the root; the fifth is 7.',
+ min:'Stack 1, ♭3 and 5. Lower only the third of the major triad by one fret.',
+ sus2:'Replace the major or minor third with the second degree: 1, 2, 5.',
+ add9:'Keep the major triad (1, 3, 5) and add degree 9, the second scale degree an octave higher.',
  Mp:'Build from the major scale: keep 1, 2, 3, 5 and 6; leave out 4 and 7.',
  mp:'Build from natural minor: keep 1, ♭3, 4, 5 and ♭7; leave out 2 and ♭6.',
  ion:'Start on the root and follow the major-scale step pattern. Use each note letter once.',

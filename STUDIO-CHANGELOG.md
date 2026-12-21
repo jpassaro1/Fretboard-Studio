@@ -77,3 +77,7 @@ Based on the original GitHub main commit 3bb051216bfcb04ac402bbf393a2215d9dcb30e
 - Add the Mustang GTX50, Champion 20 and BOSS Katana Head MkII to the home amplifier collection. The Katana uses its built-in monitor, with no external cabinet assumed.
 - Add individually curated Gear & Tone sections to Falling Down, Bed of Roses and Black Magic Woman, including recommended guitar, pickup and guitar controls, an amp-specific recipe for each of the three amps, onboard effects, an alternate guitar and listening/technique guidance. Settings are manually dialed starting points, not uploaded presets or verified artist rigs.
 - Preserve all existing song files, notes, mastery, practice and settings. Cache studio gear assets at v47.
+
+## Studio 3.1 — acoustic song practice
+- Five guided acoustic lessons: Let It Be, Unwell, Hold My Hand, In My Life and A Beautiful Mess, ordered by difficulty. Core chord-change practice and optional original-tab challenges, with technique, scale and chord construction, and source bar references. Let It Be's supplied part is lead guitar, so core accompaniment is a simplified study; the other four use simplified rhythm arrangements where needed. Standard tuning; optional capo 2 for Hold My Hand. Original PDF files remain on the user's device, not in the repository.
+- Migrate song-library guide seeds to v3; keep saved notes, progress and attachments, do not restore previously removed songs; recognize common artist variants.
