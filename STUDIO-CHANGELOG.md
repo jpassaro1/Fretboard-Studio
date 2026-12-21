@@ -85,3 +85,8 @@ Based on the original GitHub main commit 3bb051216bfcb04ac402bbf393a2215d9dcb30e
 ## Studio 3.2 — Let Her Cry
 - Add a beginner-friendly acoustic rhythm guide for Hootie & the Blowfish's Let Her Cry: G major, open G/D/Cadd9/Em chords, finger anchors, slow strumming through the verse and chorus, full-song accompaniment, and optional exact-rhythm work. References use the supplied PDF's measures; the original PDF is not bundled.
 - Migrate library guide seeds to v4, adding only this lesson for v3 libraries and preserving user content and progress.
+
+## Studio 3.3 — tab difficulty ratings
+- Display a color-coded, arrangement-specific 1–5 difficulty on each reviewed song's library row, with a separate easier practice version rating where applicable.
+- Explain technique, rhythm, position and chord demands in each song detail; offer a suggested starting section. The nine reviewed guides receive individual ratings; unreviewed uploads remain Not rated rather than inferring technique difficulty from extracted pitch classes.
+- Ratings are instructional metadata only; saved song data and mastery are unchanged. Bump cache to v50.
