@@ -313,5 +313,110 @@
       return {text:chords.length||key?[...meta,chords.join(' ')].filter(Boolean).join('\n'):'',count:chords.length,kind:'chords',key};
     }finally{clearTimeout(timeout);if(worker)await worker.terminate().catch(()=>{})}
   }
-  root.StudioScreenshot={decode,read,metadata,chordsFromText,tabFromText,findRows,TUNINGS};
+  // PDF import stays local. Native PDF glyph positions avoid OCR guessing
+  // when the score has an embedded text layer (as Ultimate Guitar Pro does).
+  const PDF_CDN=CDN+'pdfjs-dist@4.10.38/build/';
+  let pdfLoader=null;
+  const isPDF=f=>f?.type==='application/pdf'||/\.pdf$/i.test(f?.name||'');
+  function loadPDF(){
+    if(!pdfLoader)pdfLoader=import(PDF_CDN+'pdf.min.mjs').then(p=>{
+      p.GlobalWorkerOptions.workerSrc=PDF_CDN+'pdf.worker.min.mjs';return p;
+    }).catch(()=>{pdfLoader=null;throw new Error('Could not load the PDF reader. Check your internet connection and try again.')});
+    return pdfLoader;
+  }
+  function pageSelection(range,total){
+    const raw=String(range||'').trim();
+    if(!raw)return Array.from({length:Math.min(total,6)},(_,i)=>i+1);
+    const selected=new Set();
+    for(const part of raw.replace(/[–—]/g,'-').split(',')){
+      const m=part.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);
+      if(!m)throw new Error('Enter PDF page numbers like 1-3 or 1,3.');
+      const a=+m[1],b=+(m[2]||m[1]);
+      if(a<1||b<a||b>total)throw new Error('This PDF has '+total+' pages. Choose pages 1–'+total+'.');
+      if(b-a>=6)throw new Error('Read up to six pages per import. Create a new excerpt for more pages.');
+      for(let i=a;i<=b;i++)selected.add(i);
+    }
+    if(selected.size>6)throw new Error('Read up to six pages per import.');
+    return [...selected].sort((a,b)=>a-b);
+  }
+  function nativeTab(items,viewport,groups,tuning,w){
+    const notes=[];
+    // PDF.js text baseline is not glyph center. For ordinary fret digits
+    // the center is roughly 0.35 em above baseline; reject numbers between rows.
+    for(const group of groups){
+      const entries=[];
+      for(const item of items){
+        if(!item.str||!item.transform)continue;
+        const raw=item.str.trim();
+        if(!/^\d{1,2}(?:\s+\d{1,2})*$/.test(raw))continue;
+        const [x,y]=viewport.convertToViewportPoint(item.transform[4],item.transform[5]);
+        const height=Math.abs(item.height||Math.hypot(item.transform[2],item.transform[3]))*viewport.scale;
+        if(height<group.spacing*.55||height>group.spacing*1.8||x<w*.04)continue;
+        const center=y-height*.35;
+        let row=-1,d=Infinity;
+        group.rows.forEach((r,i)=>{const delta=Math.abs(r.y-center);if(delta<d){d=delta;row=i}});
+        if(d>group.spacing*.20)continue;
+        const nums=raw.split(/\s+/);
+        nums.forEach((v,i)=>{if(+v<=24)entries.push({x:x+i*Math.max(1,item.width*viewport.scale/nums.length),n:(tuning[row]+ +v)%12})});
+      }
+      entries.sort((a,b)=>a.x-b.x);notes.push(...entries.map(e=>e.n));
+    }
+    return notes;
+  }
+  function textLines(items,viewport){
+    const rows=[];
+    for(const item of items){
+      if(!item.str?.trim()||!item.transform)continue;
+      const [x,y]=viewport.convertToViewportPoint(item.transform[4],item.transform[5]);
+      const height=Math.abs(item.height||12)*viewport.scale;
+      let row=rows.find(r=>Math.abs(r.y-y)<=Math.max(1,Math.min(5,height*.22)));
+      if(!row){row={y,items:[]};rows.push(row)}
+      row.items.push({x,text:item.str.trim()});
+    }
+    return rows.sort((a,b)=>a.y-b.y).map(r=>r.items.sort((a,b)=>a.x-b.x).map(i=>i.text).join(' ')).join('\n');
+  }
+  async function readPDF(file,kind,tuningId,range,progress,active=()=>true){
+    progress('Opening PDF on your device…');
+    const pdfjs=await loadPDF();if(!active())throw new Error('Scan cancelled.');
+    const data=new Uint8Array(await file.arrayBuffer());
+    const task=pdfjs.getDocument({data,isEvalSupported:false,enableXfa:false});
+    let doc;
+    try{
+      doc=await task.promise;
+      const selected=pageSelection(range,doc.numPages),materials=[],meta=new Set(),unreadable=[];
+      let count=0,nativePages=0;
+      const tuning=TUNINGS[tuningId]||TUNINGS.guitar;
+      for(const n of selected){
+        if(!active())throw new Error('Scan cancelled.');
+        const report=m=>progress('PDF page '+n+'/'+doc.numPages+' · '+m);
+        report('Reading music…');
+        const page=await doc.getPage(n),base=page.getViewport({scale:1});
+        const viewport=page.getViewport({scale:Math.min(4,2600/Math.max(base.width,base.height))});
+        const {items}=await page.getTextContent();
+        const lines=textLines(items,viewport);
+        metadata(lines).forEach(m=>meta.add(m));
+        let values=kind==='tab'?tabFromText(lines,tuning):chordsFromText(lines);
+        let c=null;
+        if(kind==='tab'&&values.length<3){
+          c=canvas(Math.ceil(viewport.width),Math.ceil(viewport.height));
+          await page.render({canvasContext:c.getContext('2d',{willReadFrequently:true}),viewport,background:'white'}).promise;
+          values=nativeTab(items,viewport,findRows(binary(c),tuning.length),tuning,c.width);
+        }
+        if(values.length>=2){
+          nativePages++;count+=values.length;
+          materials.push(kind==='tab'?'Notes: '+values.map(v=>NAMES[v]).join(' '):values.join(' '));
+        }else{
+          if(!c){c=canvas(Math.ceil(viewport.width),Math.ceil(viewport.height));await page.render({canvasContext:c.getContext('2d',{willReadFrequently:true}),viewport,background:'white'}).promise}
+          const found=await read(c,kind,tuningId,report,active);
+          if(found.text){materials.push(found.text);count+=found.count}else unreadable.push(n);
+        }
+        page.cleanup();
+        if(c){c.width=1;c.height=1}
+      }
+      const text=[...meta,...materials].join('\n');
+      const info='Pages '+selected.join(', ')+' of '+doc.numPages+'. '+(nativePages?'Used embedded text on '+nativePages+' page'+(nativePages===1?'':'s')+'. ':'')+(unreadable.length?'No music read on page(s) '+unreadable.join(', ')+'. ':'')+(!String(range||'').trim()&&doc.numPages>6?'Only the first six pages were scanned; choose another range for the rest. ':'');
+      return {text:count||[...meta].some(m=>m.startsWith('Key:'))?text:'',count,kind,key:[...meta].some(m=>m.startsWith('Key:')),info};
+    }finally{await task.destroy().catch(()=>{})}
+  }
+  root.StudioScreenshot={decode,read,readPDF,isPDF,metadata,chordsFromText,tabFromText,findRows,nativeTab,pageSelection,TUNINGS};
 })(typeof window!=='undefined'?window:globalThis);

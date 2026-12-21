@@ -426,7 +426,7 @@ body.m-key #neckwrap,body.m-key #staff,body.m-key #hear,body.m-guide #neckwrap,b
 .gdcard>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.gdcard b{font:700 21px "Barlow Condensed",sans-serif}.gdcard small{color:var(--mute);font-size:12px}
 .gdcard p{margin:4px 0}.gdcard ul{margin:4px 0 8px;padding-left:20px;font-size:14px}.gdcard ul li{margin:2px 0}
 </style>
-<link rel="stylesheet" href="studio.css?v=37">
+<link rel="stylesheet" href="studio.css?v=39">
 </head>
 <body class="m-name" data-stage="studio">
 <div class="wrap">
@@ -591,17 +591,17 @@ body.m-key #neckwrap,body.m-key #staff,body.m-key #hear,body.m-guide #neckwrap,b
     <div class="seg"><button class="chip" id="mtacc">Accent beat 1</button><button class="btn" id="mttap">Tap tempo</button><button class="btn primary" id="mtgo">▶ Start</button></div>
   </div>
   <div id="kfview">
-    <section class="kfimport" aria-label="Import a screenshot">
-      <h3 class="kfh">Read a screenshot</h3>
-      <p class="note">Choose a screenshot from Ultimate Guitar or another music app. Check the recognized music before finding the key.</p>
+    <section class="kfimport" aria-label="Import a screenshot or PDF">
+      <h3 class="kfh">Read a screenshot or PDF</h3>
+      <p class="note">Choose a screenshot or downloaded PDF from Ultimate Guitar or another music app. Check the recognized music before finding the key.</p>
       <div class="kfimport-fields">
-        <label>Screenshot type<select id="kfkind"><option value="chords">Chord sheet / key label</option><option value="tab">Tab / riff (fret numbers)</option></select></label>
+        <label>File type<select id="kfkind"><option value="chords">Chord sheet / key label</option><option value="tab">Tab / riff (fret numbers)</option></select></label>
         <label id="kftuning-label" hidden>Tab tuning<select id="kftuning"><option value="guitar">Guitar · standard</option><option value="dropd">Guitar · Drop D</option><option value="uke">Ukulele · GCEA</option><option value="bari">Baritone ukulele · DGBE</option></select></label>
       </div>
-      <input id="kfimage" type="file" accept="image/*" hidden>
-      <div class="seg"><button class="btn primary" id="kfpick">Choose screenshot</button><button class="btn" id="kfscan" disabled>Read screenshot</button><button class="btn" id="kfremove" hidden>Remove</button></div>
+      <input id="kfimage" type="file" accept="image/*,application/pdf,.pdf" hidden><label id="kfpages-label" hidden>PDF pages (blank = first six)<input id="kfpages" type="text" placeholder="1–3 or 1,3" autocomplete="off"></label>
+      <div class="seg"><button class="btn primary" id="kfpick">Choose image or PDF</button><button class="btn" id="kfscan" disabled>Read file</button><button class="btn" id="kfremove" hidden>Remove</button></div>
       <img id="kfpreview" hidden alt="Selected screenshot for recognition">
-      <p class="note" id="kfscanstatus" aria-live="polite">The first scan downloads a text reader. Screenshots are processed on your device.</p>
+      <p class="note" id="kfscanstatus" aria-live="polite">The first scan downloads a text reader. Images and PDFs are processed on your device.</p>
       <details class="kfscanhelp"><summary>Tips for better scans</summary><p class="note">Crop out menus and ads. For tabs, include all six guitar strings (or four ukulele strings) and clear fret numbers. Graphical tabs can be difficult to read; check the extracted notes. Standard notation alone is not supported. If the screenshot shows a capo or tuning, verify it in the text below.</p></details>
     </section>
     <label for="kftext" class="kflab">Chords or notes to analyze</label>
@@ -609,9 +609,9 @@ body.m-key #neckwrap,body.m-key #staff,body.m-key #hear,body.m-guide #neckwrap,b
     <textarea id="kftext" rows="7" placeholder="Capo 2&#10;G        Em&#10;Words of the song...&#10;C        D" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
     <div class="seg"><button class="btn primary" id="kfgo">Find the key</button><button class="btn" id="kfpaste">Paste</button><button class="btn" id="kfex">Try an example</button><button class="btn" id="kfclr">Clear</button></div>
     <div id="kfres" aria-live="polite"></div>
-    <p class="note">Your text and screenshots stay on your device. Key and scale suggestions are estimates, especially for short riffs.</p>
+    <p class="note">Your files and text stay on your device. Key and scale suggestions are estimates, especially for short riffs.</p>
   </div>
-  <div id="lsview"></div>
+  <div id="lsview"><div id="studio-study-view"></div><div id="studio-legacy-view" hidden></div></div>
   <div id="ruview">
     <div class="seg"><button class="chip" data-rutab="s">Scales</button><button class="chip" data-rutab="c">Chords</button>
       <label class="rulab">Examples in <select id="ruroot" aria-label="Key for examples"></select></label></div>
@@ -715,7 +715,7 @@ body.m-key #neckwrap,body.m-key #staff,body.m-key #hear,body.m-guide #neckwrap,b
       <div id="bmsg" class="note" aria-live="polite"></div></div></div>
     <div class="row"><span>Progress</span><div><button class="btn warn" id="reset">Reset note mastery</button></div></div>
     <details class="studio-feature-notes"><summary>All feature notes</summary><p class="note">Lessons: a 6-level, 35-lesson guitar course. Each step opens the right tool, already set up. Compare: on Map → Scales &amp; arpeggios, add a second scale. Red notes are only in the first scale, blue only in the second, purple in both, with suggested pairs like major + minor pentatonic. Instrument: switch between guitar, ukulele (GCEA, high or low G, or D tuning) and baritone ukulele (DGBE). Guitar-only tools (solos, CAGED, triads, octave shortcuts, call and response) are hidden on ukulele. My tabs: write down riffs by tapping, playing, pasting tab or typing notes from sheet music, then play them back. Scale rules: the whole/half step pattern for every scale and the formula for every chord; the rule also shows above the neck when you pick a scale on the Map. Steps: learn how many half steps apart notes are on neighboring strings, to think about scales vertically. Key finder: paste a song's chords to get its key and the scales to learn. Keep screen awake (on by default) stops your phone from locking while the app is open. Guide: every tool explained; tap "? How this works" on any screen. Chords: changes in time, one-minute changes and strumming patterns. Games → Chord ear: name chord types by sound. Metronome: time signatures, subdivisions and tap tempo. Solos: loop chosen bars and speed up each pass. Tuner: auto, chromatic or one string at a time, with alternate tunings, reference tones and A4 calibration. Games: a 60-second challenge and call and response (the app plays a lick, you play it back). Map → Keys &amp; progressions: the chords in every key with common progressions to loop. Solos: ten original practice solos, easiest first, in any key, with tab, playback, slow-down and backing, plus ten real solos to learn next. Turn your phone sideways for a guitar-style neck; Low E on top shows it the way you see it while playing. Today: a guided 12-minute session that levels up as you improve. Tempo: metronome drills, on your guitar or in the app. Map also has triads and inversions, and backing tracks (drone, chord loop, 12-bar blues) to improvise over. Name it: a dot appears, you pick the note. Find it: you get a note and a string, you tap the fret. Read it: a note appears on the staff, you tap where it's played. Play it: play the note on your real guitar. With Start listening, the app hears it through the microphone (works in the installed iPhone app, not inside Claude). Without the mic, tap Show me to check yourself. Any spot with that exact pitch counts. Chords &amp; scales: name a chord or scale tone, then see every one of those tones on the neck. Explore shows any chord or scale as a map. Map: see your progress, every spot for the notes you pick (with a find-them-all game), any chord or scale across the neck or one position at a time, chords as tab in every position up the neck, and the five CAGED shapes with pentatonic or full-scale notes around them. Slow or wrong answers come up more often. Hear it first plays each note before you answer, to train your ear. The staff shows the real pitch on treble or bass clef. Guitar music is written an octave higher than it sounds, so switch the staff to Guitar to read it like guitar sheet music. On a keyboard, press A–G to answer and Enter for the next question.</p></details>
-    <p class="note">Studio edition 2.4 · based on version 27</p>
+    <p class="note">Studio edition 2.5 · based on version 27</p>
   </details>
   </main>
 </div>
@@ -728,8 +728,9 @@ body.m-key #neckwrap,body.m-key #staff,body.m-key #hear,body.m-guide #neckwrap,b
   <button data-studio-page="settings" aria-label="Settings and backup"><span aria-hidden="true">⚙</span>Settings</button>
 </div></nav>
 
-<script src="studio-plus.js?v=37"></script>
-<script src="key-screenshot.js?v=37"></script>
+<script src="studio-plus.js?v=39"></script>
+<script src="key-screenshot.js?v=39"></script>
+<script src="studio-study.js?v=39"></script>
 <script>
 {
 const OPEN=[40,45,50,55,59,64], SN=['Low E','A','D','G','B','High E'], SL=['E','A','D','G','B','e'], TUNINGS=[];
@@ -1021,7 +1022,7 @@ function renderTop(){
   document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===S.mode));syncNav();
   const q=$('q');
   if(S.mode==='chords'){const [a,b]=ctPrompt();q.innerHTML=a;$('stats').textContent=b;
-  }else if(S.mode==='lessons'){const nx=lsNext();q.innerHTML=`<small>Lessons</small><span>${nx?'Level '+(nx.li+1)+': '+nx.t:'Course complete'}</span>`;$('stats').textContent='Open a lesson, do its steps, then mark it done.';
+  }else if(S.mode==='lessons'){const nx=StudioStudy.next();q.innerHTML=`<small>Learning path</small><span>${nx?nx.title:'Course complete'}</span>`;$('stats').textContent='Learn the rules, play together, then play from memory.';
   }else if(S.mode==='tabs'){const [a,b]=tbPrompt();q.innerHTML=a;$('stats').textContent=b;
   }else if(S.mode==='rules'){q.innerHTML=`<small>Scale rules</small><span>The step pattern behind every scale</span>`;$('stats').textContent='';
   }else if(S.mode==='steps'){const [a,b]=spPrompt();q.innerHTML=a;$('stats').textContent=b;
@@ -2727,7 +2728,7 @@ function kfRender(){
   const el=$('kfres');if(!el)return;if(!KF.res){el.innerHTML='';return}
   const {p,r}=KF.res;
   if(r.err){el.innerHTML=`<p class="kfwarn">${r.err==='notesfew'?"I need at least three distinct notes to make a useful guess. Add more of the riff or its chords.":r.err==='none'?"I couldn't find any chord names or notes. Try a clearer screenshot, paste chords (for example <b>G Em C D</b>), or enter Notes: A C# E.":'I only found one chord ('+r.chords[0].nm+'). Add more of the song so I can work out the key.'}</p>`;return}
-  if(r.evidence){kfRenderEvidence(el,p,r);return}
+  if(r.evidence){kfRenderEvidence(el,p,r);el.insertAdjacentHTML('beforeend','<div class="seg"><button class="btn primary" data-kflibrary="1">Save to song library</button></div>');return}
   const shift=(p.capo||0)-(p.half?1:0),snd=(r.t+shift+12)%12,shapes=kfKey(r.t,r.mode),sounds=kfKey(snd,r.mode);
   const recs=kfRecs(r,snd);
   let h=`<div class="kfkey"><small>${shift?'Sounds in':'Key'}</small><b>${sounds}</b>`;
@@ -2740,7 +2741,7 @@ function kfRender(){
   h+=`<p class="tabcap">Numbers show each chord's place in the key${shift?' (for the shapes you play)':''}. ${outs.length?'Faded chords are outside the key: '+outs.map(x=>x.nm).join(', ')+'.':'Every chord fits the key.'}</p>`;
   h+=`<h3 class="kfh">Scales to learn for this song</h3><ol class="kfrecs">`+recs.map((x,i)=>`<li><div><b>${x.name}</b>${i===0?' <em>Best start</em>':''}<p>${x.why}</p></div><button class="btn" data-kfmap="${x.id}" data-root="${x.root}">Show on neck</button></li>`).join('')+`</ol>`;
   h+=`<p class="tabcap">Where to start: ${recs[0].name}, ${kfFret(snd)}.${p.capo?` With the capo on, treat it as the nut and use the ${(TT(recs[0].id).m?KEYMIN:KEYMAJ)[(r.t-(p.half?1:0)+12)%12]} shapes above it.`:''}</p>`;
-  h+=`<div class="seg"><button class="btn" data-kfkeys="1">See all chords in ${sounds}</button></div>`;
+  h+=`<div class="seg"><button class="btn" data-kfkeys="1">See all chords in ${sounds}</button><button class="btn primary" data-kflibrary="1">Save to song library</button></div>`;
   el.innerHTML=h;
 }
 function kfSoundShift(p,r){return r.evidence==='label'?0:(p.capo||0)-(p.half?1:0)}
@@ -2781,15 +2782,16 @@ function kfInit(){
   $('kfpaste').addEventListener('click',async()=>{try{const t=await navigator.clipboard.readText();if(t){$('kftext').value=t;kfRun();return}}catch(e){}
     $('kftext').focus();$('kfres').innerHTML='<p class="kfwarn">Tap in the box, then tap Paste on your keyboard menu.</p>'});
   $('kfres').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.kflibrary){StudioStudy.openLibrary($('kftext').value);return}
     if(b.dataset.kfmap){S.mp.show='scale';S.mp.type=b.dataset.kfmap;S.mp.root=+b.dataset.root;S.mp.pos=0;S.mp.cmp='';if(KF.res&&KF.res.r.blues&&b.dataset.kfmap==='mp'){S.mp.cmp='Mp';S.mp.cr=S.mp.root}setMode('map');scrollTo({top:0})}
     else if(b.dataset.kfkeys&&KF.res){const r=KF.res.r,p=KF.res.p;S.mp.show='keys';S.mp.kq=r.mode;S.mp.root=((r.t+kfSoundShift(p,r))%12+12)%12;S.mp.kc=-1;S.mp.prog=0;setMode('map');scrollTo({top:0})}});
 }
 
 function kfScreenshotInit(){
   const file=$('kfimage'),preview=$('kfpreview'),status=$('kfscanstatus'),button=$('kfscan'),pick=$('kfpick'),remove=$('kfremove'),kind=$('kfkind'),tuning=$('kftuning');
-  let image=null,busy=false,version=0;
-  const sync=()=>{button.disabled=busy||!image;pick.disabled=busy;kind.disabled=busy;tuning.disabled=busy;remove.hidden=!image;remove.disabled=false;preview.hidden=!image};
-  const clear=()=>{version++;image=null;busy=false;preview.removeAttribute('src');file.value='';status.textContent='The first scan downloads a text reader. Screenshots are processed on your device.';sync()};
+  let image=null,pdfFile=null,busy=false,version=0;
+  const sync=()=>{button.disabled=busy||(!image&&!pdfFile);pick.disabled=busy;kind.disabled=busy;tuning.disabled=busy;remove.hidden=!image&&!pdfFile;remove.disabled=false;preview.hidden=!image;$('kfpages-label').hidden=!pdfFile;$('kfpages').disabled=busy};
+  const clear=()=>{version++;image=null;pdfFile=null;$('kfpages').value='';busy=false;preview.removeAttribute('src');file.value='';status.textContent='The first scan downloads a text reader. Images and PDFs are processed on your device.';sync()};
   kind.addEventListener('change',()=>{$('kftuning-label').hidden=kind.value!=='tab'});
   pick.addEventListener('click',()=>file.click());
   remove.addEventListener('click',clear);
@@ -2797,31 +2799,32 @@ function kfScreenshotInit(){
   async function choose(f){
     if(!f)return;
     const v=++version;
-    image=null;busy=true;preview.removeAttribute('src');status.textContent='Opening screenshot…';sync();
+    image=null;pdfFile=null;busy=true;preview.removeAttribute('src');status.textContent='Opening file…';sync();
     try{
-      if(f.size>25*1024*1024)throw new Error('Choose a screenshot under 25 MB.');
+      if(f.size>25*1024*1024)throw new Error('Choose a file under 25 MB.');
+      if(StudioScreenshot.isPDF(f)){pdfFile=f;$('kfpages').value='';kind.value='tab';$('kftuning-label').hidden=false;status.textContent=f.name+' · Ready. Select tab or chords, choose pages, then Read file.';return}
       const c=await StudioScreenshot.decode(f);
       if(v!==version)return;
-      image=c;preview.src=c.toDataURL('image/jpeg',.85);status.textContent='Ready. Choose the screenshot type, then tap Read screenshot.';
+      image=c;preview.src=c.toDataURL('image/jpeg',.85);status.textContent='Ready. Choose the screenshot type, then tap Read file.';
     }catch(e){if(v===version)status.textContent=e.message||'Could not open this screenshot.'}
     finally{if(v===version){busy=false;sync()}}
   }
   file.addEventListener('change',()=>{const f=file.files&&file.files[0];file.value='';choose(f)});
   $('kfview').addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])].find(f=>f.type.startsWith('image/'));if(f){e.preventDefault();choose(f)}});
   button.addEventListener('click',async()=>{
-    if(!image||busy)return;
+    if((!image&&!pdfFile)||busy)return;
     const v=++version;busy=true;sync();
     const tell=s=>{if(v===version)status.textContent=s};
     try{
-      const r=await StudioScreenshot.read(image,kind.value,tuning.value,tell,()=>v===version);
+      const r=pdfFile?await StudioScreenshot.readPDF(pdfFile,kind.value,tuning.value,$('kfpages').value,tell,()=>v===version):await StudioScreenshot.read(image,kind.value,tuning.value,tell,()=>v===version);
       if(v!==version)return;
-      if(!r.text){tell('No readable '+(kind.value==='tab'?'fret numbers':'chords or key label')+' found. Crop to the music, try the other screenshot type, or enter the music below. Your previous text was kept.');return}
+      if(!r.text){tell('No readable '+(kind.value==='tab'?'fret numbers':'chords or key label')+' found. Crop to the music, try the other file type, or enter the music below. Your previous text was kept.');return}
       const target=$('kftext');
       // Preserve prior text until successful recognition; never replace edited input silently.
-      if(target.value.trim()&&target.value.trim()!==r.text.trim()&&!confirm('Replace the current Key Finder text with the recognized screenshot?')){tell('Previous text kept. Read the screenshot again when you are ready to replace it.');return}
+      if(target.value.trim()&&target.value.trim()!==r.text.trim()&&!confirm('Replace the current Key Finder text with the recognized file?')){tell('Previous text kept. Read the file again when you are ready to replace it.');return}
       target.value=r.text;KF.res=null;kfRender();renderTop();
-      tell((r.count?'Recognized '+r.count+' '+(r.kind==='tab'?'note'+(r.count===1?'':'s'):'chord'+(r.count===1?'':'s')):'Recognized a printed key')+'. Check the editable text below, including capo and tuning, then tap Find the key.');
-    }catch(e){tell(e.message||'Could not read the screenshot. Try a clearer image.')}
+      tell((r.count?'Recognized '+r.count+' '+(r.kind==='tab'?'note'+(r.count===1?'':'s'):'chord'+(r.count===1?'':'s')):'Recognized a printed key')+'. '+(r.info||'')+'Check the editable text below, including capo and tuning, then tap Find the key.');
+    }catch(e){tell(e.message||'Could not read the file. Try another page or a clearer image.')}
     finally{if(v===version){busy=false;sync()}}
   });
   sync();
@@ -2837,7 +2840,7 @@ const GUIDE=[
  {id:'tempo',sec:'Practice',t:'Tempo',what:'Find notes in time with a click, so finding them becomes automatic.',how:['Choose On your instrument or In the app.','Set the speed with − and +, or turn on Auto speed.','Tap Start. Listening is optional.'],kw:'metronome speed drill bpm timing',go:{m:'tempo'}},
  {id:'chords',sec:'Practice',t:'Chords',what:'Chord changes in time, one-minute changes, and strumming patterns.',how:['Pick two or more chords.','Changes in time: switch on the beat.','One-minute changes: count your changes and beat your best.','Strumming: follow the pattern with the click.'],kw:'chord changes switching strum strumming pattern rhythm one minute',go:{m:'chords'}},
  {id:'games',sec:'Practice',t:'Games',what:'Three games: a 60-second challenge, call and response, and chord ear.',how:['60-second challenge: name as many notes as you can.','Call and response (guitar only): the app plays a lick, you play it back.','Chord ear: hear a chord and name its type.'],kw:'fun game challenge ear training lick call response chord ear',go:{m:'games'}},
- {id:'lessons',sec:'Learn',t:'Lessons',what:'A step-by-step guitar course: 6 levels, 35 lessons, from first chords to writing your own songs.',how:['Tap Start or Continue to open your next lesson.','Each step has an Open button that takes you to the right tool, already set up.','Tap Back to lesson to return. When you can do the Ready to move on check, tap I can do this.','Already know a level? Tap I can already do this level to skip it.'],kw:'lessons course curriculum beginner plan levels learn guitar teacher',go:{m:'lessons'}},
+ {id:'lessons',sec:'Learn',t:'Scale & chord lessons',what:'A progressive course that teaches notes, scale rules, chords and practical music theory before you play them back.',how:['Start with the next unlocked lesson. Read the note names, degrees, and interval rule.','Play together using the highlighted notes. Then play from memory.','Two consecutive clean memory rounds unlock the next lesson. Repeat lessons as needed.','Save song excerpts in Song library, and revisit your original routines in Practice routines.'],kw:'course curriculum beginner improve mastery music theory scale chord notes play along screenshot song library',go:{m:'lessons'}},
  {id:'map',sec:'Learn',t:'Map: my progress',what:'Your whole neck colored by how well you know each spot.',how:['Red is shaky, yellow is getting there, green is solid.','Practice the red spots in Name it.'],kw:'progress stats weak spots heatmap',go:{m:'map',show:'progress'}},
  {id:'mapnotes',sec:'Learn',t:'Map: notes',what:'Every spot for the notes you pick, like all the Cs.',how:['Tap the notes you want to see.','Try the find-them-all game.'],kw:'all notes find every c octave',go:{m:'map',show:'notes'}},
  {id:'mapshort',gtr:1,sec:'Learn',t:'Map: shortcuts',what:'Octave and interval shapes that help you jump around the neck.',how:['Pick a shortcut to see it.','Quiz yourself with the shortcut quiz.'],kw:'octave shapes shortcuts patterns intervals',go:{m:'map',show:'short'}},
@@ -3420,8 +3423,8 @@ function lsGo(g){
   if(g.ru)Object.assign(S.ru,g.ru);if(g.sp)Object.assign(S.sp,g.sp);
   let m=g.m;if(!isGtr()&&(m==='solos'||(m==='map'&&['caged','triads','short'].includes(S.mp.show))||(m==='games'&&S.gm.g==='call'))){feedback(false,'That step is for guitar. Switch the instrument in Settings to use it.');return}
   saveSet();LSRET=true;setMode(m);if(typeof syncSettings==='function')syncSettings();scrollTo({top:0})}
-function lsRender(){
-  const v=$('lsview');if(!v)return;
+function lsLegacyRender(){
+  const v=$('studio-legacy-view');if(!v)return;
   const nd=LSN.filter(l=>LS.done[l.id]).length,nx=lsNext(),open=LS.open||LS.cur;
   let h=`<div class="lshead"><div><b>${nd} of ${LSN.length}</b> lessons done</div><div class="lsbar"><i style="width:${Math.round(nd/LSN.length*100)}%"></i></div>`+
     (nx?`<button class="btn primary" data-lsopen="${nx.id}">${nd?'Continue':'Start'}: ${nx.t}</button>`:`<p><b>You finished the whole course.</b> Keep learning songs and writing your own.</p>`)+`</div>`;
@@ -3437,6 +3440,7 @@ function lsRender(){
       h+='</li>'});
     h+=`</ol>${ld<L.ls.length?`<button class="btn lsskip" data-lsskip="${li}">I can already do this level</button>`:''}</details>`});
   v.innerHTML=h}
+function lsRender(){StudioStudy.render()}
 function lsInit(){if(lsInit.done)return;lsInit.done=1;
   $('lsview').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
     if(b.dataset.lsopen){const id=b.dataset.lsopen;LS.open=LS.open===id&&b.classList.contains('lsrow')?'__':id;if(LS.open!=='__')LS.cur=id;lsSave();lsRender();
@@ -3509,6 +3513,7 @@ function scanRender(){
   $('tbscanmsg').textContent=SCAN.msg}
 
 function go(){
+  if(S.mode!=='lessons')StudioStudy.pause();
   kfInit();gdInit();spInit();ruInit();tbInit();lsInit();scanInit();renderKeys();$('next').hidden=true;staffNotes=[];cur=[];
   document.querySelectorAll('#keys button').forEach(b=>b.className='');
   bands=[];if(!['guitar','tempo','games','tuner','tabs'].includes(S.mode))micStop();if(S.mode!=='tabs'){tbStop();TB.rec=null}if(S.mode!=='games')gmStop();
@@ -3545,7 +3550,7 @@ function syncNav(){
   if(typeof helpSync==='function')helpSync();
   const lb=$('lsback');if(lb)lb.hidden=!(typeof LSRET!=='undefined'&&LSRET&&S.mode!=='lessons');studioSyncWork();
 }
-function setMode(m){if(TD&&m!==S.mode)tdEnd(false);studioEnterWork(m);S.mode=m;S.secLast=Object.assign({},S.secLast,{[SEC[m]]:m});navSec=null;saveSet();$('fb').textContent='';go()}
+function setMode(m){if(S.mode==='lessons'&&m!=='lessons')StudioStudy.pause();if(TD&&m!==S.mode)tdEnd(false);studioEnterWork(m);S.mode=m;S.secLast=Object.assign({},S.secLast,{[SEC[m]]:m});navSec=null;saveSet();$('fb').textContent='';go()}
 $('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.id==='navset'){studioOpenSettings();return}
   setMode(b.dataset.mode)});
@@ -3563,6 +3568,7 @@ $('strs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
   S.str[s]=S.str[s]?0:1;if(!S.str.some(Boolean))S.str[s]=1;changed()});
 $('inst').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.inst===S.inst||!INSTS[b.dataset.inst])return;setInst(b.dataset.inst)});
 function setInst(id){
+  StudioStudy.pause();
   try{micStop();tpStop();bkStop();tbStop();if(typeof kpStop==='function')kpStop();if(typeof ctStop==='function')ctStop()}catch(e){}
   save(STK(),ST);S.inst=id;applyInst();ST=load(STK())||{};Object.assign(sess,{ok:0,n:0,streak:0,best:0,t:0});
   if(!TUNINGS.some(t=>t.id===S.tu.t))S.tu.t='std';S.tu.str=-1;
@@ -3602,7 +3608,7 @@ $('reset').addEventListener('click',e=>{const b=e.currentTarget;
   Object.assign(TS,{ok:0,n:0,streak:0,best:0});go()});
 
 $('bcopy').addEventListener('click',()=>{
-  const txt=JSON.stringify({app:'fretboard-trainer',v:1,saved:new Date().toISOString(),settings:TD?TD.saved:S,stats:ST,today:TDY,games:GB,tabs:TBS,lessons:{done:LS.done,cur:LS.cur},studio:StudioPlus.backup()});
+  const txt=JSON.stringify({app:'fretboard-trainer',v:1,saved:new Date().toISOString(),settings:TD?TD.saved:S,stats:ST,today:TDY,games:GB,tabs:TBS,lessons:{done:LS.done,cur:LS.cur},studio:StudioPlus.backup(),study:StudioStudy.backup()});
   $('btext').value=txt;
   const done=()=>{$('bmsg').textContent='Copied. Paste it into Notes or a message to yourself to keep it safe.'};
   try{navigator.clipboard.writeText(txt).then(done,()=>{$('btext').select();$('bmsg').textContent='Copy the text in the box above and keep it somewhere safe.'})}
@@ -3660,7 +3666,7 @@ $('brest').addEventListener('click',()=>{
     if(g.minute&&typeof g.minute==='object'){for(const [k,v] of Object.entries(g.minute))if(/^[A-Za-z0-9#-]{1,20}$/.test(k)&&I(v))GB.minute[k]=v}if(I(g.crBest)&&g.crBest<=6)GB.crBest=g.crBest;save('fbstudio-beta-games',GB)}
   if(d.tabs&&typeof d.tabs==='object'){const nt=tbClean(d.tabs);if(nt.list.length){const have=new Set(TBS.list.map(x=>x.id));nt.list.forEach(x=>{if(!have.has(x.id))TBS.list.push(x)});TBS.list=TBS.list.slice(0,100);if(!TBS.cur)TBS.cur=TBS.list[0].id;tbSave()}}
   if(d.lessons&&typeof d.lessons==='object'&&d.lessons.done&&typeof d.lessons.done==='object'){for(const k of Object.keys(d.lessons.done))if(LSN.some(l=>l.id===k))LS.done[k]=1;lsSave()}
-  if(d.studio)StudioPlus.restore(d.studio);
+  if(d.studio)StudioPlus.restore(d.studio);if(d.study)StudioStudy.restore(d.study);
   $('bmsg').textContent=`Restored ${Object.keys(clean).length} practice records.`;$('btext').value='';
   syncSettings();go();
 });
@@ -3673,7 +3679,7 @@ const STUDIO_MODES={
  today:['Daily practice','A guided seven-step session','♫'],name:['Name it','Identify notes on the fretboard','♪'],find:['Find it','Find a note on the right string','◎'],
  steps:['Steps','Intervals between strings','↕'],read:['Read it','Match written notes to the neck','♩'],tempo:['Tempo drills','Practice notes in time','◷'],
  chords:['Chord practice','Changes, speed and strumming','♬'],games:['Games','Timed challenge, call & response, chord ear','◇'],
- lessons:['Lessons','35 lessons, six levels','▤'],map:['Fretboard map','Study patterns across the neck','▥'],rules:['Scale rules','Scale steps and chord formulas','≡'],
+ lessons:['Scale & chord lessons','Learn, play together, master by repetition','▤'],map:['Fretboard map','Study patterns across the neck','▥'],rules:['Scale rules','Scale steps and chord formulas','≡'],
  theory:['Chord & scale quiz','Explore or test your knowledge','♯'],key:['Key finder','Find keys and scales from screenshots or chords','♮'],
  guitar:['Play it','Play notes on your instrument','♫'],solos:['Solos','Learn, loop and slow down solos','♪'],tabs:['My tabs','Create, record, import and play tabs','▦'],
  tuner:['Tuner','Mic tuning and reference tones','◉'],metro:['Metronome','Tap tempo and time signatures','◷'],guide:['Guide','Find help for every feature','?']
@@ -3700,23 +3706,24 @@ function studioTile(m,view){
 function studioGroup(title,items,wide=false){
  return `<section class="studio-block${wide?' studio-dir-full':''}"><h2>${title}</h2><div class="studio-quickgrid">${items.map(x=>Array.isArray(x)?studioTile(...x):studioTile(x)).join('')}</div></section>`;
 }
+function studioSongLibraryTile(){return '<section class="studio-block"><div class="studio-quickgrid"><button class="studio-tile" data-studio-songlib><span class="tile-icon" aria-hidden="true">♫</span><span><strong>Song library</strong><small>Save screenshots, theory and practice notes</small></span><span class="tile-chevron" aria-hidden="true">›</span></button></div></section>'}
 function studioCard(n,label,pct){
  return `<div class="studio-metric"><b>${n}</b><span>${label}</span>${pct===undefined?'':`<div class="studio-meter-track" aria-hidden="true"><i style="width:${Math.max(0,Math.min(100,pct))}%"></i></div>`}</div>`;
 }
 function studioRefresh(){
  $('studio-inst').textContent=IN().n;
- const lessonCount=Object.keys(LS.done).filter(k=>LSN.some(l=>l.id===k)).length;
+ const lessonCount=StudioStudy.count(),lessonTotal=StudioStudy.total;
  const stats=Object.entries(ST).filter(([k,v])=>/^\d+-\d+$/.test(k)&&v&&Number.isFinite(v.n)&&v.n>0).map(([,v])=>v);
  const n=stats.reduce((a,v)=>a+v.n,0),ok=stats.reduce((a,v)=>a+(v.ok||0),0),acc=n?Math.round(100*ok/n):null;
- $('studio-home-metrics').innerHTML=studioCard(TDY.streak,'Day streak')+studioCard(`${lessonCount}/${LSN.length}`,'Lessons',100*lessonCount/LSN.length);
- $('studio-metrics').innerHTML=studioCard(TDY.sessions,'Guided sessions')+studioCard(TDY.streak,'Day streak')+studioCard(`${lessonCount}/${LSN.length}`,'Lessons completed',100*lessonCount/LSN.length)+studioCard(acc===null?'—':acc+'%','Note accuracy',acc===null?undefined:acc)+studioCard(stats.length,'Fret positions tried')+studioCard(stats.filter(v=>mastery(v)>=.8).length,'Fret positions mastered');
+ $('studio-home-metrics').innerHTML=studioCard(TDY.streak,'Day streak')+studioCard(`${lessonCount}/${lessonTotal}`,'Lessons mastered',100*lessonCount/lessonTotal);
+ $('studio-metrics').innerHTML=studioCard(TDY.sessions,'Guided sessions')+studioCard(TDY.streak,'Day streak')+studioCard(`${lessonCount}/${lessonTotal}`,'Theory lessons mastered',100*lessonCount/lessonTotal)+studioCard(acc===null?'—':acc+'%','Note accuracy',acc===null?undefined:acc)+studioCard(stats.length,'Fret positions tried')+studioCard(stats.filter(v=>mastery(v)>=.8).length,'Fret positions mastered');
  $('studio-progress-intro').textContent=n?`Your ${IN().n.toLowerCase()} practice records · ${n.toLocaleString()} note answers`:'Your progress stays on this device. Practice a few notes to start tracking mastery.';
  const last=studioLast&&STUDIO_MODES[studioLast.mode]&&(!['solos'].includes(studioLast.mode)||isGtr())&&!(studioLast.mode==='map'&&!isGtr()&&['short','caged','triads'].includes(studioLast.view))?studioLast:{mode:'lessons'};
  $('studio-resume').innerHTML=`<div><span>${last.mode==='lessons'?'Your course':'Last opened'}</span><strong>${studioTitle(last.mode,last.view)}</strong></div><button class="chip" data-studio-tool="${last.mode}"${last.mode==='map'&&last.view?` data-studio-view="${last.view}"`:''}>Continue</button>`;
  $('studio-quick').innerHTML=studioTile('name')+studioTile('map','scale')+studioTile('tuner')+studioTile('metro');
- $('studio-explore-list').innerHTML=studioGroup('Fretboard library',[['map','notes'],['map','scale'],['map','shapes'],['map','build'],...(isGtr()?[['map','short'],['map','caged'],['map','triads']]:[]),['map','keys']])+studioGroup('Music theory',['rules','theory','key']);
- $('studio-practice-list').innerHTML=studioGroup('Guided learning',['today','lessons'])+studioGroup('Fretboard drills',['name','find','steps','read','tempo'])+studioGroup('Play & create',['guitar',...(isGtr()?['solos']:[]),'tabs'])+studioGroup('Rhythm & ear',['chords','games']);
- $('studio-tools-list').innerHTML=studioGroup('On your instrument',['tuner','metro'])+studioGroup('Studio reference',['key','tabs','guide']);
+ $('studio-explore-list').innerHTML=studioGroup('Fretboard library',[['map','notes'],['map','scale'],['map','shapes'],['map','build'],...(isGtr()?[['map','short'],['map','caged'],['map','triads']]:[]),['map','keys']])+studioGroup('Music theory',['rules','theory','key'])+studioSongLibraryTile();
+ $('studio-practice-list').innerHTML=studioGroup('Guided learning',['today','lessons'])+studioSongLibraryTile()+studioGroup('Fretboard drills',['name','find','steps','read','tempo'])+studioGroup('Play & create',['guitar',...(isGtr()?['solos']:[]),'tabs'])+studioGroup('Rhythm & ear',['chords','games']);
+ $('studio-tools-list').innerHTML=studioGroup('On your instrument',['tuner','metro'])+studioGroup('Studio reference',['key','tabs','guide'])+studioSongLibraryTile();
  $('studio-progress-list').innerHTML=studioGroup('Review your skills',[['map','progress'],'lessons','today'],true);StudioPlus.refresh();
 }
 function studioNavActive(page){document.querySelectorAll('.studio-bottom button').forEach(b=>{if(b.dataset.studioPage===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
@@ -3735,6 +3742,7 @@ function studioEnterWork(m){
  studioReturn=studioRoute(m);studioNavActive(studioReturn);studioLastStage='work';
 }
 function studioPause(){
+ StudioStudy.pause();
  if(TD){if(!confirm('End this guided practice session and return to the studio?'))return false;tdEnd(false)}
  clearTimeout(timer);micStop();tpStop();bkOff();kpStop();gmStop();ctStop();mStop();soloStop();tbStop();return true;
 }
@@ -3757,6 +3765,7 @@ function studioLaunch(m,view){
  setMode(m);if(m!=='name')window.scrollTo(0,0);
 }
 function studioInit(){
+ document.addEventListener('click',e=>{if(e.target.closest('[data-studio-songlib]'))StudioStudy.openLibrary()});
  $('studio-mapselect').addEventListener('change',e=>{const b=document.querySelector('#mshow button[data-v="'+e.target.value+'"]');if(b)b.click()});
  document.addEventListener('click',e=>{const b=e.target.closest('[data-studio-page],[data-studio-tool]');if(!b)return;
    if(b.dataset.studioTool)studioLaunch(b.dataset.studioTool,b.dataset.studioView);else studioShow(b.dataset.studioPage);
@@ -3768,6 +3777,14 @@ function studioInit(){
  studioRefresh();studioNavActive('studio');studioSyncWork();
 }
 
+StudioStudy.init({
+ instId:()=>S.inst,instName:()=>IN().n,open:()=>OPEN.slice(),strings:()=>SL.slice(),maxF:()=>S.maxF,
+ type:TT,rootName:(id,r)=>rootName(TT(id),r),spell:(id,r)=>spell(TT(id),r),key:kfKey,
+ parse:kfParse,estimate:p=>p.chords.length>=2?((r=>r.err?kfEstimate(p):r)(kfAnalyze(p))):kfEstimate(p),shift:kfSoundShift,
+ play:pluck,detect:detectPitch,scrollTop:()=>scrollTo({top:0}),refresh:()=>studioRefresh(),
+ legacy:lsLegacyRender,enter:()=>setMode('lessons'),
+ map:(root,type,cmp)=>{const t=TT(type);S.mp.show='scale';S.mp.type=t.id;S.mp.root=root;S.mp.pos=0;S.mp.cmp=cmp||'';S.mp.cr=root;LSRET=true;setMode('map');}
+});
 syncSettings();go();studioInit();
 StudioPlus.init({
  isGtr, instId:()=>S.inst, instName:()=>IN().n, draw,
