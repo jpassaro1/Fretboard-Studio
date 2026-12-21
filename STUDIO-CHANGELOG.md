@@ -96,3 +96,10 @@ Based on the original GitHub main commit 3bb051216bfcb04ac402bbf393a2215d9dcb30e
 - Add named chord diagrams with muted/open strings, fret positions, actual pitches and chord-relative degrees. Song guides use standard tuning and no capo; course references follow the selected tuning.
 - Highlight the chord tones within the related scale and identify outside-scale tones, with additional scale comparisons where available. Add chord-shape references for chords already taught in the song drills, not transcriptions of the original arrangements.
 - Preserve all library, attachment and mastery state. Bump offline cache to v51.
+
+## Studio 3.5 — song-driven daily practice
+- Choose a song and section from Daily practice. Default to the first unfinished reviewed stage; review other sections without bypassing mastery gates.
+- Pick recommended scale/chord notes, an individual scale or chord, or individual pitches. Play a guided round then recall them on the selected tuning and configured fret range. Unhinted fret taps feed existing note statistics; self-checks are labeled separately.
+- Continue to the section-specific chord/technique drill and exact page/measure loop references from the reviewed guide. Log a clean pass or repeat using existing song mastery; finishing increments daily practice sessions and streak without altering the old general practice level.
+- Access saved original PDFs/images from daily practice; attach originals directly once to the device-local library. PDF previews attempt to start at the relevant page. Do not bundle licensed or private source files into the public repository.
+- Preserve the original general seven-step routine under a disclosure. No saved song/attachment migration; bump cache to v52.

@@ -987,21 +987,22 @@ function closePreview(){
  const el=$('ss-file-dialog');if(el){if(el.open)el.close();el.remove()}
  if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null}
 }
-async function showFile(id){
- const s=song(activeSong),meta=draft?.attachments?.find(f=>f.id===id)||s?.excerpts.flatMap(e=>e.attachments||[]).find(f=>f.id===id);
+async function showFile(id,opts={}){
+ const s=opts.song||song(activeSong),meta=(!opts.song?draft?.attachments?.find(f=>f.id===id):null)||s?.excerpts.flatMap(e=>e.attachments||[]).find(f=>f.id===id);
  if(!meta)return;
  try{
-  const staged=draft?.newFiles?.get(id);
+  const staged=!opts.song&&draft?.newFiles?.get(id);
   const record=staged?{blob:staged}:await fileRead(id);
-  if(!record?.blob){notice='The original file is not on this device. Edit this excerpt and reattach the PDF or image.';render();return}
+  if(!record?.blob){throw Error('The original file is not on this device. Reattach the PDF or image to restore it.');}
   const safeType=meta.type==='application/pdf'?'application/pdf':fileType({type:meta.type});
   if(!safeType)throw new Error('This saved file type cannot be previewed.');
   closePreview();previewUrl=URL.createObjectURL(new Blob([record.blob],{type:safeType}));
+  const pageLink=previewUrl+(safeType==='application/pdf'&&Number.isInteger(opts.page)&&opts.page>0?'#page='+opts.page:'');
   const dialog=document.createElement('dialog');dialog.id='ss-file-dialog';dialog.className='ss-file-dialog';
-  dialog.innerHTML='<header><div><b>'+esc(meta.name)+'</b><small>Original '+(safeType==='application/pdf'?'PDF':'image')+' · '+fileSize(meta.size)+'</small></div><button class="ss-btn" type="button" id="ss-file-close">Close</button></header><div class="ss-file-links"><a class="ss-btn primary" href="'+esc(previewUrl)+'" target="_blank" rel="noopener">Open original</a><a class="ss-btn" href="'+esc(previewUrl)+'" download="'+esc(meta.name)+'">Download file</a></div>'+(safeType==='application/pdf'?'<iframe title="Original PDF preview" src="'+esc(previewUrl)+'"></iframe><p class="ss-muted">If the embedded preview is blank, tap Open original or Download file.</p>':'<img src="'+esc(previewUrl)+'" alt="'+esc(meta.name)+'">');
+  dialog.innerHTML='<header><div><b>'+esc(meta.name)+'</b><small>Original '+(safeType==='application/pdf'?'PDF':'image')+' · '+fileSize(meta.size)+'</small></div><button class="ss-btn" type="button" id="ss-file-close">Close</button></header><div class="ss-file-links"><a class="ss-btn primary" href="'+esc(pageLink)+'" target="_blank" rel="noopener">Open original</a><a class="ss-btn" href="'+esc(previewUrl)+'" download="'+esc(meta.name)+'">Download file</a></div>'+(safeType==='application/pdf'?'<iframe title="Original PDF preview" src="'+esc(pageLink)+'"></iframe><p class="ss-muted">If the embedded preview is blank, tap Open original or Download file.</p>':'<img src="'+esc(previewUrl)+'" alt="'+esc(meta.name)+'">');
   document.body.append(dialog);dialog.querySelector('#ss-file-close').onclick=closePreview;dialog.addEventListener('cancel',e=>{e.preventDefault();closePreview()});
   dialog.showModal();
- }catch(e){notice=e?.message||'Could not open the original file.';render()}
+ }catch(e){const msg=e?.message||'Could not open the original file.';if(opts.onError)opts.onError(msg);else{notice=msg;render()}}
 }
 function discardDraft(){readDraft();return !draft||(!draft.text.trim()&&!draft.newFiles?.size)||confirm('Leave this unsaved excerpt? Unsaved files and edits will be discarded.')}
 async function saveExcerpt(s){
@@ -1304,7 +1305,7 @@ function songScaleCard(s,{title=name(s),context='',fit='',button='Show on fretbo
   (isChord?'<div class="ss-scale-formula"><span>Semitones between chord tones</span><strong>'+steps.join(' – ')+'</strong></div><div class="ss-scale-formula"><span>Semitones from root</span><strong>'+s.t.iv.join(' – ')+'</strong></div>':
   '<div class="ss-scale-formula"><span>Whole / half step rule</span><strong>'+esc(steps.map(stepLabel).join(' – '))+'</strong></div><div class="ss-scale-formula"><span>Fret distances (one string)</span><strong>'+steps.join(' – ')+'</strong></div>')+
   (rule?'<p class="ss-scale-build"><strong>How to build it:</strong> '+esc(rule)+'</p>':'')+(fit?'<p class="ss-muted ss-scale-fit">'+esc(fit)+'</p>':'')+
-  (reference?(isChord?chordDiagram(s)+chordScaleReference(s,related):scaleTab(s)):'')+btn('scale',button,'','data-root="'+s.root+'" data-type="'+s.type+'"')+'</div>';
+  (reference?(isChord?chordDiagram(s)+chordScaleReference(s,related):scaleTab(s)):'')+ (button?btn('scale',button,'','data-root="'+s.root+'" data-type="'+s.type+'"'):'')+'</div>';
 }
 function coachGuide(s,message=''){
  const g=guideFor(s);if(!g)return '';
@@ -1412,7 +1413,7 @@ function difficultyDetails(s){
 function libraryHtml(){
  const s=song(activeSong);
  if(!s)return '<section class="ss-card"><h2>My song library</h2><p>Keep the music, theory and practice targets from every song you study. Original PDFs, images, practice plans and theory stay on this device.</p><p class="ss-difficulty-legend"><strong>Tab difficulty:</strong> 1 = easiest, 5 = advanced. Easier practice versions are rated separately. Ratings reflect the reviewed arrangement, not just the song.</p>'+btn('new-song','Add a song','primary')+'</section>'+state.songs.map(s=>'<button class="ss-songrow ss-rated-songrow" data-ss="song" data-id="'+esc(s.id)+'"><span class="ss-song-summary"><strong>'+esc(s.title)+'</strong><small>'+esc(s.artist||'Unknown artist')+' · '+s.excerpts.length+' saved excerpt'+(s.excerpts.length===1?'':'s')+' · '+s.excerpts.reduce((n,e)=>n+(e.attachments||[]).length,0)+' files'+(guideFor(s)?' · Lesson: '+coreDone(s,guideFor(s))+'/'+coreCount(guideFor(s)):'')+'</small></span>'+difficultyRow(s)+'</button>').join('')+(view==='library'&&activeSong==='new'?newSongHtml():'');
- return '<div class="ss-actions">'+btn('library-home','‹ My songs')+'</div><section class="ss-card"><h2>'+esc(s.title)+'</h2><p>'+esc(s.artist)+'</p>'+difficultyDetails(s)+artistLink(s.title,s.artist)+'<label class="ss-song-notes">My practice notes<textarea id="ss-songnotes" rows="2" maxlength="8000">'+esc(s.notes)+'</textarea></label>'+btn('save-song-notes','Save notes')+'</section>'+coachGuide(s)+'<details class="ss-level" '+(s.practicePlan&&!guideFor(s)?'open':'')+'><summary><span><b>ChatGPT practice plan</b><small>Personal coaching notes</small></span><span>Plan</span></summary><div class="ss-excerpt-saved"><p class="ss-muted">Upload a tab in your ChatGPT conversation, ask for a personalized plan, and paste the response here.</p><label>Practice plan<textarea id="ss-practice-plan" rows="6" maxlength="16000" placeholder="Paste your practice suggestions from ChatGPT…">'+esc(s.practicePlan||'')+'</textarea></label>'+btn('save-plan','Save practice plan','primary')+'</div></details>'+
+ return '<div class="ss-actions">'+btn('library-home','‹ My songs')+'</div><section class="ss-card"><h2>'+esc(s.title)+'</h2><p>'+esc(s.artist)+'</p>'+difficultyDetails(s)+btn('daily-song','Practice this song','primary')+artistLink(s.title,s.artist)+'<label class="ss-song-notes">My practice notes<textarea id="ss-songnotes" rows="2" maxlength="8000">'+esc(s.notes)+'</textarea></label>'+btn('save-song-notes','Save notes')+'</section>'+coachGuide(s)+'<details class="ss-level" '+(s.practicePlan&&!guideFor(s)?'open':'')+'><summary><span><b>ChatGPT practice plan</b><small>Personal coaching notes</small></span><span>Plan</span></summary><div class="ss-excerpt-saved"><p class="ss-muted">Upload a tab in your ChatGPT conversation, ask for a personalized plan, and paste the response here.</p><label>Practice plan<textarea id="ss-practice-plan" rows="6" maxlength="16000" placeholder="Paste your practice suggestions from ChatGPT…">'+esc(s.practicePlan||'')+'</textarea></label>'+btn('save-plan','Save practice plan','primary')+'</div></details>'+
  '<section class="ss-card"><h3>Tab and chord excerpts</h3><p>Save a complete PDF or study each riff/section separately. Scan only when you want theory.</p>'+btn('add-excerpt','Add image / PDF / text excerpt','primary')+'</section>'+draftHtml()+
  s.excerpts.map(e=>'<details class="ss-level"><summary><span><b>'+esc(e.label)+'</b><small>Saved '+esc(e.saved.slice(0,10))+'</small></span><span>'+((e.attachments||[]).length?(e.attachments.length+' file'+(e.attachments.length===1?'':'s')):'Theory')+'</span></summary><div class="ss-excerpt-saved">'+attachmentsHtml(e.attachments)+(e.text.trim()?'<details class="ss-recognized"><summary>Recognized music</summary><pre>'+esc(e.text)+'</pre></details>':'')+(e.comment?'<p><b>My notes:</b> '+esc(e.comment)+'</p>':'')+(e.text.trim()?analysisHtml(e.text,e.home):'<p class="ss-muted">Original file saved. Edit excerpt to add notes or scan music for theory.</p>')+'<div class="ss-actions">'+btn('edit-excerpt','Edit excerpt','','data-id="'+esc(e.id)+'"')+btn('delete-excerpt','Remove excerpt','warn','data-id="'+esc(e.id)+'"')+'</div></div></details>').join('')+
  '<div class="ss-actions">'+btn('delete-song','Remove song','warn')+'</div>'
@@ -1469,6 +1470,7 @@ function handle(e){
  const x=existing||{id:uid(),title,artist:artist||'',notes:'',excerpts:[]};if(!existing)state.songs.push(x);activeSong=x.id;const text=libraryPrefill,source=librarySource;libraryPrefill='';librarySource=null;persist();notice='';makeDraft(null,text,source);return}
  if(a==='song'){activeSong=id;draft=null;notice='';if(libraryPrefill||librarySource){const t=libraryPrefill,source=librarySource;libraryPrefill='';librarySource=null;makeDraft(null,t,source)}else render();A.scrollTop();return}
  const s=song(activeSong);if(!s)return;
+ if(a==='daily-song'){if(draft&&!discardDraft())return;draft=null;pending=null;dp.songId=s.id;dp.section=null;dp.focus='all';dp.chosen=null;dp.run=null;dp.notice='';try{localStorage.setItem(DAILY_PICK_KEY,s.id)}catch(_){}A.enterDaily();return}
  if(a==='coach-pass'||a==='coach-repeat'){const msg=recordCoach(s,Number(b.dataset.i),a==='coach-pass');if(msg){const el=$('ss-coach');if(el){el.outerHTML=coachGuide(s,msg);const target=$('ss-coach')?.querySelector('details[open]');if(target&&a==='coach-pass'&&stageProgress(s)[Number(b.dataset.i)]===3)target.scrollIntoView({block:'nearest'});}}return}
  if(a==='save-plan'){s.practicePlan=$('ss-practice-plan').value.slice(0,16000);notice=persist()?'Practice plan saved.':'Practice plan could not be saved.';render();return}
  if(a==='view-file'){showFile(id);return}
@@ -1516,8 +1518,245 @@ function stageFiles(selected){
    if(skipped)scanMsg+=' '+skipped+' file(s) skipped (unsupported, too large, or excerpt limit).';
    if(pdf&&selected.length>1)scanMsg+=' Select other files in another batch.';else if(selected.length>6)scanMsg+=' Select remaining pictures in another batch.';
 }
+// Song-driven daily practice: original section-specific coaching, not the tab itself.
+// Focus selection is local and independent of the generic seven-step routine.
+const DAILY_PICK_KEY='fbstudio-beta-daily-song-v1';
+const DAILY_FOCUS={
+ muse:[
+  [[9,'Mp'],[9,'mp'],[9,'7']],
+  [[9,'mp'],[9,'mix'],[9,'7']],
+  [[9,'Mp'],[9,'7'],[4,'7']],
+  [[9,'ion'],[6,'min'],[5,'maj'],[9,'maj'],[4,'7']],
+  [[9,'Mp'],[9,'mp'],[9,'7']]
+ ],
+ bon:[
+  [[2,'mp'],[5,'ion'],[2,'min']],
+  [[2,'mp'],[5,'Mp']],
+  [[2,'mp'],[5,'ion']],
+  [[2,'mp'],[5,'Mp']],
+  [[2,'mp'],[5,'ion']]
+ ],
+ santana:[
+  [[2,'mp'],[2,'aeo'],[2,'min']],
+  [[2,'mp'],[2,'min']],
+  [[2,'bl'],[2,'m7']],
+  [[2,'aeo'],[2,'m7'],[7,'min'],[9,'min']],
+  [[2,'mp'],[2,'bl']],
+  [[9,'mp'],[2,'maj'],[2,'min']]
+ ],
+ letitbe:[
+  [[0,'ion'],[0,'maj'],[9,'min'],[5,'maj'],[7,'maj']],
+  [[0,'ion'],[0,'maj'],[9,'min'],[5,'maj'],[7,'maj']],
+  [[0,'ion'],[0,'maj'],[7,'maj'],[9,'min'],[5,'maj']],
+  [[0,'ion'],[0,'maj'],[9,'min'],[5,'maj'],[7,'maj']],
+  [[0,'Mp'],[0,'ion']]
+ ],
+ unwell:[
+  [[9,'ion'],[9,'sus2'],[2,'sus2'],[4,'maj'],[6,'m7']],
+  [[9,'ion'],[9,'sus2'],[2,'sus2'],[6,'m7'],[4,'maj']],
+  [[9,'ion'],[1,'min'],[6,'min'],[9,'maj'],[4,'maj']],
+  [[9,'ion'],[2,'sus2'],[6,'min'],[4,'maj']],
+  [[9,'ion'],[1,'min'],[6,'min'],[9,'sus2']]
+ ],
+ holdmyhand:Array.from({length:5},()=>[[11,'ion'],[11,'maj'],[4,'maj'],[6,'maj']]),
+ inmylife:[
+  [[9,'ion'],[9,'maj'],[4,'maj'],[2,'maj'],[2,'min'],[6,'min']],
+  [[9,'ion'],[9,'maj'],[4,'maj'],[6,'min'],[2,'maj']],
+  [[9,'ion'],[7,'maj'],[2,'min'],[6,'min'],[11,'5']],
+  [[9,'ion'],[9,'maj'],[2,'maj'],[2,'min'],[7,'maj']],
+  [[9,'ion'],[9,'maj'],[2,'maj'],[2,'min']]
+ ],
+ beautifulmess:[
+  [[4,'ion'],[4,'maj']],
+  [[4,'ion'],[4,'maj'],[8,'min'],[6,'min'],[9,'maj'],[11,'maj']],
+  [[4,'ion'],[8,'m7'],[6,'m7'],[9,'maj'],[11,'maj'],[6,'maj']],
+  [[4,'ion'],[8,'m7'],[6,'m7'],[9,'add9'],[11,'maj']]
+ ],
+ lethercry:[
+  [[7,'ion'],[7,'maj'],[0,'add9'],[2,'maj'],[4,'min']],
+  [[7,'ion'],[7,'maj'],[2,'maj'],[0,'add9']],
+  [[7,'ion'],[4,'min'],[7,'maj'],[2,'maj'],[0,'add9']],
+  [[7,'ion'],[7,'maj'],[0,'add9'],[2,'maj'],[4,'min']],
+  [[7,'ion'],[2,'maj'],[2,'sus4']]
+ ]
+};
+const DAILY_LOOPS={
+ muse:[['Bar 1: establish the A bass and major color.','Bar 2: isolate the A7 color.','Join bars 1–2 at a relaxed pulse.'],['Bar 2: rehearse the bend against its unbent target.','Bars 4–5: isolate the next bend and release.','Join the short phrases slowly.'],['Bars 3–4, then 5–6, then 7–8.','Join bars 1–8 in two-bar chunks.','Replay the intro before entering the verse at bar 9.'],['Verse bars 9–24: reuse the intro vocabulary in short loops.','Chorus bars 25–27: rehearse each harmony change.','Connect the remainder of bars 25–32.'],['Connect intro, verse and chorus.','Final chorus bars 73–80.','Outro bars 81–88; practice the ending at the slower tempo.']],
+ bon:[['Intro bars 1–2: slow note identification and phrasing.','Bars 3–4, then 5–6, then 7–8.','Link all eight bars without forcing bends.'],['Intro bars 1–2: match unbent target pitch before each bend.','Bars 3–4: isolate each bend and release.','Connect bars 1–4 slowly.'],['Intro bars 1–4: sustain and rests.','Bars 5–8: vibrato and position changes.','Join bars 1–8 with the printed pulse.'],['Fill in bar 19, then bar 21.','Bar 37; next bars 39–41.','Practice the lead entrances after the rests.'],['Pickup into bar 59; isolate phrases through bar 66.','Solo: two-bar loops, especially position shifts.','Final fill bars 83–85.']],
+ santana:[['Intro bars 1–4: locate the notes and sustain.','Bars 5–8: practice at slow tempo.','Bars 9–13: connect the opening.'],['Bars 14–17: rehearse each bend target.','Bars 18–22: connect lead positions.','Repeat bars 14–22 with even phrasing.'],['Solo 1 bars 23–26; then 27–30.','Bars 31–35: isolate the blue-note passage.','Join Solo 1 with relaxed alternate picking.'],['Organ solo bars 36–43: rhythm and muted strokes.','Verse bars 44–66: chord changes in short loops.','Link rhythm sections, then compare Dm/Gm/Am tones.'],['Pickup 67 and Solo 2 bars 68–91 in two-bar loops.','Verse 3 and outro bars 92–111.','Reconnect the lead and rhythm sections.'],['Bridge bars 112–114: meter change.','Ending from bar 115: contrast the major voicing.','Bars 160–167: slow low-string riff-region practice; then remaining ending.']],
+ letitbe:[['Practice C ↔ Am, then small F ↔ G.','Repeat one chord per bar in an original exercise.','Use a separate rhythm chord chart; the supplied PDF is lead guitar.'],['Original practice loop using the four chord shapes.','First downstrokes, then relaxed eighth-note hand motion.','Only increase pace when every change is clean.'],['Page 1 mm. 5–16: locate verse/chorus landmarks.','Play the simplified accompaniment with the recording or rhythm chart, not the lead tab.','Link verse and chorus without stopping.'],['Practice the verse and chorus separately.','Use the recording and rhythm chart to connect the transitions and outro.','The supplied lead PDF is a reference, not an exact accompaniment chart.'],['Page 1 bridge mm. 33–35.','Solo mm. 36–44 in two-measure loops.','Page 2: isolate each fill.']],
+ unwell:[['Mm. 1–2: rehearse open-string shapes without rhythm.','Mm. 3–4: connect the changes.','Repeat the entire four-measure intro slowly.'],['Mm. 21–24: keep even subdivision.','Mm. 25–28: loop the chorus changes.','Join the eight-measure chorus.'],['Page 1 mm. 9–16, then 17–20: follow the active guitar part and rests.','Mm. 21–28: connect to chorus.','Page 2 mm. 29–48 in small loops.'],['Mm. 49–52, then 53–56: bridge.','From m. 57: reconnect to the last section.','Play the full simplified accompaniment.'],['Page 1 mm. 17–20: upper shapes.','Page 2 mm. 35–40: isolate changes.','Repeat one voicing at a time, then match the rhythm.']],
+ holdmyhand:[['Mm. 1–4: rehearse compact shapes.','Mm. 13–16: practice the quicker changes.','Repeat the B/E/F♯ family slowly; capo 2 alternative is in the lesson.'],['Intro mm. 1–4: steady muted pulse.','Verse mm. 5–8, then 9–12.','Link intro and verse without extra beats.'],['Mm. 13–16: pre-chorus changes.','Page 2 mm. 29–32, then 33–36.','Practice transitions between sections.'],['Intro and verse, then chorus.','Solo backing and subsequent verse/chorus.','Outro; perform with uninterrupted pulse.'],['Mm. 1–4: full barre shapes at a slow tempo.','Mm. 13–16: changes with rests.','Page 2 chorus: add the detailed rhythm.']],
+ inmylife:[['Mm. 1–4: open shapes and clean changes.','Mm. 5–8: practice the next short loop and listen for the D/Dm contrast wherever printed.','Mm. 9–12: link the verse shapes.'],['Mm. 5–8: bass-to-strum motion.','Mm. 9–12: keep pulse through changes.','Connect mm. 5–12.'],['Mm. 13–16: isolate the borrowed chord colors.','Mm. 17–20: practice the remaining chorus changes.','Join the chorus in a slow loop.'],['Page 1: verse into chorus.','Page 2: solo accompaniment and ending.','Count the shorter measure as printed; connect the song.'],['Page 1 mm. 5–12: practice upper grips in pairs.','Page 2 mm. 39–46: isolate shifts.','Match the printed voicings only after simplified chords feel easy.']],
+ beautifulmess:[['Mm. 1–3: count the two big pulses.','Mm. 4–6, then 7–9: keep the 6/8 feel.','Play a simplified bass-and-strum exercise.'],['Mm. 2–9: prepare the intro chord shapes.','Mm. 10–15, then 16–21: verse changes.','Connect the simplified intro and verse.'],['From m. 10: verse, one small loop at a time.','From m. 30: chorus; page 2 mm. 33–41.','Connect the simplified verse and chorus.'],['Mm. 22–29: isolate ringing voicings.','Mm. 42–45: exact picking in short phrases.','Mm. 82–89: rehearse the ending details.']],
+ lethercry:[['Mm. 1–4: open shape preparation.','Mm. 5–8, then 9–16: chord changes.','M. 20: isolate quicker transitions.'],['Mm. 1–4: relaxed intro pulse.','Mm. 5–8, then 9–12 and 13–16: verse.','Link intro and verse.'],['Mm. 17–20: chorus changes; isolate m. 20.','Mm. 21–24: connect the chorus.','Page 2 mm. 37–44: repeat the chorus pattern.'],['Pages 1–3: intro and verse, then chorus.','Solo backing, break and third verse.','Held ending, then a full simplified accompaniment.'],['Mm. 1–4: slower printed rhythm.','M. 20: quick changes.','Page 3 m. 62: Dsus4 embellishment; then final choruses.']]
+};
+let dp={songId:'',section:null,focus:'all',chosen:null,run:null,notice:'',busy:false};
+try{dp.songId=String(localStorage.getItem(DAILY_PICK_KEY)||'')}catch(e){}
+function dailyOptions(s){
+ const g=guideFor(s);
+ return g?g.stages.map((st,i)=>({title:st.title,ref:st.ref,tempo:st.tempo,learn:st.learn,drill:st.drill,apply:st.apply,check:st.check,loops:DAILY_LOOPS[g.key]?.[i]||[st.apply],specs:(DAILY_FOCUS[g.key]?.[i]||g.scales.map(x=>[x[3],x[4]])).map(([root,type])=>spec(seg(root,type))),index:i,reviewed:true})):
+ s.excerpts.map((e,i)=>{
+  let a=null;try{if(e.text.trim())a=analysis(e.text,e.home)}catch(_){}
+  return {title:e.label||'Saved excerpt',ref:'Saved excerpt · '+(e.label||'original tab'),tempo:'Start slowly; follow your own tab',learn:'Check the recognized notes and chords against your original before practicing.',drill:'Name and play the notes of the selected scale slowly. Compare the chord tones in the song library.',apply:'Choose a one- or two-measure loop from this excerpt; repeat slowly, then connect to the next loop.',check:'Play the chosen loop cleanly three times at a comfortable tempo.',loops:['Choose a short loop in your saved excerpt.','Practice the loop slowly, then connect to the next phrase.'],specs:a&&!a.empty?[a.keySpec,a.primary,a.parallel]:[],index:i,reviewed:false};
+ });
+}
+function dailyDefault(s){const g=guideFor(s);if(!g)return 0;const i=stageProgress(s).findIndex(n=>n<3);return i<0?0:i}
+function dailySelection(){
+ let s=song(dp.songId);if(!s){s=state.songs.find(x=>guideFor(x))||state.songs[0];dp.songId=s?.id||'';dp.section=null;dp.focus='all';dp.chosen=null;}
+ if(!s)return {};
+ const options=dailyOptions(s);
+ if(dp.section===null||!options[dp.section])dp.section=dailyDefault(s);
+ return {s,options,plan:options[dp.section]};
+}
+function dailyNotes(plan,focus='all'){
+ if(!plan)return [];
+ const chosen=focus==='all'?plan.specs:plan.specs.filter((_,i)=>String(i)===String(focus));
+ const map=new Map(),chords=new Set(plan.specs.filter(s=>s.t.k==='c').flatMap(s=>s.pcs));
+ for(const s of chosen)for(let i=0;i<s.pcs.length;i++){const pc=s.pcs[i];if(!map.has(pc))map.set(pc,{pc,note:s.notes[i],chord:chords.has(pc)})}
+ return [...map.values()];
+}
+function dailyPositions(notes,open,maxF){
+ // Two different string positions per pitch where possible, within the configured range.
+ const positions=notes.map(n=>({note:n,positions:open.flatMap((m,s)=>Array.from({length:maxF+1},(_,f)=>({s,f,m:m+f})).filter(p=>mod(p.m)===n.pc))})).filter(n=>n.positions.length);
+ return [0,1].flatMap(round=>positions.map(({note,positions},i)=>{const p=positions[(i+round)%positions.length];return {...p,...note}}));
+}
+function dpBtn(action,label,cls='',attrs=''){return '<button type="button" class="btn '+cls+'" data-dp="'+action+'" '+attrs+'>'+esc(label)+'</button>'}
+function dailyFiles(s,plan){
+ const files=s.excerpts.flatMap(e=>(e.attachments||[]).map(f=>({...f,excerpt:e.label})));
+ const page=Number(/pages?\s+(\d+)/i.exec(plan?.ref||'')?.[1]||0);
+ return '<section class="dp-files"><h4>Practice tab</h4>'+(files.length?files.map(f=>'<div class="dp-file"><span><strong>'+esc(f.name)+'</strong><small>'+esc(f.excerpt||'Saved original')+' · '+fileSize(f.size)+'</small></span>'+dpBtn('file','Open '+(f.type==='application/pdf'?'PDF':'image'),'primary','data-id="'+esc(f.id)+'" data-page="'+page+'"')+'</div>').join(''):'<p class="ss-muted">No original tab is saved for this song on this device. Add your downloaded PDF or screenshot once; it will also appear in your song library.</p>')+
+ '<input id="dp-file-input" type="file" accept="application/pdf,.pdf,image/*" multiple hidden>'+dpBtn('attach',dp.busy?'Saving…':files.length?'Attach another tab':'Attach PDF or pictures','',dp.busy?'disabled':'')+(page&&files.length?'<p class="ss-muted">If your PDF viewer opens at the beginning, go to page '+page+' and use the measure references above.</p>':'')+'</section>';
+}
+function dailySetup(s,options,plan){
+ const g=guideFor(s),p=g?stageProgress(s):[],active=g?dailyDefault(s):0;
+ const noteOptions=dailyNotes(plan,dp.focus),limit=Math.min(24,Math.max(0,A.maxF())),open=A.open();
+ const playable=new Set(dailyPositions(noteOptions,open,limit).map(n=>n.pc));
+ const picked=dp.chosen===null?noteOptions.filter(n=>playable.has(n.pc)).map(n=>n.pc):dp.chosen.filter(n=>playable.has(n));
+ return '<section class="ss-card dp-setup"><h2>Practice a song</h2><label>Choose a song<select id="dp-song" aria-label="Practice song" '+(dp.busy?'disabled':'')+'>'+state.songs.map(x=>'<option value="'+esc(x.id)+'" '+(x.id===s.id?'selected':'')+'>'+esc(x.title+' — '+(x.artist||'Unknown artist'))+'</option>').join('')+'</select></label>'+
+ (options.length?'<label>Choose a section<select id="dp-section" aria-label="Practice section">'+options.map((o,i)=>'<option value="'+i+'" '+(i===dp.section?'selected':'')+'>'+esc((g?(p[i]===3?'✓ Mastered · ':i===active?'Next · ':'Review · '):'')+o.title)+'</option>').join('')+'</select></label>':'<p>No reviewed lesson or saved excerpt yet. Add a tab and recognized notes to the song library, or ask for a personalized song guide.</p>')+
+ (plan?'<div class="dp-section-ref"><small>Today’s tab section</small><strong>'+esc(plan.ref)+'</strong><span>'+esc(plan.tempo)+'</span></div><label>Note focus<select id="dp-focus" aria-label="Note focus"><option value="all" '+(dp.focus==='all'?'selected':'')+'>Recommended: '+esc(plan.reviewed?'scale + relevant chord tones':'recognized scales')+'</option>'+plan.specs.map((sp,i)=>'<option value="'+i+'" '+(dp.focus===String(i)?'selected':'')+'>'+esc(sp.t.k==='c'?chordName(sp)+' chord tones':name(sp))+'</option>').join('')+'</select></label>'+
+ '<div class="dp-note-pick" aria-label="Choose notes to practice">'+noteOptions.map(n=>'<label class="dp-note-chip '+(n.chord?'chord':'')+'"><input type="checkbox" data-dp-note="'+n.pc+'" '+(picked.includes(n.pc)?'checked':'')+' '+(!playable.has(n.pc)?'disabled':'')+'><span>'+esc(n.note)+'</span></label>').join('')+'</div><small class="ss-muted">Gold = chord tone in this section. Note drill uses your selected tuning, frets 0–'+limit+'. '+(playable.size<noteOptions.length?'Some notes are unavailable in this range; adjust settings if needed.':'')+'</small><div class="dp-preview"><div><b>1 · Notes (4 min)</b><small>Find and play the selected pitches.</small></div><div><b>2 · Chords &amp; technique (4 min)</b><small>'+esc(plan.title)+'</small></div><div><b>3 · Tab loops (8 min)</b><small>'+esc(plan.ref)+'</small></div></div>'+dpBtn('start','Start song practice','primary',!picked.length?'disabled':'')+(!noteOptions.length?'<p class="ss-muted">No reliable note set yet. Add recognized notes or a reviewed lesson first.</p>':''):'')+
+ '<div class="ss-actions">'+dpBtn('library','Open song lesson')+'</div>'+dailyFiles(s,plan)+'</section>';
+}
+function dailyBoard(r){
+ const open=A.open(),strings=A.strings(),p=r.steps[r.i],rows=[];
+ for(let s=open.length-1;s>=0;s--){
+  let row='<span class="ss-string">'+esc(strings[s])+'</span>';
+  for(let f=0;f<=r.max;f++){
+   const pc=mod(open[s]+f),note=r.notes.find(n=>n.pc===pc),target=r.show&&s===p.s&&f===p.f;
+   row+='<button type="button" class="ss-fret '+(r.show&&note?'tone ':'')+(target?'target ':'')+(f===0?'open':'')+'" data-dp="fret" data-s="'+s+'" data-f="'+f+'" aria-label="'+esc(strings[s]+' string '+(f?'fret '+f:'open'))+'"><span>'+(r.show&&note?esc(note.note):'·')+'</span></button>';
+  }
+  rows.push(row)
+ }
+ return '<div class="ss-board-scroll"><div class="ss-board" style="--frets:'+(r.max+1)+'"><span></span>'+Array.from({length:r.max+1},(_,i)=>'<span class="ss-fretlabel">'+(i===0?'Open':i)+'</span>').join('')+rows.join('')+'</div></div>';
+}
+function dailySession(s,plan,r){
+ const header='<section class="ss-card dp-session"><div class="ss-eyebrow">Song practice</div><h2>'+esc(s.title)+'</h2><p>'+esc(plan.title)+'</p><div class="dp-steps">'+['Notes','Chords / technique','Tab loops'].map((n,i)=>'<span class="'+(r.stage===i?'on':r.stage>i?'done':'')+'">'+(i+1)+' '+n+'</span>').join('')+'</div>';
+ if(r.stage===3)return header+'<h3>Session complete</h3><p>'+esc(r.result)+'</p><p>'+r.correct+' note positions found'+(r.self?' · '+r.self+' played by self-check':'')+(r.missed?' · '+r.missed+' missed attempts':'')+'.</p>'+dpBtn('again','Plan next session','primary')+'</section>';
+ if(r.stage===0){
+  const p=r.steps[r.i];
+  return header+'<div class="ss-runhead"><h3>Find the song notes</h3><span>'+(r.i<r.steps.length/2?'Guided · ':'Recall · ')+r.i+' / '+r.steps.length+'</span></div><progress max="'+r.steps.length+'" value="'+r.i+'"></progress><p class="ss-muted">Start with a guided round, then find each note from memory. Play it on your instrument and tap the matching fret to check it; self-checks are not microphone-graded.</p><div class="ss-target"><small>'+esc(p.chord?'Chord tone':'Scale tone')+'</small><strong>'+esc(p.note)+'</strong><p>'+esc(A.strings()[p.s])+' string'+(r.show?' · '+(p.f?'fret '+p.f:'open'):' · find the fret')+'</p></div>'+dailyBoard(r)+'<div class="ss-actions">'+dpBtn('reveal',r.show?'Hide notes':'Show notes')+dpBtn('hear','Hear note')+(r.show?dpBtn('self','Played it on my instrument'):'')+dpBtn('skip-notes','Continue to technique')+'</div><p class="ss-status '+(r.bad?'bad':'')+'" role="status">'+esc(r.feedback)+'</p>'+dpBtn('cancel','Back to practice setup')+'</section>';
+ }
+ if(r.stage===1){
+  const chords=plan.specs.filter(sp=>sp.t.k==='c'),scales=plan.specs.filter(sp=>sp.t.k==='s');
+  return header+'<h3>Chords &amp; technique</h3><p><b>Learn:</b> '+esc(plan.learn)+'</p><p><b>Practice:</b> '+esc(plan.drill)+'</p><p class="ss-muted">'+esc(plan.tempo)+'</p>'+
+   (chords.length?'<details class="ss-level"><summary>Chord shapes and scale connections</summary><div class="ss-compare ss-song-scale-grid">'+chords.map(sp=>songScaleCard(sp,{title:chordName(sp),reference:true,related:scales,button:''})).join('')+'</div></details>':'')+
+   '<div class="ss-actions">'+dpBtn('tab','Continue to tab loops','primary')+dpBtn('cancel','Back to practice setup')+'</div></section>';
+ }
+ const g=guideFor(s),next=g?stageProgress(s).findIndex(n=>n<3):-1,canMaster=!!g&&next===plan.index;
+ return header+'<h3>Play your tab section</h3><div class="dp-section-ref"><strong>'+esc(plan.ref)+'</strong><span>'+esc(plan.tempo)+'</span></div><ol class="dp-loops">'+plan.loops.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol><p><b>Apply:</b> '+esc(plan.apply)+'</p>'+dailyFiles(s,plan)+'<div class="ss-rule"><b>Mastery check</b><p>'+esc(plan.check)+'</p>'+(canMaster?'<p>'+stageProgress(s)[plan.index]+'/3 clean passes · self-assessed</p>':'<p class="ss-muted">'+(g?'This is a review; complete the earlier unfinished stage to advance mastery.':'This section is a saved excerpt, not a graded song guide.')+'</p>')+'</div><div class="ss-actions">'+(canMaster?dpBtn('finish-pass','Clean pass & finish','primary')+dpBtn('finish-repeat','Needs more practice'):dpBtn('finish-review','Finish practice','primary'))+dpBtn('cancel','Back to practice setup')+'</div></section>';
+}
+function renderDaily(){
+ const root=$('studio-song-practice');if(!root||!A)return;
+ const {s,options,plan}=dailySelection();
+ if(!s){root.innerHTML='<section class="ss-card"><h2>Practice a song</h2><p>Add a song to your library to practice its scales, chords and tab.</p>'+dpBtn('library','Open song library','primary')+'</section>';return}
+ if(dp.run&&(!plan||dp.run.songId!==s.id||dp.run.index!==plan.index||dp.run.tuning!==A.open().join(',')||dp.run.max!==Math.min(24,Math.max(0,A.maxF())))){dp.run=null;dp.notice='Practice settings changed. Start a fresh note warm-up.'}
+ root.innerHTML=(dp.run?dailySession(s,plan,dp.run):dailySetup(s,options,plan))+(dp.notice?'<p class="ss-status" role="status">'+esc(dp.notice)+'</p>':'');
+}
+function dailyStart(s,plan){
+ const notes=dailyNotes(plan,dp.focus).filter(n=>dp.chosen===null||dp.chosen.includes(n.pc)),max=Math.min(24,Math.max(0,A.maxF())),open=A.open(),steps=dailyPositions(notes,open,max);
+ if(!steps.length){dp.notice='Choose at least one playable note.';renderDaily();return}
+ dp.run={songId:s.id,index:plan.index,notes,steps,max,tuning:open.join(','),i:0,stage:0,show:true,hintUsed:true,bad:false,feedback:'Guided round: follow the highlighted fret and say the note aloud.',correct:0,self:0,missed:0,at:performance.now()};
+ dp.notice='';renderDaily();A.scrollTop();
+}
+function dailyAdvance(r,kind){if(kind==='tap')r.correct++;else r.self++;r.i++;r.show=r.i<r.steps.length/2;r.hintUsed=r.show;r.bad=false;r.feedback=r.show?'Good. Follow the next highlighted note.':r.i===r.steps.length/2?'Now try the notes from memory. Reveal them whenever you need a hint.':'Good. Find the next note.';r.at=performance.now();if(r.i>=r.steps.length)r.stage=1;renderDaily()}
+async function dailyAttach(s,selected){
+ if(dp.busy||!s||!selected.length)return;
+ dp.busy=true;dp.notice='Saving original files on this device…';renderDaily();
+ try{
+  const files=selected.slice(0,MAX_ATTACH),records=[],meta=[],existing=s.excerpts.flatMap(e=>e.attachments||[]);
+  for(const f of files){
+   const type=fileType(f);if(!type||!f.size||f.size>MAX_FILE)continue;
+   const old=existing.find(x=>x.name===f.name&&x.size===f.size&&x.type===type)||meta.find(x=>x.name===f.name&&x.size===f.size&&x.type===type);
+   const x=old||{id:uid(),name:f.name.slice(0,240),type,size:f.size};
+   if(!old)meta.push(x);
+   records.push({id:x.id,blob:f,name:x.name,type,size:x.size});
+  }
+  if(!records.length)throw Error('Choose supported PDFs or pictures under 25 MB.');
+  if(meta.length&&s.excerpts.length>=50)throw Error('This song has reached its excerpt limit.');
+  await fileWrite(records);
+  if(!state.songs.includes(s))throw Error('Song was removed before saving.');
+  if(meta.length){
+   const entry={id:uid(),label:'Complete tab / original',text:'',comment:'',home:'auto',saved:new Date().toISOString(),attachments:meta};
+   s.excerpts.unshift(entry);
+   if(!persist()){s.excerpts.shift();await fileWrite([],meta.map(x=>x.id)).catch(()=>{});throw Error('Could not save the library entry. Free device storage and try again.')}
+  }
+  if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{});
+  dp.notice='Saved '+records.length+' original file'+(records.length===1?'':'s')+' in '+s.title+' — available from the library and daily practice.'+(records.length<selected.length?' Some files were unsupported, too large or above the limit.':'');
+ }catch(e){dp.notice='Not saved: '+(e?.message||'local storage error')}
+ finally{dp.busy=false;renderDaily()}
+}
+function dailyChange(e){
+ const el=e.target,{s,plan}=dailySelection();
+ if(el.id==='dp-song'){dp.songId=el.value;dp.section=null;dp.focus='all';dp.chosen=null;dp.run=null;dp.notice='';try{localStorage.setItem(DAILY_PICK_KEY,dp.songId)}catch(_){}renderDaily()}
+ else if(el.id==='dp-section'){dp.section=Number(el.value);dp.focus='all';dp.chosen=null;renderDaily()}
+ else if(el.id==='dp-focus'){dp.focus=el.value;dp.chosen=null;renderDaily()}
+ else if(el.hasAttribute('data-dp-note')){dp.chosen=[...$('studio-song-practice').querySelectorAll('[data-dp-note]:checked')].map(x=>Number(x.dataset.dpNote));$('studio-song-practice').querySelector('[data-dp="start"]').disabled=!dp.chosen.length}
+ else if(el.id==='dp-file-input'){dailyAttach(s,[...el.files])}
+}
+function dailyClick(e){
+ const b=e.target.closest('[data-dp]');if(!b)return;const a=b.dataset.dp,{s,plan}=dailySelection(),r=dp.run;
+ if(a==='library'){if(s)openSong(s.id);else openLibrary();return}
+ if(a==='attach'){$('dp-file-input')?.click();return}
+ if(a==='file'&&s){showFile(b.dataset.id,{song:s,page:Number(b.dataset.page),onError:m=>{dp.notice=m;renderDaily()}});return}
+ if(!s||!plan)return;
+ if(a==='start'){dailyStart(s,plan);return}
+ if(a==='cancel'||a==='again'){dp.run=null;dp.section=a==='again'?null:dp.section;dp.notice='';dp.chosen=null;dp.focus='all';renderDaily();A.scrollTop();return}
+ if(!r)return;
+ if(r.stage===0){
+  const p=r.steps[r.i];
+  if(a==='reveal'){r.show=!r.show;if(r.show)r.hintUsed=true;renderDaily();return}
+  if(a==='hear'){A.play(p.m);return}
+  if(a==='skip-notes'){r.stage=1;renderDaily();A.scrollTop();return}
+  if(a==='self'&&r.show){dailyAdvance(r,'self');return}
+  if(a==='fret'){
+   const string=Number(b.dataset.s),fret=Number(b.dataset.f);
+   if(!Number.isInteger(string)||!Number.isInteger(fret)||string<0||string>=A.open().length||fret<0||fret>r.max)return;
+   const m=A.open()[string]+fret,ok=string===p.s&&mod(m)===p.pc;
+   A.play(m);
+   if(!r.hintUsed)A.recordDailyAnswer?.(p.s,p.f,ok,Math.min(10000,performance.now()-r.at));
+   if(ok){dailyAdvance(r,'tap');return}
+   r.missed++;r.bad=true;r.feedback='That is '+PC[mod(m)]+' on '+A.strings()[string]+'. Try '+p.note+' on '+A.strings()[p.s]+'.';renderDaily();return;
+  }
+ }
+ if(a==='tab'&&r.stage===1){r.stage=2;renderDaily();A.scrollTop();return}
+ if(r.stage!==2)return;
+ if(['finish-pass','finish-repeat','finish-review'].includes(a)){
+  const current=guideFor(s)?stageProgress(s).findIndex(n=>n<3):-1;
+  if(a!=='finish-review'&&current!==plan.index)return;
+  r.result=a==='finish-review'?'Review session logged.':recordCoach(s,plan.index,a==='finish-pass');
+  if(!r.result||/could not be saved/i.test(r.result)){dp.notice=r.result||'Could not record mastery.';renderDaily();return}
+  r.stage=3;A.finishDaily?.();dp.notice='';renderDaily();A.scrollTop();
+ }
+}
+function openSong(id){
+ if(view==='library'&&draft&&!discardDraft())return;
+ pause();view='library';activeSong=id;draft=null;pending=null;notice='';libraryPrefill='';librarySource=null;A.enter();render();A.scrollTop();
+}
+
 function init(adapter){
- A=adapter;const el=$('studio-study-view');el.addEventListener('click',handle);
+ A=adapter;const el=$('studio-study-view');el.addEventListener('click',handle);const daily=$('studio-song-practice');if(daily){daily.addEventListener('click',dailyClick);daily.addEventListener('change',dailyChange);}
  el.addEventListener('input',e=>{if(draft&&e.target.closest('#ss-editor'))readDraft()});
  el.addEventListener('change',e=>{
   if(e.target.id==='ss-images'&&draft){
@@ -1529,5 +1768,5 @@ function init(adapter){
  document.addEventListener('visibilitychange',()=>{if(document.hidden){stopMic();stopDemo()}});
  render()
 }
-window.StudioStudy={init,render,pause,openLibrary,count,total:all.length,next:()=>A?next():null,backup:()=>state,restore,_test:{levels,all,buildPath,sequence,analysis,cleaned,fileType,fileWrite,fileRead,guideFor,seedGuides,stageProgress,recordCoach,coachGuide,coreCount,coreDone,compactScalePath,shapeFor,chordDiagram,chordInScale,coachTheory,courseReference,spec,COACH_GUIDES,GUITAR_REF,REFERENCE_SHAPES}};
+window.StudioStudy={init,render,renderDaily,pause,openLibrary,count,total:all.length,next:()=>A?next():null,backup:()=>state,restore,_test:{levels,all,buildPath,sequence,analysis,cleaned,fileType,fileWrite,fileRead,guideFor,seedGuides,stageProgress,recordCoach,coachGuide,coreCount,coreDone,compactScalePath,shapeFor,chordDiagram,chordInScale,coachTheory,courseReference,spec,COACH_GUIDES,GUITAR_REF,REFERENCE_SHAPES,dailyOptions,dailyNotes,dailyPositions,dailyDefault,DAILY_FOCUS,DAILY_LOOPS,dailySetup,dailySession,dailyAttach}};
 })();

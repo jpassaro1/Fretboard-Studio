@@ -536,3 +536,47 @@ body.m-lessons #studio-work .bar{display:none}
 .ss-theory>.ss-mini-reference{max-width:420px}
 .ss-theory>.ss-chord-connection{max-width:420px}
 @media(max-width:380px){.ss-mini-reference{padding:6px}.ss-mini-tab thead th:not(:first-child){font-size:10px}.ss-chord-scale-notes{gap:2px}.ss-chord-scale-notes>span b{font-size:11px!important}}
+
+/* Studio 3.5: song-first daily practice; generic routine remains available. */
+#studio-song-practice{min-width:0}
+#studio-song-practice .ss-card{margin:0 0 12px}
+#studio-song-practice h2{font-size:23px;margin:0 0 10px;color:#f0d7b2}
+#studio-song-practice h3{font-size:18px;color:#eac48e;margin:13px 0 7px}
+#studio-song-practice h4{font-size:15px;color:#eac48e;margin:0 0 6px}
+#studio-song-practice p{line-height:1.5}
+.dp-setup>label{display:flex;flex-direction:column;gap:6px;font-weight:650;color:#e4c5a0;font-size:13px;margin:10px 0;min-width:0}
+.dp-setup select{width:100%;box-sizing:border-box;min-height:44px;font:500 15px system-ui,sans-serif;border:1px solid #8b6a49;border-radius:8px;background:#1d1712;color:#f2e1c7;padding:8px 10px}
+.dp-section-ref{border:1px solid #765536;border-left:3px solid #d5a45e;background:#302318;border-radius:8px;padding:10px 12px;margin:12px 0;display:flex;flex-direction:column;gap:5px}
+.dp-section-ref small{font-size:12px;color:#ddb783;font-weight:650}
+.dp-section-ref strong{font-size:15px;color:#f5dbb6;line-height:1.4}
+.dp-section-ref span{font-size:13px;color:#cdb99c}
+.dp-note-pick{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.dp-note-chip{display:inline-flex;align-items:center;gap:5px;background:#1d1814;border:1px solid #594431;border-radius:8px;min-height:42px;padding:5px 9px;color:#e3d0b3;font-size:15px;cursor:pointer}
+.dp-note-chip.chord{background:#4b3520;border-color:#a77d43;color:#f2d59b}
+.dp-note-chip input{accent-color:#d4a05d;width:17px;height:17px;margin:0}
+.dp-note-chip:has(input:disabled){opacity:.45;cursor:default}
+.dp-preview{display:grid;gap:6px;margin:14px 0}
+.dp-preview>div{display:flex;flex-direction:column;gap:3px;border:1px solid #594433;background:#1f1813;border-radius:8px;padding:10px}
+.dp-preview b{font-size:14px;color:#edd0a9}
+.dp-preview small{font-size:12px;color:#c6b49b}
+.dp-setup>.btn.primary{width:100%;min-height:46px}
+.dp-files{border-top:1px solid #554235;margin-top:14px;padding-top:12px}
+.dp-file{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:8px;border:1px solid #64503b;background:#1c1713;margin:6px 0}
+.dp-file>span{min-width:0;flex:1;overflow-wrap:anywhere}
+.dp-file strong,.dp-file small{display:block;font-size:13px;line-height:1.4}
+.dp-file small{color:#c6b49b;font-size:11px}
+.dp-file .btn{flex:0 0 auto;min-height:44px}
+.dp-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:8px 0 14px}
+.dp-steps>span{border:1px solid #584433;background:#1d1713;border-radius:7px;padding:8px 4px;text-align:center;font-size:11px;line-height:1.3;color:#b8a38a}
+.dp-steps>span.on{background:#d6a35c;color:#26190c;font-weight:700;border-color:#e6be81}
+.dp-steps>span.done{color:#b8d7b9;border-color:#4f7650}
+.dp-session progress{width:100%;accent-color:#d5a45e}
+.dp-session .ss-rule p{margin:5px 0}
+.dp-session .ss-board{width:100%}
+.dp-session .ss-board-scroll{max-width:100%;box-sizing:border-box}
+.dp-session .ss-fret{min-height:44px}
+.dp-loops{padding-left:24px;margin:9px 0 12px}
+.dp-loops li{padding:5px 0;line-height:1.45;color:#dfc9ac}
+.dp-general>summary{cursor:pointer;font-weight:650;color:#e7c692;padding:12px}
+#studio-song-practice .btn{min-height:44px}
+@media(min-width:580px){.dp-preview{grid-template-columns:repeat(3,minmax(0,1fr))}}
