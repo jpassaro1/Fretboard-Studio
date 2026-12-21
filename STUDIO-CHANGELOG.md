@@ -55,3 +55,7 @@ Based on the original GitHub main commit 3bb051216bfcb04ac402bbf393a2215d9dcb30e
 ## Song coaching update
 - Adds two built-in, tab-edition-specific Jimi Gibson lessons for Falling Down (Muse) and Bed of Roses (Bon Jovi), including scale maps, original drills, section references and independent three-pass mastery checkpoints.
 - Existing device libraries receive missing lessons once without replacing existing song notes, plans, files or learning-path progress. Source PDFs stay local and are not included in the public repository. Song lesson progress is self-assessed and backed up with the study data. Offline cache bumped to v42.
+
+## Studio 2.7 — Ocean Turquoise Stratocaster
+- Replace the returned Fiesta Red Jaguar with the Fender Player II Stratocaster HSS (Ocean Turquoise, rosewood board, tortoiseshell pickguard and HSS pickups) in the home hero, instrument gallery and chooser. Keep all seven other instruments and the 1970s studio look.
+- Migrate the previous Jaguar selection and custom neck-style settings to the replacement Stratocaster. Guitar-wide progress and song lessons remain unchanged. Bump the offline cache and portrait URLs to refresh installed apps.

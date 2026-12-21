@@ -10,7 +10,7 @@ const guitars=[
  ['martin','Martin Road Series','Sapele grand auditorium','rosewood','dots','#b67c4a'],
  ['prs','PRS T60E','Acoustic · bird-inspired markers','ebony','birds','#cbad76'],
  ['hummingbird','Epiphone Hummingbird','Black dreadnought','rosewood','diamond','#9d9b91'],
- ['jaguar','Fender Jaguar','Fiesta Red offset electric','rosewood','dots','#dc5c47']
+ ['strat','Fender Stratocaster','Player II HSS · Ocean Turquoise','rosewood','dots','#167f89']
 ].map(([id,name,detail,wood,inlay,accent])=>({id,name,detail,wood,inlay,accent}));
 const generic={id:'generic',name:'Standard guitar',detail:'Six-string guitar',wood:'rosewood',inlay:'dots',accent:'#d8a45e'};
 const leolani={id:'uke',name:'Leolani ukulele',detail:'Four strings · reddish-brown finish',wood:'rosewood',inlay:'dots',accent:'#a34530'};
@@ -26,12 +26,12 @@ const parts=k=>String(k).split(':');
 function clean(x){
  x=x&&typeof x==='object'?x:{};const skins={},log={};
  for(const id of ['generic',...guitars.map(g=>g.id)]){
-  const s=x.skins?.[id],g=profile(id);if(s&&typeof s==='object')skins[id]={wood:Object.hasOwn(woods,s.wood)?s.wood:g.wood,inlay:inlays.includes(s.inlay)?s.inlay:g.inlay};
+  const s=x.skins?.[id]||(id==='strat'?x.skins?.jaguar:null),g=profile(id);if(s&&typeof s==='object')skins[id]={wood:Object.hasOwn(woods,s.wood)?s.wood:g.wood,inlay:inlays.includes(s.inlay)?s.inlay:g.inlay};
  }
  for(const [day,r] of Object.entries(x.log||{}).filter(([k,v])=>/^\d{4}-\d{2}-\d{2}$/.test(k)&&v&&typeof v==='object').sort(([a],[b])=>a.localeCompare(b)).slice(-370)){
   const n=Number.isSafeInteger(r.n)&&r.n>=0?Math.min(r.n,100000):0,ok=Number.isSafeInteger(r.ok)?Math.max(0,Math.min(n,r.ok)):0;log[day]={n,ok};
  }
- return {guitar:known(x.guitar)?x.guitar:'generic',skins,pins:Array.isArray(x.pins)?[...new Set(x.pins.filter(k=>validKeys.includes(k)))].slice(0,6):defaults.slice(),goal:[10,20,30,50].includes(x.goal)?x.goal:20,log};
+ return {guitar:x.guitar==='jaguar'?'strat':known(x.guitar)?x.guitar:'generic',skins,pins:Array.isArray(x.pins)?[...new Set(x.pins.filter(k=>validKeys.includes(k)))].slice(0,6):defaults.slice(),goal:[10,20,30,50].includes(x.goal)?x.goal:20,log};
 }
 try{prefs=clean(JSON.parse(localStorage.getItem(KEY)))}catch(e){prefs=clean(null)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(prefs))}catch(e){}}
