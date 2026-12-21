@@ -479,11 +479,37 @@ function saveSuggestion(id){
  if(!x){x={id:uid(),title:s[0],artist:s[1],starter:id==='muse'?'muse':null,notes:s[2],excerpts:[]};state.songs.push(x);persist()}
  activeSong=x.id;draft=null;switchView('library')
 }
+// Song theory uses the same interval definitions and note spelling as the fretboard.
+function songScaleSteps(t){
+ const end=t.k==='s'?[...t.iv,12]:t.iv;
+ return end.slice(1).map((n,i)=>n-end[i]);
+}
+const songScaleRules={
+ Mp:'Build from the major scale: keep 1, 2, 3, 5 and 6; leave out 4 and 7.',
+ mp:'Build from natural minor: keep 1, ♭3, 4, 5 and ♭7; leave out 2 and ♭6.',
+ ion:'Start on the root and follow the major-scale step pattern. Use each note letter once.',
+ aeo:'Start with the major scale on the same root and lower degrees 3, 6 and 7 by one semitone.',
+ mix:'Start with the major scale and lower degree 7 by one semitone.',
+ '7':'Build a major triad (1, 3, 5), then add the lowered seventh (♭7).'
+};
+function songScaleLegend(){
+ return '<p class="ss-scale-legend">Read each note with its scale degree. <strong>1</strong> = root (home note); ♭ = one fret below the corresponding major-scale degree. <strong>W</strong> = 2 frets, <strong>H</strong> = 1 fret, <strong>1½W</strong> = 3 frets. Scale steps include the final step back to the root one octave higher.</p>';
+}
+function songScaleCard(s,{title=name(s),context='',fit='',button='Show on fretboard'}={}){
+ const steps=songScaleSteps(s.t),isChord=s.t.k==='c',stepLabel=n=>n===1?'H':n===2?'W':n===3?'1½W':n+' frets',rule=songScaleRules[s.type];
+ return '<div class="ss-song-scale"><h4>'+esc(title)+'</h4>'+(context?'<p class="ss-scale-context">'+esc(context)+'</p>':'')+
+  '<div class="ss-tiles ss-song-scale-tiles" style="--notes:'+s.notes.length+'" aria-label="Notes and degrees">'+s.notes.map((n,j)=>'<div'+(j===0?' class="ss-root"':'')+'><small>'+esc(s.degrees[j])+'</small><strong>'+esc(n)+'</strong></div>').join('')+'</div>'+
+  '<div class="ss-scale-formula"><span>Degree formula</span><strong>'+esc(s.degrees.join(' – '))+'</strong></div>'+
+  (isChord?'<div class="ss-scale-formula"><span>Semitones between chord tones</span><strong>'+steps.join(' – ')+'</strong></div><div class="ss-scale-formula"><span>Semitones from root</span><strong>'+s.t.iv.join(' – ')+'</strong></div>':
+  '<div class="ss-scale-formula"><span>Whole / half step rule</span><strong>'+esc(steps.map(stepLabel).join(' – '))+'</strong></div><div class="ss-scale-formula"><span>Fret distances (one string)</span><strong>'+steps.join(' – ')+'</strong></div>')+
+  (rule?'<p class="ss-scale-build"><strong>How to build it:</strong> '+esc(rule)+'</p>':'')+(fit?'<p class="ss-muted ss-scale-fit">'+esc(fit)+'</p>':'')+
+  btn('scale',button,'','data-root="'+s.root+'" data-type="'+s.type+'"')+'</div>';
+}
 function coachGuide(s,message=''){
  const g=guideFor(s);if(!g)return '';
  const p=stageProgress(s),done=p.filter(n=>n===3).length,active=p.findIndex(n=>n<3);
- const maps=g.scales.map(([title,notes,rule,root,type])=>'<div><b>'+esc(title)+'</b><p>'+esc(notes)+'</p><small>'+esc(rule)+'</small>'+btn('scale','Show on fretboard','','data-root="'+root+'" data-type="'+type+'"')+'</div>').join('');
- return '<section class="ss-card ss-muse" id="ss-coach"><div class="ss-eyebrow">Jimi Gibson · Song lesson</div><h3>'+esc(g.title)+' — guided practice</h3><p><b>'+esc(g.level)+'</b><br>'+esc(g.meter)+' · standard tuning</p><p>'+esc(g.goal)+'</p><div class="ss-progress"><span>'+done+' of '+g.stages.length+' stages mastered</span><progress max="'+g.stages.length+'" value="'+done+'"></progress></div><p>'+esc(g.routine)+'</p><details class="ss-level"><summary><span><b>Tab reference</b><small>Open your own PDF alongside the lesson</small></span></summary><div class="ss-excerpt-saved"><p>'+esc(g.source)+'</p><p class="ss-muted">The original PDF is not bundled. Attach your copy under Tab and chord excerpts to view it on this device.</p></div></details><h3>Learn the scales and chord tones</h3><div class="ss-compare">'+maps+'</div><h3 style="margin-top:18px">Your practice path</h3><p>Learn the concept, play the drill, apply it to your own tab, then repeat until you can meet the mastery check three consecutive times. The checks are self-assessed, not microphone-graded. Complete each stage before logging progress on the next.</p>'+
+ const maps=g.scales.map(([title,notes,rule,root,type])=>songScaleCard(spec(seg(root,type)),{title,context:rule.split(' · ').slice(1).join(' · ')})).join('');
+ return '<section class="ss-card ss-muse" id="ss-coach"><div class="ss-eyebrow">Jimi Gibson · Song lesson</div><h3>'+esc(g.title)+' — guided practice</h3><p><b>'+esc(g.level)+'</b><br>'+esc(g.meter)+' · standard tuning</p><p>'+esc(g.goal)+'</p><div class="ss-progress"><span>'+done+' of '+g.stages.length+' stages mastered</span><progress max="'+g.stages.length+'" value="'+done+'"></progress></div><p>'+esc(g.routine)+'</p><details class="ss-level"><summary><span><b>Tab reference</b><small>Open your own PDF alongside the lesson</small></span></summary><div class="ss-excerpt-saved"><p>'+esc(g.source)+'</p><p class="ss-muted">The original PDF is not bundled. Attach your copy under Tab and chord excerpts to view it on this device.</p></div></details><h3>Learn the scales and chord tones</h3>'+songScaleLegend()+'<div class="ss-compare ss-song-scale-grid">'+maps+'</div><p class="ss-scale-practice"><strong>Put the rule into practice:</strong> Find the root, say each degree and note as you play, and use the step pattern to build the scale on another string. For a chord, play its notes separately, then hear them together.</p><h3 style="margin-top:18px">Your practice path</h3><p>Learn the concept, play the drill, apply it to your own tab, then repeat until you can meet the mastery check three consecutive times. The checks are self-assessed, not microphone-graded. Complete each stage before logging progress on the next.</p>'+
  g.stages.map((st,i)=>{
   const locked=active>=0&&i>active,completed=p[i]===3,current=i===active;
   return '<details class="ss-level" '+(current?'open':'')+'><summary><span><b>'+esc(st.title)+'</b><small>'+esc(st.ref)+'</small></span><span class="ss-state">'+(completed?'Mastered':locked?'Later':p[i]+'/3')+'</span></summary><div class="ss-excerpt-saved"><p class="ss-muted">'+esc(st.tempo)+'</p><p><b>Learn:</b> '+esc(st.learn)+'</p><p><b>Play:</b> '+esc(st.drill)+'</p><p><b>Apply to the tab:</b> '+esc(st.apply)+'</p><p class="ss-rule"><b>Mastery check:</b> '+esc(st.check)+'</p>'+(current?'<div class="ss-actions">'+btn('coach-pass','Clean pass','primary','data-i="'+i+'"')+btn('coach-repeat','Needs more practice','','data-i="'+i+'"')+'</div>':completed?'<p class="ss-muted">Mastered — revisit whenever you like.</p>':'<p class="ss-muted">Complete the preceding stages before logging mastery here.</p>')+'</div></details>'
@@ -538,9 +564,9 @@ function analysisHtml(text,home){
  const {primary,parallel,keySpec,notes,chordRows}=a;
  const noteName=n=>{const i=keySpec.pcs.indexOf(n);return i>=0?keySpec.notes[i]:PC[n]};
  const names=arr=>arr.map(noteName).join(' · ')||'None';
- const showSpec=s=>'<div><b>'+esc(name(s))+'</b><p>'+esc(s.notes.join(' · '))+'</p>'+(notes.length?'<small>'+a.fit(s).length+'/'+notes.length+' distinct recognized notes fit'+(a.outside(s).length?' · outside: '+esc(names(a.outside(s))):'')+'</small>':'')+btn('scale','Show on neck','','data-root="'+s.root+'" data-type="'+s.type+'"')+'</div>';
+ const showSpec=s=>songScaleCard(s,{fit:notes.length?a.fit(s).length+'/'+notes.length+' distinct recognized notes fit'+(a.outside(s).length?' · outside: '+names(a.outside(s)):''):''});
  return '<section class="ss-theory ss-analysis"><h3>'+esc(a.forced?'Home key selected: '+a.key:a.r?.evidence==='label'?'Printed key: '+a.key:'Possible key: '+a.key)+'</h3><p>'+esc(a.forced?'Theory below is interpreted against your chosen home key.':a.r?.evidence==='notes'?'A riff can fit more than one key. Use the harmony to verify which note feels like home.':'This estimate is based on the recognized chords or key label; verify against the song.')+'</p>'+(a.alternatives.length?'<p>Other possible readings: '+esc(a.alternatives.join(', '))+'.</p>':'')+
- (notes.length?'<p><b>Recognized pitch classes:</b> '+esc(names(notes))+'</p>':'')+'<p><b>Full '+(a.mode==='min'?'natural minor':'major')+' scale:</b> '+esc(keySpec.notes.join(' · '))+'</p><div class="ss-compare">'+showSpec(primary)+showSpec(parallel)+'</div><p><b>What connects them:</b> '+esc(names(primary.pcs.filter(n=>parallel.pcs.includes(n))))+' are common. Listen for major vs minor thirds and target the notes of the chord currently sounding. Notes outside a scale are not automatically wrong.</p>'+
+ (notes.length?'<p><b>Recognized pitch classes:</b> '+esc(names(notes))+'</p>':'')+'<h4>Notes and scale rules</h4>'+songScaleLegend()+'<div class="ss-compare ss-song-scale-grid">'+showSpec(keySpec)+showSpec(primary)+showSpec(parallel)+'</div><p><b>What connects them:</b> '+esc(names(primary.pcs.filter(n=>parallel.pcs.includes(n))))+' are common. Listen for major vs minor thirds and target the notes of the chord currently sounding. Notes outside a scale are not automatically wrong.</p>'+
  (chordRows.length?'<h4>Chord-by-chord theory</h4><div class="ss-chordrows">'+chordRows.map(c=>'<div><strong>'+esc(c.name)+' · '+esc(c.role)+'</strong><small>Core chord tones: '+esc(names(c.tones))+'</small><p>'+esc(c.why)+'</p></div>').join('')+'</div><p class="ss-muted">Chord tones show the core triad/seventh, not all extensions or inversions. Capo and half-step-down information adjust sounding notes if present.</p>':'<p class="ss-muted">This excerpt does not establish the underlying chords. Add a chord screenshot to explain the harmony, not merely the scale fit.</p>')+
  '<div class="ss-actions">'+btn('scale','Compare pentatonic scales','','data-root="'+a.root+'" data-type="'+primary.type+'" data-compare="'+parallel.type+'"')+'</div></section>'
 }

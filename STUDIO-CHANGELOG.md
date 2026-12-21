@@ -62,3 +62,9 @@ Based on the original GitHub main commit 3bb051216bfcb04ac402bbf393a2215d9dcb30e
 
 ## Studio 2.7.1 — refresh instrument artwork
 - Give the new Stratocaster rack and hero artwork unique filenames, version the stylesheet, and revalidate navigation and precached assets when upgrading the offline app. Keep all local practice and song data intact.
+
+
+## Studio 2.8 — song-first home and scale rules
+- Put the Song Library on the home hero as the primary action, with daily practice still available alongside it.
+- In each curated song lesson and analyzed song excerpt, show the spelled notes with degree tiles, the interval formula, whole/half-step sequence including the octave, fret distances and how the scale is constructed. For a dominant seventh chord, show its chord-tone formula and semitone spacing instead of scale steps.
+- Preserve existing song files, notes, practice plans, mastery and instrument settings. Bump offline assets to v45.
