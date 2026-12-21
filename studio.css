@@ -20,7 +20,7 @@ body[data-stage=studio] #studio-home,body[data-stage=explore] #studio-explore,bo
 @keyframes studioAppear{from{opacity:.65;transform:translateY(3px)}to{opacity:1;transform:none}}
 .studio-title{font:500 clamp(31px,5vw,45px)/1.12 Georgia,serif;letter-spacing:-.04em;margin:4px 0 8px}
 .studio-lead{color:var(--mute);margin:0 0 22px;font-size:16px;max-width:62ch}
-.studio-hero{min-height:300px;border-radius:19px;overflow:hidden;position:relative;display:flex;align-items:center;padding:36px 38px;background:#291b13 url('studio-hero.webp?v=43') center/cover no-repeat;border:1px solid #59412c;box-shadow:0 12px 36px #0004}
+.studio-hero{min-height:300px;border-radius:19px;overflow:hidden;position:relative;display:flex;align-items:center;padding:36px 38px;background:#291b13 url('studio-hero-strat.webp') center/cover no-repeat;border:1px solid #59412c;box-shadow:0 12px 36px #0004}
 .studio-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#120c08e8 0%,#1c110bb8 38%,#160e0722 68%,#160e0700)}
 .studio-hero>div{position:relative;max-width:450px}
 .studio-kicker{display:block;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:#e7b87b;margin-bottom:10px}
@@ -151,7 +151,7 @@ body[data-stage=studio] #studio-home,body[data-stage=explore] #studio-explore,bo
 .studio-rack{display:grid;grid-template-columns:repeat(8,minmax(128px,1fr));gap:9px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;padding-bottom:6px}
 .studio-guitar-card{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:0;overflow:hidden;text-align:left;scroll-snap-align:start;cursor:pointer;display:flex;flex-direction:column}
 .studio-guitar-card[aria-pressed=true]{border:2px solid var(--instrument-accent);box-shadow:0 0 0 1px #d8a45e44}
-.studio-rack-photo,.studio-profile-photo{display:block;background-image:url('studio-collection.webp?v=43');background-size:700% 100%;background-position:var(--rack-x) center;background-repeat:no-repeat;aspect-ratio:0.438;width:100%;background-color:#302018}
+.studio-rack-photo,.studio-profile-photo{display:block;background-image:url('studio-collection-strat.webp');background-size:700% 100%;background-position:var(--rack-x) center;background-repeat:no-repeat;aspect-ratio:0.438;width:100%;background-color:#302018}
 .studio-guitar-card-copy{padding:9px 9px 8px;flex:1;display:flex;flex-direction:column;gap:4px}
 .studio-guitar-card-copy strong{font:650 14px/1.3 system-ui,sans-serif}
 .studio-guitar-card-copy small{color:var(--mute);font:400 12px/1.35 system-ui,sans-serif}

@@ -59,3 +59,6 @@ Based on the original GitHub main commit 3bb051216bfcb04ac402bbf393a2215d9dcb30e
 ## Studio 2.7 — Ocean Turquoise Stratocaster
 - Replace the returned Fiesta Red Jaguar with the Fender Player II Stratocaster HSS (Ocean Turquoise, rosewood board, tortoiseshell pickguard and HSS pickups) in the home hero, instrument gallery and chooser. Keep all seven other instruments and the 1970s studio look.
 - Migrate the previous Jaguar selection and custom neck-style settings to the replacement Stratocaster. Guitar-wide progress and song lessons remain unchanged. Bump the offline cache and portrait URLs to refresh installed apps.
+
+## Studio 2.7.1 — refresh instrument artwork
+- Give the new Stratocaster rack and hero artwork unique filenames, version the stylesheet, and revalidate navigation and precached assets when upgrading the offline app. Keep all local practice and song data intact.

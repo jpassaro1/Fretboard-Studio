@@ -1,9 +1,9 @@
 // Studio beta: isolate this app's offline cache from the original trainer.
 const PREFIX='fbstudio-beta-';
-const VERSION=PREFIX+'v43';
-const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./studio.css?v=43','./studio-plus.js?v=43','./key-screenshot.js?v=43','./studio-study.js?v=43','./studio-hero.webp?v=43','./studio-collection.webp?v=43','./studio-leolani.webp'];
+const VERSION=PREFIX+'v44';
+const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./studio.css?v=44','./studio-plus.js?v=43','./key-screenshot.js?v=43','./studio-study.js?v=43','./studio-hero-strat.webp','./studio-collection-strat.webp','./studio-leolani.webp'];
 const INDEX=new URL('./index.html',self.registration.scope).href;
-self.addEventListener('install',e=>e.waitUntil(caches.open(VERSION).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
+self.addEventListener('install',e=>e.waitUntil(caches.open(VERSION).then(c=>c.addAll(CORE.map(url=>new Request(url,{cache:"reload"})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VERSION&&k.startsWith(PREFIX)).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
   const req=e.request;
@@ -14,7 +14,7 @@ self.addEventListener('fetch',e=>{
     e.respondWith((async()=>{
       const cache=await caches.open(VERSION);
       try{
-        const r=await fetch(req);
+        const r=await fetch(req,{cache:"no-cache"});
         if(r.ok)await cache.put(INDEX,r.clone());
         return r;
       }catch(err){return (await cache.match(INDEX)) || Response.error()}
