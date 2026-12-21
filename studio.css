@@ -434,3 +434,41 @@ body.m-lessons #studio-work .bar{display:none}
 .ss-scale-legend,.ss-scale-practice{font-size:13px;line-height:1.5;color:#d6c5af}
 .ss-scale-practice{margin:10px 0}
 @media(max-width:480px){.studio-hero-actions{gap:8px;align-items:stretch}.studio-hero-actions button{width:100%;padding:10px 12px}.ss-song-scale-grid{grid-template-columns:1fr}}
+
+/* Studio 3.0: amplifier rack and practical song-specific gear & tone recipes. */
+.studio-amp-rack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.studio-amp-card{min-width:0;border:1px solid #59412c;border-radius:13px;overflow:hidden;background:#26201b}
+.studio-amp-photo{aspect-ratio:1;background:#39281c url('studio-amp-rack.webp') var(--amp-x) center/300% 100% no-repeat;display:block;width:100%}
+.studio-amp-body{padding:13px}
+.studio-amp-body h3{font-size:16px;line-height:1.2;margin:0 0 4px;color:var(--ink)}
+.studio-amp-body small{display:block;color:var(--brass);font-size:12px;line-height:1.35}
+.studio-amp-body p{font-size:13px;line-height:1.45;color:var(--mute);margin:8px 0 0}
+.sg-card{margin:14px 0;border-color:#83623d;background:#261d15}
+.sg-card>summary{color:#f1d2a4}
+.sg-card>summary b{color:#f5dfbd}
+.sg-content{padding:0 12px 12px}
+.sg-heading{border:1px solid #5e4932;border-radius:10px;padding:12px;background:#33271c}
+.sg-heading h4{color:var(--brass);font-size:12px;margin:0 0 4px;text-transform:uppercase;letter-spacing:.07em}
+.sg-heading strong{font-size:16px}
+.sg-guitar-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:9px 0}
+.sg-guitar-row>div{border:1px solid #554336;border-radius:8px;padding:9px;background:#1b1713}
+.sg-guitar-row small{color:#d8a45e!important;font-weight:650}
+.sg-guitar-row p{font-size:13px;margin:3px 0!important}
+.sg-content h4{margin:12px 0 5px}
+.sg-content .sg-note{font-size:13px;margin:5px 0 10px}
+.sg-content .sg-preset{background:#211b16;border-color:#574634;margin:0 0 8px}
+.sg-preset[open]{border-color:#947246}
+.sg-preset .sg-rec{color:#e6bc81;font-size:12px;white-space:nowrap}
+.sg-preset-body{padding:0 12px 12px}
+.sg-preset-body p,.sg-alternate p{font-size:14px;line-height:1.45}
+.sg-preset-body .sg-description{color:#d9c5aa}
+.sg-knobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,72px),1fr));gap:6px;margin:8px 0 10px}
+.sg-knobs>div{padding:8px;border-radius:8px;border:1px solid #574231;background:#171311;min-width:0}
+.sg-knobs dt{font-size:11px;color:#c3b19a;overflow-wrap:anywhere}
+.sg-knobs dd{font-size:18px;font-weight:750;color:#f1d1a1;margin:0;font-variant-numeric:tabular-nums}
+.sg-knobs dd small{font-weight:400;font-size:11px}
+.sg-meter{height:4px;display:block;background:#483525;border-radius:4px;overflow:hidden}
+.sg-meter i{height:100%;display:block;background:#d8a45e;border-radius:4px}
+.sg-manual{color:#dfba82;font-size:13px;text-decoration:underline}
+.sg-alternate{border-top:1px solid #5a422b;margin-top:12px}
+@media(max-width:650px){.studio-amp-rack{grid-template-columns:1fr;gap:8px}.studio-amp-card{display:grid;grid-template-columns:minmax(110px,38%) 1fr;align-items:stretch}.studio-amp-photo{aspect-ratio:1;align-self:center}.studio-amp-body{padding:10px}.studio-amp-body h3{font-size:15px}.sg-content{padding:0 8px 9px}.sg-guitar-row{grid-template-columns:1fr}.sg-preset .sg-rec{font-size:10px}.sg-knobs{grid-template-columns:repeat(3,minmax(0,1fr))}}

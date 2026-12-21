@@ -72,3 +72,8 @@ Based on the original GitHub main commit 3bb051216bfcb04ac402bbf393a2215d9dcb30e
 ## Studio 2.9 — Black Magic Woman
 - Adds a five-stage guided Santana song lesson, an optional Gypsy Queen challenge, five scale/chord-tone rule cards and practice links from relevant course lessons. References the player's own Pro tab without bundling it.
 - Migrates existing song libraries once, preserving existing song notes, attachments, mastery and intentional deletions. Cache version v46; existing home shortcut and scale rule updates retained.
+
+## Studio 3.0 — personal gear and tone
+- Add the Mustang GTX50, Champion 20 and BOSS Katana Head MkII to the home amplifier collection. The Katana uses its built-in monitor, with no external cabinet assumed.
+- Add individually curated Gear & Tone sections to Falling Down, Bed of Roses and Black Magic Woman, including recommended guitar, pickup and guitar controls, an amp-specific recipe for each of the three amps, onboard effects, an alternate guitar and listening/technique guidance. Settings are manually dialed starting points, not uploaded presets or verified artist rigs.
+- Preserve all existing song files, notes, mastery, practice and settings. Cache studio gear assets at v47.
