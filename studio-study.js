@@ -1133,9 +1133,111 @@ function pathHtml(){
  levels.map((L,i)=>{const list=all.filter(l=>l.level===i),completed=list.filter(l=>rec(l.id).mastered).length;return '<details class="ss-level" '+((!n||n.level===i)?'open':'')+'><summary><span><strong>'+esc(L.title)+'</strong><small>'+esc(L.sub)+'</small></span><span>'+completed+'/'+list.length+'</span></summary><div class="ss-lessons">'+list.map(l=>{const r=rec(l.id),locked=!unlocked(l.id);return '<button class="ss-lessonrow" data-ss="lesson" data-id="'+l.id+'" '+(locked?'disabled title="Master the previous lesson to unlock"':'')+'><span><b>'+esc(l.title)+'</b><small>'+(r.mastered?'Mastered · revisit':locked?'Unlock after previous lesson':r.guided?r.passes+'/2 clean rounds':'Ready to learn')+'</small></span><span class="ss-state">'+(r.mastered?'✓':locked?'Locked':'Open')+'</span></button>'}).join('')+'</div></details>'}).join('')+'<div class="ss-card"><h3>Put the theory into a song</h3><p>Save music you like and connect each excerpt to the scales and chords you know.</p>'+btn('nav','Open your song library','','data-v="library"')+'</div>';
 }
 function intervalWords(iv){return iv.concat(12).slice(1).map((n,i)=>{const d=n-iv[i];return d===1?'H':d===2?'W':String(d)+' frets'}).join(' · ')}
+// Playable references use standard guitar tuning for the song guides, and the
+// selected tuning in the progressive course. These are theory shapes, not song transcriptions.
+const GUITAR_REF={open:[40,45,50,55,59,64],strings:['E','A','D','G','B','e'],label:'Standard guitar · no capo'};
+const REFERENCE_SHAPES={
+ '0:maj':[null,3,2,0,1,0],'2:maj':[null,null,0,2,3,2],'4:maj':[0,2,2,1,0,0],
+ '5:maj':[null,null,3,2,1,1],'6:maj':[null,null,4,3,2,2],'7:maj':[3,2,0,0,3,3],
+ '9:maj':[null,0,2,2,2,0],'11:maj':[null,null,4,4,4,2],
+ '1:min':[null,4,6,6,5,4],'2:min':[null,null,0,2,3,1],'4:min':[0,2,2,0,0,0],
+ '6:min':[null,null,4,2,2,2],'7:min':[null,null,null,3,3,3],'8:min':[null,null,6,4,4,4],
+ '9:min':[null,0,2,2,1,0],
+ '0:7':[null,3,5,3,5,3],'2:7':[null,null,0,2,1,2],'4:7':[0,2,0,1,0,0],
+ '6:7':[2,4,2,3,2,2],'7:7':[3,2,0,0,0,1],'9:7':[null,0,2,0,2,0],
+ '11:7':[null,2,1,2,0,2],
+ '9:maj7':[null,0,2,1,2,0],
+ '2:m7':[null,null,0,2,1,1],'4:m7':[0,2,0,0,0,0],
+ '6:m7':[null,null,2,2,2,2],'8:m7':[null,null,4,4,4,4],'9:m7':[null,0,2,0,1,0],
+ '9:sus2':[null,0,2,2,0,0],'2:sus2':[null,null,0,2,3,0],
+ '2:sus4':[null,null,0,2,3,3],'0:add9':[null,3,2,0,3,3],'9:add9':[null,0,2,4,2,0],
+ '11:5':[null,2,4,4,null,null]
+};
+const CHORD_SUFFIX={maj:'',min:'m','7':'7',maj7:'maj7',m7:'m7',sus2:'sus2',sus4:'sus4',add9:'add9','5':'5',dim:'dim',aug:'aug',dim7:'dim7',m7b5:'m7♭5','6':'6',m6:'m6','9':'9'};
+const chordName=s=>s.notes[0]+(CHORD_SUFFIX[s.type]??s.t.sh);
+function selectedRef(){return {open:A.open(),strings:A.strings(),label:A.instName()+' · '+A.strings().join('–')}}
+// A compact scale starts and ends on its root. Favor frets 0–4; widen only when needed.
+function compactScalePath(s,ref=GUITAR_REF){
+ for(let f=4;f<=12;f++){const p=buildPath(s,ref.open,f);if(p)return {path:p,max:Math.max(...p.map(n=>n.f))}}
+ return null;
+}
+function scaleTab(s,ref=GUITAR_REF){
+ const result=compactScalePath(s,ref);if(!result)return '';
+ const {path,max}=result,desc='Ascending '+name(s)+'; '+path.map(p=>p.note+' on '+ref.strings[p.s]+' '+(p.f?'fret '+p.f:'open')).join(', ');
+ return '<figure class="ss-mini-reference"><figcaption><b>'+ (max<=4?'Open-position scale tab':max<=5?'Low-position scale tab':'Scale tab · frets 0–'+max)+'</b><small>'+esc(ref.label)+' · ascend, then reverse</small></figcaption><table class="ss-mini-tab" aria-label="'+esc(desc)+'"><thead><tr><th scope="col">Note</th>'+path.map(p=>'<th scope="col">'+esc(p.note)+'</th>').join('')+'</tr></thead><tbody>'+ref.strings.map((n,i)=>({n,i})).reverse().map(({n,i})=>'<tr><th scope="row">'+esc(n)+'</th>'+path.map(p=>'<td class="'+(p.s===i?'ss-tab-play':'')+'">'+(p.s===i?p.f:'')+'</td>').join('')+'</tr>').join('')+'</tbody></table><small>0 = open string · read left to right'+(max>4?' · reaches fret '+max:'')+'</small></figure>';
+}
+function shapeFor(s,ref=GUITAR_REF){
+ const standard=ref.open.join(',')===GUITAR_REF.open.join(',');
+ const known=standard&&REFERENCE_SHAPES[s.root+':'+s.type];
+ const valid=fr=>Array.isArray(fr)&&fr.length===ref.open.length&&fr.every(f=>f===null||Number.isInteger(f)&&f>=0)&&s.pcs.every(pc=>fr.some((f,i)=>f!==null&&mod(ref.open[i]+f)===pc))&&fr.every((f,i)=>f===null||s.pcs.includes(mod(ref.open[i]+f)));
+ if(known&&valid(known))return known;
+ // The app's voicing engine follows the current tuning. Only use it for that same tuning,
+ // and verify every pitch class; don't silently omit chord tones or add notes.
+ if(ref.open.join(',')===A.open().join(',')){
+  const v=A.voicings?.(s.type,s.root)||[];
+  const candidates=v.filter(x=>valid(x.fr)).sort((a,b)=>Math.max(...a.fr.filter(f=>f!==null))-Math.max(...b.fr.filter(f=>f!==null)));
+  if(candidates.length)return candidates[0].fr;
+ }
+ return null;
+}
+function chordDiagram(s,ref=GUITAR_REF){
+ const fr=shapeFor(s,ref);if(!fr)return '<p class="ss-muted">No complete compact voicing found for this tuning. Use the fretboard map for this chord’s notes.</p>';
+ const fretted=fr.filter(f=>f>0),first=fretted.length&&Math.max(...fretted)>4?Math.min(...fretted):1,rows=Math.max(4,...fretted.map(f=>f-first+1));
+ const names=fr.map((f,i)=>f===null?'×':s.notes[s.pcs.indexOf(mod(ref.open[i]+f))]);
+ const degrees=fr.map((f,i)=>f===null?'':s.degrees[s.pcs.indexOf(mod(ref.open[i]+f))]);
+ const desc=chordName(s)+': '+ref.strings.map((n,i)=>n+' '+(fr[i]===null?'muted':(fr[i]===0?'open':'fret '+fr[i])+', '+names[i])).join('; ');
+ return '<figure class="ss-mini-reference ss-chord-figure"><figcaption><b>'+esc(chordName(s))+' chord shape</b><small>'+esc(ref.label)+'</small></figcaption><div class="ss-chord-diagram" style="--strings:'+fr.length+'" role="img" aria-label="'+esc(desc)+'"><div class="ss-chord-line"><span></span>'+fr.map(f=>'<span class="ss-openmark">'+(f===null?'×':f===0?'○':'&nbsp;')+'</span>').join('')+'</div>'+Array.from({length:rows},(_,j)=>{const fret=first+j;return '<div class="ss-chord-line ss-chord-fret '+(first===1&&j===0?'ss-nut':'')+'"><span class="ss-chord-fretno">'+fret+'</span>'+fr.map((f,i)=>'<span class="ss-chord-wire">'+(f===fret?'<i class="'+(degrees[i]==='1'?'ss-chord-root':'')+'"></i>':'')+'</span>').join('')+'</div>'}).join('')+'<div class="ss-chord-line ss-chord-tuning"><span></span>'+ref.strings.map(n=>'<span>'+esc(n)+'</span>').join('')+'</div><div class="ss-chord-line ss-chord-pitches"><span>Note</span>'+names.map((n,i)=>'<span class="'+(degrees[i]==='1'?'ss-chord-rootnote':'')+'">'+esc(n)+'</span>').join('')+'</div><div class="ss-chord-line ss-chord-degrees"><span>Degree</span>'+degrees.map(n=>'<span>'+esc(n||'–')+'</span>').join('')+'</div></div><small class="ss-diagram-foot">Frets: '+fr.map(f=>f===null?'x':f).join('–')+' · × mute · ○ open</small></figure>';
+}
+function chordInScale(chord,scale){
+ const outside=chord.notes.filter((_,i)=>!scale.pcs.includes(chord.pcs[i]));
+ return '<div class="ss-chord-scale"><small>'+esc(name(scale))+'</small><div class="ss-chord-scale-notes" style="--notes:'+scale.notes.length+'" aria-label="'+esc(name(scale)+': chord tones '+scale.notes.filter((_,i)=>chord.pcs.includes(scale.pcs[i])).join(', '))+'">'+scale.notes.map((n,i)=>'<span class="'+(chord.pcs.includes(scale.pcs[i])?'ss-in-chord':'')+'"><small>'+esc(scale.degrees[i])+'</small><b>'+esc(n)+'</b></span>').join('')+'</div>'+(outside.length?'<p class="ss-outside-chord">Outside this scale: <b>'+esc(outside.join(' · '))+'</b></p>':'')+'</div>';
+}
+function chordScaleReference(chord,scales){
+ if(!scales.length)return '';
+ return '<div class="ss-chord-connection"><small><b>Notes in the chord</b> · highlighted in the scale</small>'+chordInScale(chord,scales[0])+(scales.length>1?'<details class="ss-other-scales"><summary>Compare '+(scales.length-1)+' other scale'+(scales.length===2?'':'s')+'</summary>'+scales.slice(1).map(scale=>chordInScale(chord,scale)).join('')+'</details>':'')+'</div>';
+}
+function parentScale(s){return spec(seg(s.root,s.type==='7'?'mix':s.type==='min'||s.type==='m7'?'aeo':'ion'))}
+function tonicChord(s){return spec(seg(s.root,s.t.iv.includes(3)&&!s.t.iv.includes(4)?'min':'maj'))}
+function courseReference(s,lesson=null){
+ const ref=selectedRef();
+ if(s.t.k==='c'){
+  const related=lesson?.id==='major-diatonic'?[spec(seg(9,'ion'))]:lesson?.segments.filter(x=>A.type(x.type).k==='s').map(spec)||[];
+  if(!related.length)related.push(parentScale(s));
+  return chordDiagram(s,ref)+chordScaleReference(s,related);
+ }
+ const c=tonicChord(s);
+ return scaleTab(s,ref)+chordDiagram(c,ref)+chordScaleReference(c,[s]);
+}
+// Additional chords explicitly taught inside the existing guided drills.
+const GUIDE_CHORDS={
+ muse:[[9,'maj'],[9,'7'],[6,'min'],[5,'maj'],[4,'7']],
+ bon:[[2,'min'],[5,'maj']],
+ santana:[[2,'min'],[2,'m7'],[7,'min'],[9,'min'],[9,'m7'],[2,'maj']],
+ letitbe:[],
+ unwell:[[9,'maj'],[2,'maj'],[6,'min']],
+ holdmyhand:[],
+ inmylife:[[4,'maj'],[11,'5']],
+ beautifulmess:[[4,'maj'],[8,'min'],[6,'min'],[9,'maj'],[6,'maj']],
+ lethercry:[[2,'sus4']]
+};
+function coachTheory(g){
+ const entries=g.scales.map(([title,notes,rule,root,type])=>({s:spec(seg(root,type)),title,context:rule.split(' · ').slice(1).join(' · ')}));
+ const scales=entries.filter(e=>e.s.t.k==='s');
+ const chords=entries.filter(e=>e.s.t.k==='c');
+ for(const [root,type] of GUIDE_CHORDS[g.key]||[])if(!chords.some(e=>e.s.root===root&&e.s.type===type)){
+  const s=spec(seg(root,type));chords.push({s,title:chordName(s),context:'Practice voicing'});
+ }
+ // Prefer the full scale for comparison. Pentatonic, blues, or alternate modal colors
+ // remain available as comparisons without stacking every scale under every chord.
+ const ranked=scales.slice().sort((a,b)=>b.s.notes.length-a.s.notes.length).map(e=>e.s);
+ const cards=(entries,options)=>entries.map(({s,title,context})=>songScaleCard(s,{title,context,...options})).join('');
+ return '<h3>Learn the scales and chord tones</h3>'+songScaleLegend()+'<div class="ss-compare ss-song-scale-grid">'+cards(scales,{reference:true})+'</div>'+
+  (chords.length?'<h3 class="ss-chords-heading">Chord shapes &amp; scale connections</h3><p class="ss-scale-legend">These are playable practice shapes, not necessarily the exact voicings in your tab. Gold notes belong to the chord; notes outside the selected scale are listed separately.</p><div class="ss-compare ss-song-scale-grid">'+cards(chords,{reference:true,related:ranked})+'</div>':'');
+}
+
 function theoryCard(s,i){
  const x=spec(s);
- return '<div class="ss-theory"><div class="ss-theory-head"><h3>'+esc(name(s))+'</h3>'+btn('demo','Hear '+(x.t.k==='c'?'arpeggio':'scale'),'','data-i="'+i+'"')+(x.t.k==='c'?btn('hear-chord','Hear chord','','data-i="'+i+'"'):'')+'</div><div class="ss-tiles" aria-label="Notes and scale degrees">'+x.notes.map((n,j)=>'<div '+(j===0?'class="ss-root"':'')+' id="study-demo-'+x.pcs[j]+'"><small>'+esc(x.degrees[j])+'</small><strong>'+esc(n)+'</strong></div>').join('')+'</div><p><b>Formula:</b> '+esc(x.degrees.join(' – '))+(x.t.k==='s'?'<br><b>Steps:</b> '+esc(intervalWords(x.t.iv))+' <span class="ss-muted">(W = whole, H = half)</span>':'<br><b>Semitones from root:</b> '+x.t.iv.join(' – '))+'</p>'+btn('map','Explore on full fretboard','','data-i="'+i+'"')+'</div>'
+ return '<div class="ss-theory"><div class="ss-theory-head"><h3>'+esc(name(s))+'</h3>'+btn('demo','Hear '+(x.t.k==='c'?'arpeggio':'scale'),'','data-i="'+i+'"')+(x.t.k==='c'?btn('hear-chord','Hear chord','','data-i="'+i+'"'):'')+'</div><div class="ss-tiles" aria-label="Notes and scale degrees">'+x.notes.map((n,j)=>'<div '+(j===0?'class="ss-root"':'')+' id="study-demo-'+x.pcs[j]+'"><small>'+esc(x.degrees[j])+'</small><strong>'+esc(n)+'</strong></div>').join('')+'</div><p><b>Formula:</b> '+esc(x.degrees.join(' – '))+(x.t.k==='s'?'<br><b>Steps:</b> '+esc(intervalWords(x.t.iv))+' <span class="ss-muted">(W = whole, H = half)</span>':'<br><b>Semitones from root:</b> '+x.t.iv.join(' – '))+'</p>'+courseReference(x,getLesson(lessonId))+btn('map','Explore on full fretboard','','data-i="'+i+'"')+'</div>'
 }
 function songCards(ids){
  return ids.map(id=>{const s=suggestions[id];return '<div class="ss-song-suggestion"><strong>'+esc(s[0])+' <span class="ss-muted">· '+esc(s[1])+'</span></strong><p>'+esc(s[2])+'</p><div class="ss-actions">'+artistLink(s[0],s[1])+btn('save-suggestion','Open in library','','data-id="'+id+'"')+'</div></div>'}).join('')
@@ -1194,7 +1296,7 @@ const songScaleRules={
 function songScaleLegend(){
  return '<p class="ss-scale-legend">Read each note with its scale degree. <strong>1</strong> = root (home note); ♭ = one fret below the corresponding major-scale degree. <strong>W</strong> = 2 frets, <strong>H</strong> = 1 fret, <strong>1½W</strong> = 3 frets. Scale steps include the final step back to the root one octave higher.</p>';
 }
-function songScaleCard(s,{title=name(s),context='',fit='',button='Show on fretboard'}={}){
+function songScaleCard(s,{title=name(s),context='',fit='',button='Show on fretboard',reference=false,related=[]}={}){
  const steps=songScaleSteps(s.t),isChord=s.t.k==='c',stepLabel=n=>n===1?'H':n===2?'W':n===3?'1½W':n+' frets',rule=songScaleRules[s.type];
  return '<div class="ss-song-scale"><h4>'+esc(title)+'</h4>'+(context?'<p class="ss-scale-context">'+esc(context)+'</p>':'')+
   '<div class="ss-tiles ss-song-scale-tiles" style="--notes:'+s.notes.length+'" aria-label="Notes and degrees">'+s.notes.map((n,j)=>'<div'+(j===0?' class="ss-root"':'')+'><small>'+esc(s.degrees[j])+'</small><strong>'+esc(n)+'</strong></div>').join('')+'</div>'+
@@ -1202,13 +1304,12 @@ function songScaleCard(s,{title=name(s),context='',fit='',button='Show on fretbo
   (isChord?'<div class="ss-scale-formula"><span>Semitones between chord tones</span><strong>'+steps.join(' – ')+'</strong></div><div class="ss-scale-formula"><span>Semitones from root</span><strong>'+s.t.iv.join(' – ')+'</strong></div>':
   '<div class="ss-scale-formula"><span>Whole / half step rule</span><strong>'+esc(steps.map(stepLabel).join(' – '))+'</strong></div><div class="ss-scale-formula"><span>Fret distances (one string)</span><strong>'+steps.join(' – ')+'</strong></div>')+
   (rule?'<p class="ss-scale-build"><strong>How to build it:</strong> '+esc(rule)+'</p>':'')+(fit?'<p class="ss-muted ss-scale-fit">'+esc(fit)+'</p>':'')+
-  btn('scale',button,'','data-root="'+s.root+'" data-type="'+s.type+'"')+'</div>';
+  (reference?(isChord?chordDiagram(s)+chordScaleReference(s,related):scaleTab(s)):'')+btn('scale',button,'','data-root="'+s.root+'" data-type="'+s.type+'"')+'</div>';
 }
 function coachGuide(s,message=''){
  const g=guideFor(s);if(!g)return '';
  const p=stageProgress(s),total=coreCount(g),done=coreDone(s,g),active=p.findIndex(n=>n<3);
- const maps=g.scales.map(([title,notes,rule,root,type])=>songScaleCard(spec(seg(root,type)),{title,context:rule.split(' · ').slice(1).join(' · ')})).join('');
- return '<section class="ss-card ss-muse" id="ss-coach"><div class="ss-eyebrow">Jimi Gibson · Song lesson</div><h3>'+esc(g.title)+' — guided practice</h3><p><b>'+esc(g.level)+'</b><br>'+esc(g.meter)+' · standard tuning</p><p>'+esc(g.goal)+'</p><div class="ss-progress"><span>'+done+' of '+total+' '+(total<g.stages.length?'core ':'')+'stages mastered</span><progress max="'+total+'" value="'+done+'"></progress>'+(total<g.stages.length?'<small>'+ (p[total]===3?'Bonus challenge mastered':done===total?'Core lesson mastered · optional bonus available':'Optional bonus unlocks after core stages')+'</small>':'')+'</div><p>'+esc(g.routine)+'</p><details class="ss-level"><summary><span><b>Tab reference</b><small>Open your own PDF alongside the lesson</small></span></summary><div class="ss-excerpt-saved"><p>'+esc(g.source)+'</p><p class="ss-muted">The original PDF is not bundled. Attach your copy under Tab and chord excerpts to view it on this device.</p></div></details>'+((window.StudioGear?.renderSong(g.key))||'')+'<h3>Learn the scales and chord tones</h3>'+songScaleLegend()+'<div class="ss-compare ss-song-scale-grid">'+maps+'</div><p class="ss-scale-practice"><strong>Put the rule into practice:</strong> Find the root, say each degree and note as you play, and use the step pattern to build the scale on another string. For a chord, play its notes separately, then hear them together.</p><h3 style="margin-top:18px">Your practice path</h3><p>Learn the concept, play the drill, apply it to your own tab, then repeat until you can meet the mastery check three consecutive times. The checks are self-assessed, not microphone-graded. Complete each stage before logging progress on the next.</p>'+
+ return '<section class="ss-card ss-muse" id="ss-coach"><div class="ss-eyebrow">Jimi Gibson · Song lesson</div><h3>'+esc(g.title)+' — guided practice</h3><p><b>'+esc(g.level)+'</b><br>'+esc(g.meter)+' · standard tuning</p><p>'+esc(g.goal)+'</p><div class="ss-progress"><span>'+done+' of '+total+' '+(total<g.stages.length?'core ':'')+'stages mastered</span><progress max="'+total+'" value="'+done+'"></progress>'+(total<g.stages.length?'<small>'+ (p[total]===3?'Bonus challenge mastered':done===total?'Core lesson mastered · optional bonus available':'Optional bonus unlocks after core stages')+'</small>':'')+'</div><p>'+esc(g.routine)+'</p><details class="ss-level"><summary><span><b>Tab reference</b><small>Open your own PDF alongside the lesson</small></span></summary><div class="ss-excerpt-saved"><p>'+esc(g.source)+'</p><p class="ss-muted">The original PDF is not bundled. Attach your copy under Tab and chord excerpts to view it on this device.</p></div></details>'+((window.StudioGear?.renderSong(g.key))||'')+coachTheory(g)+'<p class="ss-scale-practice"><strong>Put the rule into practice:</strong> Find the root, say each degree and note as you play, and use the step pattern to build the scale on another string. For a chord, play its notes separately, then hear them together.</p><h3 style="margin-top:18px">Your practice path</h3><p>Learn the concept, play the drill, apply it to your own tab, then repeat until you can meet the mastery check three consecutive times. The checks are self-assessed, not microphone-graded. Complete each stage before logging progress on the next.</p>'+
  g.stages.map((st,i)=>{
   const locked=active>=0&&i>active,completed=p[i]===3,current=i===active;
   return '<details class="ss-level" '+(current?'open':'')+'><summary><span><b>'+esc(st.title)+'</b><small>'+esc(st.ref)+'</small></span><span class="ss-state">'+(completed?'Mastered':locked?'Later':p[i]+'/3')+'</span></summary><div class="ss-excerpt-saved"><p class="ss-muted">'+esc(st.tempo)+'</p><p><b>Learn:</b> '+esc(st.learn)+'</p><p><b>Play:</b> '+esc(st.drill)+'</p><p><b>Apply to the tab:</b> '+esc(st.apply)+'</p><p class="ss-rule"><b>Mastery check:</b> '+esc(st.check)+'</p>'+(current?'<div class="ss-actions">'+btn('coach-pass','Clean pass','primary','data-i="'+i+'"')+btn('coach-repeat','Needs more practice','','data-i="'+i+'"')+'</div>':completed?'<p class="ss-muted">Mastered — revisit whenever you like.</p>':'<p class="ss-muted">Complete the preceding stages before logging mastery here.</p>')+'</div></details>'
@@ -1428,5 +1529,5 @@ function init(adapter){
  document.addEventListener('visibilitychange',()=>{if(document.hidden){stopMic();stopDemo()}});
  render()
 }
-window.StudioStudy={init,render,pause,openLibrary,count,total:all.length,next:()=>A?next():null,backup:()=>state,restore,_test:{levels,all,buildPath,sequence,analysis,cleaned,fileType,fileWrite,fileRead,guideFor,seedGuides,stageProgress,recordCoach,coachGuide,coreCount,coreDone}};
+window.StudioStudy={init,render,pause,openLibrary,count,total:all.length,next:()=>A?next():null,backup:()=>state,restore,_test:{levels,all,buildPath,sequence,analysis,cleaned,fileType,fileWrite,fileRead,guideFor,seedGuides,stageProgress,recordCoach,coachGuide,coreCount,coreDone,compactScalePath,shapeFor,chordDiagram,chordInScale,coachTheory,courseReference,spec,COACH_GUIDES,GUITAR_REF,REFERENCE_SHAPES}};
 })();

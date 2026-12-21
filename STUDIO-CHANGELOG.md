@@ -90,3 +90,9 @@ Based on the original GitHub main commit 3bb051216bfcb04ac402bbf393a2215d9dcb30e
 - Display a color-coded, arrangement-specific 1–5 difficulty on each reviewed song's library row, with a separate easier practice version rating where applicable.
 - Explain technique, rhythm, position and chord demands in each song detail; offer a suggested starting section. The nine reviewed guides receive individual ratings; unreviewed uploads remain Not rated rather than inferring technique difficulty from extracted pitch classes.
 - Ratings are instructional metadata only; saved song data and mastery are unchanged. Bump cache to v50.
+
+## Studio 3.4 — play the theory
+- Add compact ascending scale tabs with note names above each picked note and open/low-position fingerings, in the progressive lessons and reviewed song guides.
+- Add named chord diagrams with muted/open strings, fret positions, actual pitches and chord-relative degrees. Song guides use standard tuning and no capo; course references follow the selected tuning.
+- Highlight the chord tones within the related scale and identify outside-scale tones, with additional scale comparisons where available. Add chord-shape references for chords already taught in the song drills, not transcriptions of the original arrangements.
+- Preserve all library, attachment and mastery state. Bump offline cache to v51.

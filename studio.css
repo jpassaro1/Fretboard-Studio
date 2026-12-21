@@ -489,3 +489,50 @@ body.m-lessons #studio-work .bar{display:none}
 .ss-difficulty-details p{font-size:14px;margin:7px 0!important}
 .ss-difficulty-details>small{display:block;font-size:11px;line-height:1.4}
 @media(max-width:480px){.ss-rated-songrow{align-items:flex-start;gap:8px;padding:10px}.ss-rated-songrow .ss-song-rating{max-width:46%}.ss-difficulty-badge{font-size:11px;padding:4px 6px}.ss-rated-songrow .ss-easier-rating{font-size:10.5px}}
+
+/* Studio 3.4: compact, readable chord diagrams and scale tabs inside the lesson. */
+.ss-mini-reference{margin:8px 0;padding:9px;background:#251e18;border:1px solid #584433;border-radius:9px;min-width:0;max-width:100%}
+.ss-mini-reference figcaption{display:flex;flex-direction:column;gap:2px;margin-bottom:6px;color:#eed7b8;font-size:13px}
+.ss-mini-reference figcaption b{color:#eac48e}
+.ss-mini-reference small{display:block;color:#d1bea4!important;font-size:11px;line-height:1.3;margin:2px 0!important}
+.ss-mini-tab{table-layout:fixed;border-collapse:collapse;width:100%;font:600 12px/1.3 ui-monospace,SFMono-Regular,Consolas,monospace;color:#ead4b6;margin:5px 0 7px}
+.ss-mini-tab th:first-child{width:29px;text-align:left;color:#bea88b;font-size:10px}
+.ss-mini-tab thead th:not(:first-child){font-size:11px;font-weight:700;color:#e8c18b;padding:2px 0;white-space:nowrap}
+.ss-mini-tab td{height:18px;text-align:center;padding:0;position:relative;background:linear-gradient(transparent calc(50% - .5px),#70583d calc(50% - .5px),#70583d calc(50% + .5px),transparent calc(50% + .5px))}
+.ss-mini-tab td.ss-tab-play{color:#f3dcb9;background:#493523;border-radius:4px}
+.ss-mini-tab tbody th{font-size:11px}
+.ss-chord-figure{width:100%;box-sizing:border-box}
+.ss-chord-diagram{max-width:208px;margin:0 auto 4px}
+.ss-chord-line{display:grid;grid-template-columns:30px repeat(var(--strings),minmax(0,1fr));align-items:center;text-align:center;font-size:12px;line-height:1.2}
+.ss-chord-line>span{min-width:0}
+.ss-chord-line .ss-openmark{height:18px;font-size:17px;color:#e8d4b5}
+.ss-chord-fret{height:24px;align-items:stretch}
+.ss-chord-fretno{font:11px/24px ui-monospace,monospace;color:#bca58a;text-align:left}
+.ss-chord-wire{position:relative;background:linear-gradient(90deg,transparent calc(50% - .5px),#ad9a80 calc(50% - .5px),#ad9a80 calc(50% + .5px),transparent calc(50% + .5px))}
+.ss-chord-wire:after{content:"";position:absolute;bottom:0;left:0;right:0;height:1px;background:#887054}
+.ss-chord-wire:nth-child(2):after{left:50%}.ss-chord-wire:last-child:after{right:50%}
+.ss-nut .ss-chord-wire:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:#e5c6a2}
+.ss-nut .ss-chord-wire:nth-child(2):before{left:50%}.ss-nut .ss-chord-wire:last-child:before{right:50%}
+.ss-chord-wire i{position:absolute;z-index:1;top:50%;left:50%;width:15px;height:15px;transform:translate(-50%,-50%);background:#d8aa6b;border:1px solid #e8c18b;border-radius:50%;box-shadow:0 0 0 1px #251e18}
+.ss-chord-wire i.ss-chord-root{background:#f1d3a1;border:2px solid #95642f}
+.ss-chord-tuning{margin:4px 0;color:#cdbb9d;font-size:11px}
+.ss-chord-pitches{font-weight:700;color:#e9d4b4;font-size:13px}.ss-chord-pitches .ss-chord-rootnote{color:#ffda94}
+.ss-chord-pitches>span:first-child,.ss-chord-degrees>span:first-child{font-weight:400;font-size:10px;text-align:left;color:#bfa98d}
+.ss-chord-degrees{color:#bfa98d;font-size:10px;margin-top:2px}
+.ss-diagram-foot{text-align:center}
+.ss-chord-connection{border-top:1px solid #584433;padding:7px 0 0;margin:4px 0 8px}
+.ss-chord-connection>small{font-size:11px;color:#d7c5aa}
+.ss-chord-connection>small>b{display:inline!important;color:#f0c783}
+.ss-chord-scale{margin:7px 0}.ss-chord-scale>small{font-size:12px;color:#d2bfa4;margin:0 0 4px!important}
+.ss-chord-scale-notes{display:grid;grid-template-columns:repeat(var(--notes),minmax(0,1fr));gap:3px}
+.ss-chord-scale-notes>span{border-radius:5px;border:1px solid #5a4939;text-align:center;background:#291f18;color:#b6a48f;padding:3px 0;min-width:0}
+.ss-chord-scale-notes>span b{font-size:12px!important;font-weight:650;color:inherit!important;display:block;line-height:1.3}
+.ss-chord-scale-notes>span small{font-size:9px!important;display:block;margin:0!important;color:inherit!important;line-height:1.3}
+.ss-chord-scale-notes>span.ss-in-chord{background:#d9a75e;color:#211709;border-color:#f0d3a3}
+.ss-outside-chord{color:#efbfab;font-size:11px!important;line-height:1.3;margin:4px 0!important}
+.ss-outside-chord b{display:inline!important;color:#efbfab!important}
+.ss-other-scales summary{color:#e5bf89;font-size:12px;cursor:pointer;padding:6px 0}
+.ss-chords-heading{margin-top:18px!important}
+.ss-theory>.ss-mini-reference{max-width:420px}
+.ss-theory>.ss-chord-connection{max-width:420px}
+@media(max-width:380px){.ss-mini-reference{padding:6px}.ss-mini-tab thead th:not(:first-child){font-size:10px}.ss-chord-scale-notes{gap:2px}.ss-chord-scale-notes>span b{font-size:11px!important}}
