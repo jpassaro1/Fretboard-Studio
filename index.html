@@ -426,7 +426,7 @@ body.m-key #neckwrap,body.m-key #staff,body.m-key #hear,body.m-guide #neckwrap,b
 .gdcard>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.gdcard b{font:700 21px "Barlow Condensed",sans-serif}.gdcard small{color:var(--mute);font-size:12px}
 .gdcard p{margin:4px 0}.gdcard ul{margin:4px 0 8px;padding-left:20px;font-size:14px}.gdcard ul li{margin:2px 0}
 </style>
-<link rel="stylesheet" href="studio.css?v=39">
+<link rel="stylesheet" href="studio.css?v=41">
 </head>
 <body class="m-name" data-stage="studio">
 <div class="wrap">
@@ -712,10 +712,10 @@ body.m-key #neckwrap,body.m-key #staff,body.m-key #hear,body.m-guide #neckwrap,b
     <div class="row"><span>Backup</span><div>
       <div class="seg"><button class="btn" id="bcopy">Copy my progress</button><button class="btn" id="brest">Restore from backup</button></div>
       <textarea id="btext" rows="3" placeholder="Paste a backup here, then tap Restore" aria-label="Backup text"></textarea>
-      <div id="bmsg" class="note" aria-live="polite"></div></div></div>
+      <p class="note">The text backup includes practice plans, theory and attachment names, not original file contents. Open each attachment and download a separate copy to keep your tabs safe.</p><div id="bmsg" class="note" aria-live="polite"></div></div></div>
     <div class="row"><span>Progress</span><div><button class="btn warn" id="reset">Reset note mastery</button></div></div>
     <details class="studio-feature-notes"><summary>All feature notes</summary><p class="note">Lessons: a 6-level, 35-lesson guitar course. Each step opens the right tool, already set up. Compare: on Map → Scales &amp; arpeggios, add a second scale. Red notes are only in the first scale, blue only in the second, purple in both, with suggested pairs like major + minor pentatonic. Instrument: switch between guitar, ukulele (GCEA, high or low G, or D tuning) and baritone ukulele (DGBE). Guitar-only tools (solos, CAGED, triads, octave shortcuts, call and response) are hidden on ukulele. My tabs: write down riffs by tapping, playing, pasting tab or typing notes from sheet music, then play them back. Scale rules: the whole/half step pattern for every scale and the formula for every chord; the rule also shows above the neck when you pick a scale on the Map. Steps: learn how many half steps apart notes are on neighboring strings, to think about scales vertically. Key finder: paste a song's chords to get its key and the scales to learn. Keep screen awake (on by default) stops your phone from locking while the app is open. Guide: every tool explained; tap "? How this works" on any screen. Chords: changes in time, one-minute changes and strumming patterns. Games → Chord ear: name chord types by sound. Metronome: time signatures, subdivisions and tap tempo. Solos: loop chosen bars and speed up each pass. Tuner: auto, chromatic or one string at a time, with alternate tunings, reference tones and A4 calibration. Games: a 60-second challenge and call and response (the app plays a lick, you play it back). Map → Keys &amp; progressions: the chords in every key with common progressions to loop. Solos: ten original practice solos, easiest first, in any key, with tab, playback, slow-down and backing, plus ten real solos to learn next. Turn your phone sideways for a guitar-style neck; Low E on top shows it the way you see it while playing. Today: a guided 12-minute session that levels up as you improve. Tempo: metronome drills, on your guitar or in the app. Map also has triads and inversions, and backing tracks (drone, chord loop, 12-bar blues) to improvise over. Name it: a dot appears, you pick the note. Find it: you get a note and a string, you tap the fret. Read it: a note appears on the staff, you tap where it's played. Play it: play the note on your real guitar. With Start listening, the app hears it through the microphone (works in the installed iPhone app, not inside Claude). Without the mic, tap Show me to check yourself. Any spot with that exact pitch counts. Chords &amp; scales: name a chord or scale tone, then see every one of those tones on the neck. Explore shows any chord or scale as a map. Map: see your progress, every spot for the notes you pick (with a find-them-all game), any chord or scale across the neck or one position at a time, chords as tab in every position up the neck, and the five CAGED shapes with pentatonic or full-scale notes around them. Slow or wrong answers come up more often. Hear it first plays each note before you answer, to train your ear. The staff shows the real pitch on treble or bass clef. Guitar music is written an octave higher than it sounds, so switch the staff to Guitar to read it like guitar sheet music. On a keyboard, press A–G to answer and Enter for the next question.</p></details>
-    <p class="note">Studio edition 2.5 · based on version 27</p>
+    <p class="note">Studio edition 2.6 · based on version 27</p>
   </details>
   </main>
 </div>
@@ -728,9 +728,9 @@ body.m-key #neckwrap,body.m-key #staff,body.m-key #hear,body.m-guide #neckwrap,b
   <button data-studio-page="settings" aria-label="Settings and backup"><span aria-hidden="true">⚙</span>Settings</button>
 </div></nav>
 
-<script src="studio-plus.js?v=39"></script>
-<script src="key-screenshot.js?v=39"></script>
-<script src="studio-study.js?v=39"></script>
+<script src="studio-plus.js?v=41"></script>
+<script src="key-screenshot.js?v=41"></script>
+<script src="studio-study.js?v=41"></script>
 <script>
 {
 const OPEN=[40,45,50,55,59,64], SN=['Low E','A','D','G','B','High E'], SL=['E','A','D','G','B','e'], TUNINGS=[];
@@ -2572,7 +2572,7 @@ $('mtview').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 $('mtslider').addEventListener('input',e=>mSet(+e.target.value));
 
 // ---------- Key finder: paste chords (from any chord sheet), get the key and the scales to learn ----------
-const KF={res:null};
+const KF={res:null,original:null};
 const KEYMAJ=['C','D♭','D','E♭','E','F','F♯','G','A♭','A','B♭','B'],KEYMIN=['C','C♯','D','E♭','E','F','F♯','G','G♯','A','B♭','B'];
 const KF_RN=['I','♭II','II','♭III','III','IV','♯IV','V','♭VI','VI','♭VII','VII'];
 const KF_QRE=/^(?:maj|ma|min|mi|m|M|dim|aug|sus|add|°|ø|\+|-|Δ|[0-9]|b|#|♭|♯|\(|\)|,)*$/;
@@ -2777,21 +2777,21 @@ function kfInit(){
   if(kfInit.done)return;kfInit.done=1;kfScreenshotInit();
   try{const s=localStorage.getItem('fbstudio-beta-kf');if(s)$('kftext').value=s}catch(e){}
   $('kfgo').addEventListener('click',kfRun);
-  $('kfex').addEventListener('click',()=>{$('kftext').value=KF_EX;kfRun()});
+  $('kfex').addEventListener('click',()=>{KF.original=null;$('kftext').value=KF_EX;kfRun()});
   $('kfclr').addEventListener('click',()=>{$('kftext').value='';KF.res=null;try{localStorage.removeItem('fbstudio-beta-kf')}catch(e){}kfRender();renderTop();$('kftext').focus()});
-  $('kfpaste').addEventListener('click',async()=>{try{const t=await navigator.clipboard.readText();if(t){$('kftext').value=t;kfRun();return}}catch(e){}
+  $('kfpaste').addEventListener('click',async()=>{try{const t=await navigator.clipboard.readText();if(t){KF.original=null;$('kftext').value=t;kfRun();return}}catch(e){}
     $('kftext').focus();$('kfres').innerHTML='<p class="kfwarn">Tap in the box, then tap Paste on your keyboard menu.</p>'});
   $('kfres').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-    if(b.dataset.kflibrary){StudioStudy.openLibrary($('kftext').value);return}
+    if(b.dataset.kflibrary){StudioStudy.openLibrary($('kftext').value,KF.original);return}
     if(b.dataset.kfmap){S.mp.show='scale';S.mp.type=b.dataset.kfmap;S.mp.root=+b.dataset.root;S.mp.pos=0;S.mp.cmp='';if(KF.res&&KF.res.r.blues&&b.dataset.kfmap==='mp'){S.mp.cmp='Mp';S.mp.cr=S.mp.root}setMode('map');scrollTo({top:0})}
     else if(b.dataset.kfkeys&&KF.res){const r=KF.res.r,p=KF.res.p;S.mp.show='keys';S.mp.kq=r.mode;S.mp.root=((r.t+kfSoundShift(p,r))%12+12)%12;S.mp.kc=-1;S.mp.prog=0;setMode('map');scrollTo({top:0})}});
 }
 
 function kfScreenshotInit(){
   const file=$('kfimage'),preview=$('kfpreview'),status=$('kfscanstatus'),button=$('kfscan'),pick=$('kfpick'),remove=$('kfremove'),kind=$('kfkind'),tuning=$('kftuning');
-  let image=null,pdfFile=null,busy=false,version=0;
+  let image=null,pdfFile=null,sourceFile=null,busy=false,version=0;
   const sync=()=>{button.disabled=busy||(!image&&!pdfFile);pick.disabled=busy;kind.disabled=busy;tuning.disabled=busy;remove.hidden=!image&&!pdfFile;remove.disabled=false;preview.hidden=!image;$('kfpages-label').hidden=!pdfFile;$('kfpages').disabled=busy};
-  const clear=()=>{version++;image=null;pdfFile=null;$('kfpages').value='';busy=false;preview.removeAttribute('src');file.value='';status.textContent='The first scan downloads a text reader. Images and PDFs are processed on your device.';sync()};
+  const clear=()=>{version++;image=null;pdfFile=null;sourceFile=null;KF.original=null;$('kfpages').value='';busy=false;preview.removeAttribute('src');file.value='';status.textContent='The first scan downloads a text reader. Images and PDFs are processed on your device.';sync()};
   kind.addEventListener('change',()=>{$('kftuning-label').hidden=kind.value!=='tab'});
   pick.addEventListener('click',()=>file.click());
   remove.addEventListener('click',clear);
@@ -2799,7 +2799,7 @@ function kfScreenshotInit(){
   async function choose(f){
     if(!f)return;
     const v=++version;
-    image=null;pdfFile=null;busy=true;preview.removeAttribute('src');status.textContent='Opening file…';sync();
+    image=null;pdfFile=null;sourceFile=f;KF.original=null;busy=true;preview.removeAttribute('src');status.textContent='Opening file…';sync();
     try{
       if(f.size>25*1024*1024)throw new Error('Choose a file under 25 MB.');
       if(StudioScreenshot.isPDF(f)){pdfFile=f;$('kfpages').value='';kind.value='tab';$('kftuning-label').hidden=false;status.textContent=f.name+' · Ready. Select tab or chords, choose pages, then Read file.';return}
@@ -2822,7 +2822,7 @@ function kfScreenshotInit(){
       const target=$('kftext');
       // Preserve prior text until successful recognition; never replace edited input silently.
       if(target.value.trim()&&target.value.trim()!==r.text.trim()&&!confirm('Replace the current Key Finder text with the recognized file?')){tell('Previous text kept. Read the file again when you are ready to replace it.');return}
-      target.value=r.text;KF.res=null;kfRender();renderTop();
+      target.value=r.text;KF.original=sourceFile;KF.res=null;kfRender();renderTop();
       tell((r.count?'Recognized '+r.count+' '+(r.kind==='tab'?'note'+(r.count===1?'':'s'):'chord'+(r.count===1?'':'s')):'Recognized a printed key')+'. '+(r.info||'')+'Check the editable text below, including capo and tuning, then tap Find the key.');
     }catch(e){tell(e.message||'Could not read the file. Try another page or a clearer image.')}
     finally{if(v===version){busy=false;sync()}}

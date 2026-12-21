@@ -387,3 +387,27 @@ body.m-lessons #studio-work .bar{display:none}
 /* PDF page selection in the Key Finder. */
 #kfpages-label:not([hidden]){display:flex;flex-direction:column;gap:5px;margin:9px 0;font:600 13px system-ui,sans-serif;color:var(--mute)}
 #kfpages{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font-size:16px;box-sizing:border-box}
+
+/* Saved original documents and mobile-friendly reader. */
+.ss-attachments{margin:10px 0 12px;display:grid;gap:7px}
+.ss-attachments h4{margin:0 0 3px;font-size:14px;color:var(--ink)}
+.ss-file-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:10px 11px;background:#30261d;border:1px solid #594333;border-radius:9px}
+.ss-file-row>div:first-child{min-width:0;flex:1 1 140px}
+.ss-file-row strong,.ss-file-row small{display:block;overflow-wrap:anywhere}
+.ss-file-row strong{font-size:14px}
+.ss-file-row small{color:var(--mute);font-size:12px;margin-top:3px}
+.ss-file-row .ss-actions{margin:0;gap:5px}
+.ss-file-row .btn{min-height:44px}
+.ss-recognized{margin:8px 0 12px}
+.ss-recognized summary{color:var(--mute);cursor:pointer;padding:7px 0}
+.ss-file-dialog{width:min(94vw,960px);max-width:94vw;max-height:94dvh;overflow:auto;background:#251e18;color:#f3e7d1;border:1px solid #8a6950;border-radius:14px;padding:12px;box-sizing:border-box}
+.ss-file-dialog::backdrop{background:#000b}
+.ss-file-dialog header{display:flex;align-items:flex-start;gap:8px;justify-content:space-between;margin-bottom:10px}
+.ss-file-dialog header>div{min-width:0;overflow-wrap:anywhere}
+.ss-file-dialog header small{display:block;color:var(--mute);font-size:12px}
+.ss-file-dialog iframe{width:100%;height:min(63dvh,620px);border:1px solid #644c37;background:#fff;border-radius:7px}
+.ss-file-dialog img{max-width:100%;max-height:65dvh;object-fit:contain;display:block;margin:auto}
+.ss-file-links{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.ss-file-dialog .ss-btn{display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:8px 14px;border:1px solid #916a42;border-radius:8px;color:#f3e7d1;background:#3e2d21;font:600 14px system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.ss-file-dialog .ss-btn.primary{background:#ca9755;color:#26190e}
+#kfpages{background:var(--card);color:var(--ink)}
