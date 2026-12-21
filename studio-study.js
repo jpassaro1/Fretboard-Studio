@@ -807,6 +807,102 @@ const COACH_GUIDES=[
       "check": "Three clean passes of your chosen two bars, with steady subdivisions and controlled ringing notes."
     }
   ]
+},
+{
+  "key": "lethercry",
+  "id": "coach-let-her-cry",
+  "title": "Let Her Cry",
+  "artist": "Hootie & the Blowfish",
+  "level": "Beginner · 2/5 simplified; 3/5 exact strumming",
+  "meter": "4/4 · chart ♩ = 71 · G major · no capo",
+  "goal": "One of your best acoustic strumming songs: build smooth open-chord changes, especially the anchored G to Cadd9 change, and add gentle syncopation only after the pulse is steady. No barre chords necessary.",
+  "source": "Hootie the Blowfish – Let Her Cry – Pro.pdf, 3 pages. Verse 1 mm. 1–16; chorus mm. 17–24, with the quicker changes in m. 20; solo 1 backing mm. 25–28 (pp. 1–2). Verse 2 m. 29, chorus m. 37, solo 2 backing m. 45 (p. 2). Break m. 61, verse 3 m. 65, choruses m. 73 and m. 81, held ending mm. 87–89 (p. 3). This is a rhythm-guitar track, including accompaniment under the solos, not the lead solo transcription.",
+  "routine": "15 minutes: 3 minutes G major and chord tones; 4 minutes anchored changes; 5 minutes verse/chorus; 3 minutes play with the recording. Use a light pick and a relaxed wrist. Start at a slow click; keep the original busy attacks as a bonus.",
+  "scales": [
+    [
+      "G major",
+      "G A B C D E F♯",
+      " · I, IV, V and vi; the same major-key relationships you are practicing in C and A.",
+      7,
+      "ion"
+    ],
+    [
+      "G major triad",
+      "G B D",
+      " · I: home; the two high strings in 320033 are D and G.",
+      7,
+      "maj"
+    ],
+    [
+      "C add9",
+      "C E G D",
+      " · IV(add9): keep the C major third E and add D for a ringing color.",
+      0,
+      "add9"
+    ],
+    [
+      "D major triad",
+      "D F♯ A",
+      " · V: F♯ pulls up to G.",
+      2,
+      "maj"
+    ],
+    [
+      "E minor triad",
+      "E G B",
+      " · vi: relative minor; all three notes belong to G major.",
+      4,
+      "min"
+    ]
+  ],
+  "coreStages": 4,
+  "stages": [
+    {
+      "title": "1. Learn four open chords",
+      "ref": "Page 1 · mm. 1–16, 20",
+      "tempo": "45–55 BPM · four beats per shape",
+      "learn": "Shapes low E to high e: G 320033, Cadd9 x32033, D xx0232, Em 022000; x = mute. Finger G with middle on low E3, index on A2, ring on B3, pinky on high e3. Cadd9 is nearly the same shape: middle moves to A3 and index to D2; keep ring and pinky planted. Ring finger B3 can stay as a pivot when changing to D.",
+      "drill": "Pick each string for clarity; lightly strum. Alternate G/Cadd9 eight times, then G/D and Em/G. Hold each chord for four clicks. For D, start at the open D string; for Cadd9, start at A. Avoid accidentally sounding low E on either.",
+      "apply": "Find these grips in the opening verse and m. 20 of your own PDF. Hear the shared high D and G on G and Cadd9.",
+      "check": "Eight clean changes of each pair with a clearly ringing first beat and no pause."
+    },
+    {
+      "title": "2. Verse: keep a relaxed pulse",
+      "ref": "Page 1 · mm. 1–16",
+      "tempo": "50 → 71 BPM",
+      "learn": "The printed rhythm has dotted eighths, sixteenths, and occasional ties. You do not need these on day one. Count four main beats and keep the wrists moving during the gaps.",
+      "drill": "Original exercise: G for four beats, D for four, G for four, Cadd9 for four. Start with downstrokes on each beat. Add gentle eighth-note upstrokes after the changes are comfortable. Count aloud 1 & 2 & 3 & 4 &.",
+      "apply": "Follow the actual verse chord placements in your tab. In m. 3, let the tied chord sustain rather than striking it again. Keep the accompaniment light even while changing.",
+      "check": "Play the verse slowly with no extra beat at changes, then comfortably work up to chart tempo."
+    },
+    {
+      "title": "3. Chorus: faster open-chord transitions",
+      "ref": "Page 1 · mm. 17–24; page 2 mm. 37–44",
+      "tempo": "45 → 71 BPM",
+      "learn": "Em adds the relative-minor color. The printed chorus turnaround at m. 20, and later m. 40, includes faster Em, G and D movement. Practice the mechanics separately before adding the detailed rhythm.",
+      "drill": "Two-beat practice drill: Em to G, G to D, D to G; then G to Cadd9. Focus on a clean first attack on the new chord. Lightly accent beats 2 and 4; keep your fretting fingers close to the strings.",
+      "apply": "Read the chorus directly from the PDF. Play m. 20 as a separate slow-loop challenge, then connect to the surrounding measures. Repeat with simplified strums before matching the exact pattern.",
+      "check": "Three passes of the chorus with the right chords, quicker changes in time and an uninterrupted pulse."
+    },
+    {
+      "title": "4. Dynamics and full-song accompaniment",
+      "ref": "Pages 1–3 · complete rhythm part",
+      "tempo": "60 → 71 BPM",
+      "learn": "Think of yourself as the rhythm guitarist in a band. Softer attacks under the vocal, a slightly bigger chorus, and space when chords are held. The two labelled solo sections are still your rhythm part.",
+      "drill": "Record a quiet verse and a fuller chorus. Listen for consistent time, clean bass strings and changes without gaps. Rehearse the held D, Cadd9, and G ending from the chart, counting the complete bars.",
+      "apply": "Follow the recording and section landmarks including solo backing, break and third verse. On page 3, allow the held ending to ring naturally.",
+      "check": "Complete a simplified full-song accompaniment at a comfortable tempo, aiming for the printed 71 BPM; no stops, clean changes and audible dynamic contrast."
+    },
+    {
+      "title": "Bonus. Match the detailed strumming and embellishments",
+      "ref": "Page 1 · mm. 1–4, 20; page 3 m. 62 and final choruses",
+      "tempo": "40 → 71 BPM",
+      "learn": "The dotted rhythms and clusters of sixteenths mean attacks do not always fall on the numbered beats. Count 1 e & a, 2 e & a, 3 e & a, 4 e & a. A dotted eighth spans three sixteenth subdivisions. The brief Dsus4 sound in m. 62 comes from raising the high F♯ to G (add pinky at e3 while holding D).",
+      "drill": "On muted strings, accent the numbered beats while counting sixteenths. Then add a few light offbeat strokes. Practice a gentle D-to-Dsus4-to-D embellishment as an independent exercise; keep the ring on B3.",
+      "apply": "Select one measure from the PDF and read its rhythmic notation; loop slowly, then connect the next measure. Work on the quick chord changes separately from the printed strumming. Approach the m. 62 embellishment only after clean D changes.",
+      "check": "Exactly match the chosen two-bar printed rhythm three times at a relaxed tempo, then bring it toward 71 BPM."
+    }
+  ]
 }
 ];
 const normalizedSong=s=>String(s||'').trim().toLowerCase();
@@ -817,21 +913,21 @@ const cleanCoachProgress=(p,g)=>Array.from({length:g?.stages.length||0},(_,i)=>M
 const stageProgress=s=>cleanCoachProgress(s.coachProgress,guideFor(s));
 const coreCount=g=>g.coreStages||g.stages.length;
 const coreDone=(s,g)=>stageProgress(s).slice(0,coreCount(g)).filter(n=>n===3).length;
-// v1 seeded Muse/Bon Jovi; v2 added Santana; v3 adds acoustic songs, without restoring previously deleted songs.
-const guideVersion=g=>g.key==='muse'||g.key==='bon'?1:g.key==='santana'?2:3;
+// v1 seeded Muse/Bon Jovi; v2 added Santana; v3 added five acoustic songs; v4 adds Let Her Cry, without restoring previously deleted songs.
+const guideVersion=g=>g.key==='muse'||g.key==='bon'?1:g.key==='santana'?2:g.key==='lethercry'?4:3;
 function seedGuides(state){
  const version=state.coachSeededVersion??(state.coachSeeded?1:0);
- if(version>=3)return false;
+ if(version>=4)return false;
  for(const g of COACH_GUIDES){
   if(guideVersion(g)<=version)continue;
   if(!state.songs.some(s=>guideFor(s)===g)&&state.songs.length<200)state.songs.push(newGuidedSong(g));
  }
- state.coachSeeded=true;state.coachSeededVersion=3;
+ state.coachSeeded=true;state.coachSeededVersion=4;
  return true;
 }
-let state={v:1,tracks:{},songs:COACH_GUIDES.map(newGuidedSong),coachSeeded:true,coachSeededVersion:3};
+let state={v:1,tracks:{},songs:COACH_GUIDES.map(newGuidedSong),coachSeeded:true,coachSeededVersion:4};
 function cleaned(x){
- const ret={v:1,tracks:{},songs:[],coachSeeded:x?.coachSeeded===true,coachSeededVersion:[1,2,3].includes(x?.coachSeededVersion)?x.coachSeededVersion:x?.coachSeeded===true?1:0};if(!x||typeof x!=='object')return ret;
+ const ret={v:1,tracks:{},songs:[],coachSeeded:x?.coachSeeded===true,coachSeededVersion:[1,2,3,4].includes(x?.coachSeededVersion)?x.coachSeededVersion:x?.coachSeeded===true?1:0};if(!x||typeof x!=='object')return ret;
  for(const inst of ['gtr','uke','bari']){
   const a=x.tracks?.[inst];if(!a||typeof a!=='object')continue;
   ret.tracks[inst]={cur:getLesson(a.cur)?a.cur:all[0].id,records:{}};

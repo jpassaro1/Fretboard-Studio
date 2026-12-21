@@ -81,3 +81,7 @@ Based on the original GitHub main commit 3bb051216bfcb04ac402bbf393a2215d9dcb30e
 ## Studio 3.1 — acoustic song practice
 - Five guided acoustic lessons: Let It Be, Unwell, Hold My Hand, In My Life and A Beautiful Mess, ordered by difficulty. Core chord-change practice and optional original-tab challenges, with technique, scale and chord construction, and source bar references. Let It Be's supplied part is lead guitar, so core accompaniment is a simplified study; the other four use simplified rhythm arrangements where needed. Standard tuning; optional capo 2 for Hold My Hand. Original PDF files remain on the user's device, not in the repository.
 - Migrate song-library guide seeds to v3; keep saved notes, progress and attachments, do not restore previously removed songs; recognize common artist variants.
+
+## Studio 3.2 — Let Her Cry
+- Add a beginner-friendly acoustic rhythm guide for Hootie & the Blowfish's Let Her Cry: G major, open G/D/Cadd9/Em chords, finger anchors, slow strumming through the verse and chorus, full-song accompaniment, and optional exact-rhythm work. References use the supplied PDF's measures; the original PDF is not bundled.
+- Migrate library guide seeds to v4, adding only this lesson for v3 libraries and preserving user content and progress.
