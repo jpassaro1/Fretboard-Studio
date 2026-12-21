@@ -68,3 +68,7 @@ Based on the original GitHub main commit 3bb051216bfcb04ac402bbf393a2215d9dcb30e
 - Put the Song Library on the home hero as the primary action, with daily practice still available alongside it.
 - In each curated song lesson and analyzed song excerpt, show the spelled notes with degree tiles, the interval formula, whole/half-step sequence including the octave, fret distances and how the scale is constructed. For a dominant seventh chord, show its chord-tone formula and semitone spacing instead of scale steps.
 - Preserve existing song files, notes, practice plans, mastery and instrument settings. Bump offline assets to v45.
+
+## Studio 2.9 — Black Magic Woman
+- Adds a five-stage guided Santana song lesson, an optional Gypsy Queen challenge, five scale/chord-tone rule cards and practice links from relevant course lessons. References the player's own Pro tab without bundling it.
+- Migrates existing song libraries once, preserving existing song notes, attachments, mastery and intentional deletions. Cache version v46; existing home shortcut and scale rule updates retained.

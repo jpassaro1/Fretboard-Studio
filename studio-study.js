@@ -7,6 +7,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const mod=n=>(n%12+12)%12;
 const seg=(root,type)=>({root,type});
 const suggestions={
+ santana:['Black Magic Woman','Santana','Opening lead and solo: D minor pentatonic, natural minor and controlled bends.','D minor'],
  muse:['Falling Down','Muse','Intro / verse: use A-centered major and minor/blues colors; compare the chord tones before choosing a scale.','A'],
  wish:['Wish You Were Here','Pink Floyd','Intro: G major pentatonic; focus on the single-note fills.','G'],
  mygirl:['My Girl','The Temptations','Intro: C major pentatonic melody; transpose its five-note idea to A during practice.','C'],
@@ -23,7 +24,7 @@ const lesson=(id,title,segments,why,rule,play,songs)=>({id,title,segments,why,ru
 const levels=[
  {title:'Five-note foundations',sub:'Beginner · start with the scales you want to play',lessons:[
  lesson('a-major-pent','A major pentatonic',[seg(9,'Mp')],'Pentatonic means five notes. A is your home note. The major third C♯ gives it the bright major sound.','Start with degrees 1, 2, 3, 5, 6. Compared with the major scale, leave out 4 and 7. Every fret is one semitone. Two frets make a whole step.','Find A on the open A string, then follow the highlighted path. Say each note aloud as you play.', ['muse','mygirl','wish']),
- lesson('a-minor-pent','A minor pentatonic',[seg(9,'mp')],'Same home note, different color. C is a minor third above A. The scale feels darker and is widely used in blues and rock.','Degrees 1, ♭3, 4, 5, ♭7. A flat degree means lower that major-scale degree by one semitone.','Start on A. Play slowly, listen to A–C, and return to A.', ['muse','sunshine','comfortable']),
+ lesson('a-minor-pent','A minor pentatonic',[seg(9,'mp')],'Same home note, different color. C is a minor third above A. The scale feels darker and is widely used in blues and rock.','Degrees 1, ♭3, 4, 5, ♭7. A flat degree means lower that major-scale degree by one semitone.','Start on A. Play slowly, listen to A–C, and return to A.', ['muse','sunshine','comfortable','santana']),
  lesson('a-pent-compare','Major and minor colors',[seg(9,'Mp'),seg(9,'mp')],'Both scales share A and E (root and fifth). C♯ versus C is the major/minor third contrast. The other different notes add color.','Major: A B C♯ E F♯. Minor: A C D E G. Treat the two as distinct note sets; mixing them is a blues technique, not a rule that every note fits every chord.','Play each scale; listen for how changing the third changes the mood. When the harmony is A major, listen especially to C♯ as a resting note.', ['muse','joy'])
  ]},
  {title:'Seven notes and chords',sub:'Beginner → intermediate · see why chords belong together',lessons:[
@@ -34,12 +35,12 @@ const levels=[
  lesson('relative-minor','Relative major and minor',[seg(0,'ion'),seg(9,'aeo')],'C major and A natural minor contain the same seven pitches, but a different home note. That is why a riff alone can suggest several keys.','Find the sixth degree of a major scale to locate its relative minor. A new tonal center changes the role of every note.','Play C-to-C and A-to-A. Hear which note feels like the point of rest.', ['zombie','letitbe'])
  ]},
  {title:'Blues and rock harmony',sub:'Intermediate · turn the scale into musical choices',lessons:[
- lesson('a-blues','A blues scale',[seg(9,'bl')],'Add E♭ to A minor pentatonic. The blue note is a colorful passing tone between D and E.','1–♭3–4–♭5–5–♭7. The ♭5 is one fret below the perfect fifth, not necessarily a safe note to sustain.','Play D–E♭–E slowly. Hear the tension move toward E.', ['sunshine','joy','muse']),
+ lesson('a-blues','A blues scale',[seg(9,'bl')],'Add E♭ to A minor pentatonic. The blue note is a colorful passing tone between D and E.','1–♭3–4–♭5–5–♭7. The ♭5 is one fret below the perfect fifth, not necessarily a safe note to sustain.','Play D–E♭–E slowly. Hear the tension move toward E.', ['sunshine','joy','muse','santana']),
  lesson('dominant7','Dominant seventh chords',[seg(9,'7'),seg(2,'7'),seg(4,'7')],'A7 contains A C♯ E G. C♯ is the major third and G is the minor seventh; their interval creates tension.','Dominant seventh = 1–3–5–♭7. In a blues, I7, IV7, V7 can all appear. In ordinary major harmony V7 points back to I.','Arpeggiate A7, D7 and E7. Focus on thirds and sevenths as each chord changes.', ['joy','muse']),
  lesson('chord-sevenths','Major and minor sevenths',[seg(9,'maj7'),seg(9,'m7'),seg(9,'7')],'Amaj7 has G♯; Am7 and A7 have G. Am7 uses C, while A7 uses C♯. Compare their distinct tension and color.','Major 7 = 1–3–5–7; minor 7 = 1–♭3–5–♭7; dominant 7 = 1–3–5–♭7.','Play all three arpeggios and listen for only the changed notes.', ['muse','oye'])
  ]},
  {title:'Modes and musical choices',sub:'Intermediate · extend your vocabulary',lessons:[
- lesson('a-dorian','A Dorian',[seg(9,'dor')],'Dorian is minor with a brighter natural sixth, F♯ rather than F. A minor pentatonic is contained inside it.','1–2–♭3–4–5–6–♭7. It shares pitches with G major, but A is home.','Play F♯ and return to E or A; listen to the lift in the minor sound.', ['oye']),
+ lesson('a-dorian','A Dorian',[seg(9,'dor')],'Dorian is minor with a brighter natural sixth, F♯ rather than F. A minor pentatonic is contained inside it.','1–2–♭3–4–5–6–♭7. It shares pitches with G major, but A is home.','Play F♯ and return to E or A; listen to the lift in the minor sound.', ['oye','santana']),
  lesson('a-mixolydian','A Mixolydian',[seg(9,'mix')],'Mixolydian sounds major with a lowered seventh. It includes all the notes of A7 and A major pentatonic.','1–2–3–4–5–6–♭7. G replaces G♯ from A major.','Hear G against A7. Compare the G♯ of A major with G.', ['home','joy','muse']),
  lesson('a-harmonic-minor','A harmonic minor',[seg(9,'hm')],'The raised seventh G♯ creates a strong pull toward A, while C and F remain minor-scale colors.','1–2–♭3–4–5–♭6–7. There is a three-semitone leap from F to G♯. E7 has G♯, which can resolve to A.','Play F–G♯–A slowly; then compare the natural-minor seventh G.', ['smooth']),
  lesson('transport','Move the scale to a new key',[seg(4,'mp'),seg(7,'Mp')],'Scale formulas do not change when the root changes. You are learning notes and intervals, not one memorized pattern.','E minor pentatonic: E G A B D. G major pentatonic: G A B D E. Same notes; different home tones.','Find the new root and use your first-position knowledge to play the formulas from memory.', ['wish','zombie','comfortable'])
@@ -216,6 +217,111 @@ const COACH_GUIDES=[
         "check": "Play the intro, selected fills and solo from your own tab with correct entries, bends and rests; maintain a steady pulse through the meter changes."
       }
     ]
+  },
+  {
+    "key": "santana",
+    "coreStages": 5,
+    "id": "santana-black-magic-woman",
+    "title": "Black Magic Woman",
+    "artist": "Santana",
+    "level": "Advanced beginner foundations → intermediate lead guitar",
+    "meter": "4/4 · printed ♩ = 120 · bridge ♩ = 90 in 2/4 · Gypsy Queen ♩ = 140",
+    "goal": "Play the opening melody with intentional sustain and an accurate pulse. Use D minor pentatonic, D natural minor and the chord tones to learn Solo 1, the rhythm part and Solo 2. Save the faster Gypsy Queen ending as an optional advanced challenge.",
+    "source": "Based on the five-page Ultimate Guitar Pro guitar tab in standard tuning: intro 1–22 (guitar enters at bar 6), Solo 1 at 23–35, organ solo at 36–43, verses at 44–66, Solo 2 at 68–91 with pickup in 67, verse 3 at 92–102, outro 103–111, 2/4 bridge 112–114, and Gypsy Queen 115–171. Keep your own tab open alongside the lesson; these are section references, not a substitute for the score.",
+    "routine": "15–20 minutes: 4 min scale recall, 4 min bends/vibrato, 8 min on the current tab phrase, 2 min from memory. Start around 50–60 BPM and increase by 5–10 BPM only after clean repetitions. Use the metronome in 4/4 unless working on the short bridge.",
+    "scales": [
+      [
+        "D minor pentatonic",
+        "D F G A C",
+        "1 ♭3 4 5 ♭7 · main lead vocabulary; same minor box you learned in A, moved from fret 5 to fret 10",
+        2,
+        "mp"
+      ],
+      [
+        "D natural minor",
+        "D E F G A B♭ C",
+        "1 2 ♭3 4 5 ♭6 ♭7 · E appears in the opening and B♭ belongs to G minor harmony",
+        2,
+        "aeo"
+      ],
+      [
+        "D blues",
+        "D F G A♭ A C",
+        "1 ♭3 4 ♭5 5 ♭7 · A♭ adds a passing color between G and A, heard in the first solo",
+        2,
+        "bl"
+      ],
+      [
+        "D Dorian",
+        "D E F G A B C",
+        "1 2 ♭3 4 5 6 ♭7 · B natural is a local minor-sixth-chord color; not the default scale over Gm",
+        2,
+        "dor"
+      ],
+      [
+        "D minor 7 chord tones",
+        "D F A C",
+        "1 ♭3 5 ♭7 · chord targets for resolving phrases",
+        2,
+        "m7"
+      ]
+    ],
+    "stages": [
+      {
+        "title": "Find D and learn the opening notes",
+        "ref": "Page 1 · intro bars 1–13",
+        "tempo": "Free tempo → 50–60 BPM",
+        "learn": "D is the home note. The opening melody spends time on the notes D and F, with G (the fourth) and E (the second). E is not in the D minor pentatonic, so learn natural minor too. The 10th-fret D minor pentatonic is the same movable shape as A minor pentatonic at fret 5, shifted five frets higher.",
+        "drill": "Locate D on the low E string at fret 10 and the G string at fret 7. Say and play D F G A C up to the octave and down, then D E F G A B♭ C D. On the G string play D at fret 7 and E at fret 9 individually; identify them by ear. On B string find F at fret 6. Practice sustaining a D note for four steady beats, then repeat with gentle vibrato.",
+        "apply": "Count through the opening five bars of rest. Isolate the long, relatively slow lead phrases in bars 6–9 and 10–13. Listen for the pull-off (P), slide and tied notes. A tied note sustains rather than being picked again. Count the whole bar, including rests.",
+        "check": "Name both scales and their formulas without looking; play the opening two phrases in your PDF without stopping, with notes and rests held to their written lengths."
+      },
+      {
+        "title": "Shift positions and bend in tune",
+        "ref": "Page 1 · intro bars 14–22",
+        "tempo": "50–65 BPM; bends free tempo first",
+        "learn": "The melody moves up the D string before arriving in the 10th-fret lead area. A minor-scale note remains the same pitch class wherever you find it. A whole-step bend marked 1 raises the pitch two semitones; for example, B-string fret 13 is C, and bending it a whole step targets D.",
+        "drill": "Play one octave of the D minor pentatonic around the 10th fret, saying each pitch. For the C-to-D bend, sound the B-string target at fret 15, then bend from fret 13 to match it. Support the bend with two fretting fingers and rotate the wrist gently. Hold the target steady and release without unwanted string noise. Practice a separate Dm triad arpeggio, D–F–A.",
+        "apply": "Practice bars 14–20 as two-bar movements, then isolate the arpeggio and whole-step bend in 21–22. Keep the same pulse as you move between fretboard areas. If bends are difficult, play the unbent target first, then add the bend.",
+        "check": "Find the D, F and A chord tones in the new position and match the bend target by ear on three repetitions. Play the intro from bar 6 through bar 22 at your chosen tempo."
+      },
+      {
+        "title": "Learn Solo 1 through chord-tone targets",
+        "ref": "Page 1 · Solo 1 bars 23–35",
+        "tempo": "50–70 BPM → progressively toward 120",
+        "learn": "Most of the lead vocabulary fits D minor pentatonic, with extra natural-minor notes and the occasional blues passing note. A♭, the lowered fifth, appears in the descending line at bar 34 (A string fret 11). Use it as a brief tension between G and A, not a note to sustain over every chord. Pull-offs and hammer-ons articulate the phrases; triplets divide a beat into three equal parts.",
+        "drill": "Play D minor pentatonic backward, then find the D blues scale by adding A♭. Practice G-string fret 12 (G) bent to A, verifying the pitch at fret 14. Create a new three-note answer using F, A and C over a Dm sound, then leave a full beat of silence. Use a tuner to check each bend if helpful.",
+        "apply": "Loop the printed solo in groups 23–25, 26–28, 29–32 and 33–35. First finger the pitches without ornamentation, then add bends, pull-offs, hammer-ons and triplets. Isolate the fast run in 33–34 rather than restarting the solo repeatedly.",
+        "check": "Play the first solo slowly with controlled bend targets and even triplets; explain why the passing A♭ creates tension and identify a D or F resolution in your practice."
+      },
+      {
+        "title": "Learn Santana's rhythm and chord shapes",
+        "ref": "Pages 1–2 · organ solo 36–43 and verses 44–66",
+        "tempo": "60–80 BPM → 100 → 120",
+        "learn": "The main harmony is minor: Dm/Dm7 (D F A, plus C), Gm (G B♭ D), and Am/Am7 (A C E, plus G). These belong to D natural minor. Some rhythm voicings introduce B natural (for example the upper note at high-E fret 7 in bar 39), which is the raised sixth relative to D natural minor and suggests a local Dorian/minor-sixth flavor. Avoid applying Dorian's B against Gm's B♭ indiscriminately.",
+        "drill": "Play Dm as a small top-three-string voicing: G string fret 7, B fret 6, high E fret 5. Play the Gm triad G string fret 3, B fret 3, high E fret 3 (B♭ D G). Name their notes in string order. Practice a separate muted stroke by resting your fretting fingers lightly across the strings; X means a muted rhythmic attack, not a pitched note. Set a metronome and alternate a chord with muted strokes in an original pattern.",
+        "apply": "Start with the chord stabs and muted rhythm in bars 36–43. Work through verse 1 (44–55) and verse 2 (56–66) in short loops; listen for the space between attacks and the chord changes. Clap the rhythm before trying to fret the chords.",
+        "check": "Name Dm7, Gm and Am7 chord tones and play a verse-length rhythm section with a steady 4/4 beat, clear chord changes and controlled muted strokes."
+      },
+      {
+        "title": "Play the second solo and return to the melody",
+        "ref": "Pages 2–3 · pickup 67, Solo 2 bars 68–91, verse 3 and outro 92–111",
+        "tempo": "50–75 BPM → recording tempo in small increments",
+        "learn": "Solo 2 intensifies the same D-minor vocabulary with quicker legato runs, half- and full-step bends, and even a one-and-a-half-step bend. A 1½ marking means three semitones, not one fret. Longer vibrato and rests are as important as the quick passages. The outro returns to the opening's sustained melody.",
+        "drill": "Practice the D minor pentatonic with varied rhythm: one note per beat, then three even notes per beat. On a comfortable string, sound a target three frets higher before attempting a 1½-step bend. Stay at the pitch you can comfortably control; use the unbent note if necessary. Practice isolated legato on two neighboring scale tones, then return to separate picking.",
+        "apply": "Split the solo into 68–73, 74–78, 79–85 and 86–91. Choose just one group per session, using the score to isolate the difficult bends and short bursts. Learn the outro at 103–111 by returning to the skills from stage 1. Do not try to play the faster ending as a substitute for building this foundation.",
+        "check": "Perform the intro, first solo, verse rhythm and outro at a comfortable consistent tempo. Play at least one learned group from Solo 2 in time with controlled pitch, and revisit the other groups as separate challenges."
+      },
+      {
+        "title": "Bonus challenge: Gypsy Queen",
+        "ref": "Pages 3–5 · bridge 112–114, ending 115–171",
+        "tempo": "Bridge: start 45–60 BPM (printed 90); Gypsy Queen: 60–80 BPM (printed 140)",
+        "learn": "This is a separate section within the supplied arrangement: a short 2/4 bridge, then a faster 4/4 Gypsy Queen. The D major voicing at 115 (D F♯ A) contrasts with Black Magic Woman's D minor (D F A). Later, bars 160–167 use a low-string A-minor-pentatonic riff region. The time and color change, so don't treat the entire medley as one unchanging scale.",
+        "drill": "Hear the difference between D major and D minor by changing only F to F♯. Practice A minor pentatonic at fret 5 (A C D E G) on the low strings — the same pattern already studied in Falling Down. Practice short, even alternate-picking bursts with a metronome, leaving time to relax. If your guitar lacks fret 22, practice the high repeated-note technique lower on the neck before attempting the written pitch.",
+        "apply": "First count the three short 2/4 bars. Learn the sustained chord section at 115–132, then take separate lead loops at 133–146. Treat the repeated high notes at 147–150 as an advanced picking exercise. Learn the lower riff at 160–167 last and work through the ending chords from the printed tab.",
+        "check": "Optional advanced goal: distinguish the major/minor colors, maintain the correct meter through the bridge, and play the ending in small sections at a comfortable tempo without tension or lost beats."
+      }
+    ]
   }
 ];
 const normalizedSong=s=>String(s||'').trim().toLowerCase();
@@ -223,19 +329,22 @@ const guideFor=s=>s&&COACH_GUIDES.find(g=>normalizedSong(s.title)===normalizedSo
 const newGuidedSong=g=>({id:g.id,title:g.title,artist:g.artist,starter:g.key==='muse'?'muse':null,notes:'',practicePlan:'',excerpts:[],coachProgress:[]});
 const cleanCoachProgress=(p,g)=>Array.from({length:g?.stages.length||0},(_,i)=>Math.min(3,Math.max(0,Math.floor(Number(p?.[i])||0))));
 const stageProgress=s=>cleanCoachProgress(s.coachProgress,guideFor(s));
+const coreCount=g=>g.coreStages||g.stages.length;
+const coreDone=(s,g)=>stageProgress(s).slice(0,coreCount(g)).filter(n=>n===3).length;
+// v1 seeded Muse/Bon Jovi; v2 adds Santana without restoring previously deleted songs.
 function seedGuides(state){
- if(state.coachSeeded)return false;
+ const version=state.coachSeededVersion??(state.coachSeeded?1:0);
+ if(version>=2)return false;
  for(const g of COACH_GUIDES){
-  if(!state.songs.some(s=>guideFor(s)===g)){
-   if(state.songs.length<200)state.songs.push(newGuidedSong(g));
-  }
+  if(version===1&&g.key!=='santana')continue;
+  if(!state.songs.some(s=>guideFor(s)===g)&&state.songs.length<200)state.songs.push(newGuidedSong(g));
  }
- state.coachSeeded=true;
+ state.coachSeeded=true;state.coachSeededVersion=2;
  return true;
 }
-let state={v:1,tracks:{},songs:COACH_GUIDES.map(newGuidedSong),coachSeeded:true};
+let state={v:1,tracks:{},songs:COACH_GUIDES.map(newGuidedSong),coachSeeded:true,coachSeededVersion:2};
 function cleaned(x){
- const ret={v:1,tracks:{},songs:[],coachSeeded:x?.coachSeeded===true};if(!x||typeof x!=='object')return ret;
+ const ret={v:1,tracks:{},songs:[],coachSeeded:x?.coachSeeded===true,coachSeededVersion:x?.coachSeededVersion===2?2:x?.coachSeeded===true?1:0};if(!x||typeof x!=='object')return ret;
  for(const inst of ['gtr','uke','bari']){
   const a=x.tracks?.[inst];if(!a||typeof a!=='object')continue;
   ret.tracks[inst]={cur:getLesson(a.cur)?a.cur:all[0].id,records:{}};
@@ -490,6 +599,9 @@ const songScaleRules={
  ion:'Start on the root and follow the major-scale step pattern. Use each note letter once.',
  aeo:'Start with the major scale on the same root and lower degrees 3, 6 and 7 by one semitone.',
  mix:'Start with the major scale and lower degree 7 by one semitone.',
+ bl:'Build from minor pentatonic, then add the lowered fifth (♭5) between degrees 4 and 5.',
+ dor:'Build from natural minor, then raise the lowered sixth (♭6) by one semitone to 6.',
+ m7:'Build a minor triad (1, ♭3, 5), then add the lowered seventh (♭7).',
  '7':'Build a major triad (1, 3, 5), then add the lowered seventh (♭7).'
 };
 function songScaleLegend(){
@@ -507,9 +619,9 @@ function songScaleCard(s,{title=name(s),context='',fit='',button='Show on fretbo
 }
 function coachGuide(s,message=''){
  const g=guideFor(s);if(!g)return '';
- const p=stageProgress(s),done=p.filter(n=>n===3).length,active=p.findIndex(n=>n<3);
+ const p=stageProgress(s),total=coreCount(g),done=coreDone(s,g),active=p.findIndex(n=>n<3);
  const maps=g.scales.map(([title,notes,rule,root,type])=>songScaleCard(spec(seg(root,type)),{title,context:rule.split(' · ').slice(1).join(' · ')})).join('');
- return '<section class="ss-card ss-muse" id="ss-coach"><div class="ss-eyebrow">Jimi Gibson · Song lesson</div><h3>'+esc(g.title)+' — guided practice</h3><p><b>'+esc(g.level)+'</b><br>'+esc(g.meter)+' · standard tuning</p><p>'+esc(g.goal)+'</p><div class="ss-progress"><span>'+done+' of '+g.stages.length+' stages mastered</span><progress max="'+g.stages.length+'" value="'+done+'"></progress></div><p>'+esc(g.routine)+'</p><details class="ss-level"><summary><span><b>Tab reference</b><small>Open your own PDF alongside the lesson</small></span></summary><div class="ss-excerpt-saved"><p>'+esc(g.source)+'</p><p class="ss-muted">The original PDF is not bundled. Attach your copy under Tab and chord excerpts to view it on this device.</p></div></details><h3>Learn the scales and chord tones</h3>'+songScaleLegend()+'<div class="ss-compare ss-song-scale-grid">'+maps+'</div><p class="ss-scale-practice"><strong>Put the rule into practice:</strong> Find the root, say each degree and note as you play, and use the step pattern to build the scale on another string. For a chord, play its notes separately, then hear them together.</p><h3 style="margin-top:18px">Your practice path</h3><p>Learn the concept, play the drill, apply it to your own tab, then repeat until you can meet the mastery check three consecutive times. The checks are self-assessed, not microphone-graded. Complete each stage before logging progress on the next.</p>'+
+ return '<section class="ss-card ss-muse" id="ss-coach"><div class="ss-eyebrow">Jimi Gibson · Song lesson</div><h3>'+esc(g.title)+' — guided practice</h3><p><b>'+esc(g.level)+'</b><br>'+esc(g.meter)+' · standard tuning</p><p>'+esc(g.goal)+'</p><div class="ss-progress"><span>'+done+' of '+total+' '+(total<g.stages.length?'core ':'')+'stages mastered</span><progress max="'+total+'" value="'+done+'"></progress>'+(total<g.stages.length?'<small>'+ (p[total]===3?'Bonus challenge mastered':done===total?'Core lesson mastered · optional bonus available':'Optional bonus unlocks after core stages')+'</small>':'')+'</div><p>'+esc(g.routine)+'</p><details class="ss-level"><summary><span><b>Tab reference</b><small>Open your own PDF alongside the lesson</small></span></summary><div class="ss-excerpt-saved"><p>'+esc(g.source)+'</p><p class="ss-muted">The original PDF is not bundled. Attach your copy under Tab and chord excerpts to view it on this device.</p></div></details><h3>Learn the scales and chord tones</h3>'+songScaleLegend()+'<div class="ss-compare ss-song-scale-grid">'+maps+'</div><p class="ss-scale-practice"><strong>Put the rule into practice:</strong> Find the root, say each degree and note as you play, and use the step pattern to build the scale on another string. For a chord, play its notes separately, then hear them together.</p><h3 style="margin-top:18px">Your practice path</h3><p>Learn the concept, play the drill, apply it to your own tab, then repeat until you can meet the mastery check three consecutive times. The checks are self-assessed, not microphone-graded. Complete each stage before logging progress on the next.</p>'+
  g.stages.map((st,i)=>{
   const locked=active>=0&&i>active,completed=p[i]===3,current=i===active;
   return '<details class="ss-level" '+(current?'open':'')+'><summary><span><b>'+esc(st.title)+'</b><small>'+esc(st.ref)+'</small></span><span class="ss-state">'+(completed?'Mastered':locked?'Later':p[i]+'/3')+'</span></summary><div class="ss-excerpt-saved"><p class="ss-muted">'+esc(st.tempo)+'</p><p><b>Learn:</b> '+esc(st.learn)+'</p><p><b>Play:</b> '+esc(st.drill)+'</p><p><b>Apply to the tab:</b> '+esc(st.apply)+'</p><p class="ss-rule"><b>Mastery check:</b> '+esc(st.check)+'</p>'+(current?'<div class="ss-actions">'+btn('coach-pass','Clean pass','primary','data-i="'+i+'"')+btn('coach-repeat','Needs more practice','','data-i="'+i+'"')+'</div>':completed?'<p class="ss-muted">Mastered — revisit whenever you like.</p>':'<p class="ss-muted">Complete the preceding stages before logging mastery here.</p>')+'</div></details>'
@@ -522,7 +634,7 @@ function recordCoach(s,i,pass){
  p[i]=pass?p[i]+1:0;s.coachProgress=p;
  if(!persist()){s.coachProgress=before;return 'Progress could not be saved. Try again after freeing device storage.'}
  if(!pass)return 'Keep practicing this stage. Your consecutive-pass count has reset.';
- if(p[i]===3)return i===g.stages.length-1?'Song lesson mastered!':'Stage mastered! The next stage is ready.';
+ if(p[i]===3)return i===g.stages.length-1?'Song lesson mastered!':i===coreCount(g)-1?'Core lesson mastered! The optional bonus is ready.':'Stage mastered! The next stage is ready.';
  return 'Clean pass recorded — '+p[i]+' of 3. Repeat the mastery check.';
 }
 function makeDraft(e=null,prefill='',source=null){draft={id:e?.id||uid(),label:e?.label||'Intro / riff',text:e?.text||prefill,comment:e?.comment||'',home:e?.home||(song(activeSong)?.starter==='muse'?'9:maj':'auto'),kind:'tab',tuning:'guitar',pageRange:'',attachments:(e?.attachments||[]).map(f=>({...f})),newFiles:new Map()};pending=null;scanMsg='';scanBusy=false;scanToken++;if(source){stageFiles([source]);pending=null;scanMsg='Original file attached from Key Finder. Save files & excerpt to keep it.'}render()}
@@ -577,7 +689,7 @@ function draftHtml(){
 }
 function libraryHtml(){
  const s=song(activeSong);
- if(!s)return '<section class="ss-card"><h2>My song library</h2><p>Keep the music, theory and practice targets from every song you study. Original PDFs, images, practice plans and theory stay on this device.</p>'+btn('new-song','Add a song','primary')+'</section>'+state.songs.map(s=>'<button class="ss-songrow" data-ss="song" data-id="'+esc(s.id)+'"><span><strong>'+esc(s.title)+'</strong><small>'+esc(s.artist||'Unknown artist')+' · '+s.excerpts.length+' saved excerpt'+(s.excerpts.length===1?'':'s')+' · '+s.excerpts.reduce((n,e)=>n+(e.attachments||[]).length,0)+' files'+(guideFor(s)?' · Lesson: '+stageProgress(s).filter(n=>n===3).length+'/'+guideFor(s).stages.length:'')+'</small></span><span>Open</span></button>').join('')+(view==='library'&&activeSong==='new'?newSongHtml():'');
+ if(!s)return '<section class="ss-card"><h2>My song library</h2><p>Keep the music, theory and practice targets from every song you study. Original PDFs, images, practice plans and theory stay on this device.</p>'+btn('new-song','Add a song','primary')+'</section>'+state.songs.map(s=>'<button class="ss-songrow" data-ss="song" data-id="'+esc(s.id)+'"><span><strong>'+esc(s.title)+'</strong><small>'+esc(s.artist||'Unknown artist')+' · '+s.excerpts.length+' saved excerpt'+(s.excerpts.length===1?'':'s')+' · '+s.excerpts.reduce((n,e)=>n+(e.attachments||[]).length,0)+' files'+(guideFor(s)?' · Lesson: '+coreDone(s,guideFor(s))+'/'+coreCount(guideFor(s)):'')+'</small></span><span>Open</span></button>').join('')+(view==='library'&&activeSong==='new'?newSongHtml():'');
  return '<div class="ss-actions">'+btn('library-home','‹ My songs')+'</div><section class="ss-card"><h2>'+esc(s.title)+'</h2><p>'+esc(s.artist)+'</p>'+artistLink(s.title,s.artist)+'<label class="ss-song-notes">My practice notes<textarea id="ss-songnotes" rows="2" maxlength="8000">'+esc(s.notes)+'</textarea></label>'+btn('save-song-notes','Save notes')+'</section>'+coachGuide(s)+'<details class="ss-level" '+(s.practicePlan&&!guideFor(s)?'open':'')+'><summary><span><b>ChatGPT practice plan</b><small>Personal coaching notes</small></span><span>Plan</span></summary><div class="ss-excerpt-saved"><p class="ss-muted">Upload a tab in your ChatGPT conversation, ask for a personalized plan, and paste the response here.</p><label>Practice plan<textarea id="ss-practice-plan" rows="6" maxlength="16000" placeholder="Paste your practice suggestions from ChatGPT…">'+esc(s.practicePlan||'')+'</textarea></label>'+btn('save-plan','Save practice plan','primary')+'</div></details>'+
  '<section class="ss-card"><h3>Tab and chord excerpts</h3><p>Save a complete PDF or study each riff/section separately. Scan only when you want theory.</p>'+btn('add-excerpt','Add image / PDF / text excerpt','primary')+'</section>'+draftHtml()+
  s.excerpts.map(e=>'<details class="ss-level"><summary><span><b>'+esc(e.label)+'</b><small>Saved '+esc(e.saved.slice(0,10))+'</small></span><span>'+((e.attachments||[]).length?(e.attachments.length+' file'+(e.attachments.length===1?'':'s')):'Theory')+'</span></summary><div class="ss-excerpt-saved">'+attachmentsHtml(e.attachments)+(e.text.trim()?'<details class="ss-recognized"><summary>Recognized music</summary><pre>'+esc(e.text)+'</pre></details>':'')+(e.comment?'<p><b>My notes:</b> '+esc(e.comment)+'</p>':'')+(e.text.trim()?analysisHtml(e.text,e.home):'<p class="ss-muted">Original file saved. Edit excerpt to add notes or scan music for theory.</p>')+'<div class="ss-actions">'+btn('edit-excerpt','Edit excerpt','','data-id="'+esc(e.id)+'"')+btn('delete-excerpt','Remove excerpt','warn','data-id="'+esc(e.id)+'"')+'</div></div></details>').join('')+
@@ -695,5 +807,5 @@ function init(adapter){
  document.addEventListener('visibilitychange',()=>{if(document.hidden){stopMic();stopDemo()}});
  render()
 }
-window.StudioStudy={init,render,pause,openLibrary,count,total:all.length,next:()=>A?next():null,backup:()=>state,restore,_test:{levels,all,buildPath,sequence,analysis,cleaned,fileType,fileWrite,fileRead,guideFor,seedGuides,stageProgress,recordCoach,coachGuide}};
+window.StudioStudy={init,render,pause,openLibrary,count,total:all.length,next:()=>A?next():null,backup:()=>state,restore,_test:{levels,all,buildPath,sequence,analysis,cleaned,fileType,fileWrite,fileRead,guideFor,seedGuides,stageProgress,recordCoach,coachGuide,coreCount,coreDone}};
 })();
