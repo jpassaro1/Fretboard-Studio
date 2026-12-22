@@ -131,3 +131,7 @@ Based on the original GitHub main commit 3bb051216bfcb04ac402bbf393a2215d9dcb30e
 - Find every scale-note location once, in any octave or string, and name it. Guided and Recall both work; solved notes retain note and degree labels, with roots distinguished in brass.
 - Focus by string, degree or fret region before attempting free search. Fret-region jump buttons show coverage counts and enable practicing 5–8 followed by 0–4. Counts per degree, region and overall location update as you find notes.
 - Keep separate mastery and recent in-progress maps per range/focus/tuning, included in backups. Prior one-/two-octave and chord exercises unchanged. Offline cache v57.
+
+## Studio 4.1 — Chord Tone Navigator
+- Explore all seven diatonic triads in 12 major or natural minor keys. The fretboard distinguishes the chord root, chord tones and other key notes. Hear the chord and tap any fret to identify its function. Choose a fret region, whole range, instrument tuning, free chord or common example progression. Manual chord changes show shared tones. Guided and blank-neck quizzes ask for root, third and fifth, recording accuracy locally and in the existing daily goal. Backups include Navigator settings and lifetime scores.
+- Add Practice and Explore shortcuts, search/pinning, and resume support; refresh offline assets.
