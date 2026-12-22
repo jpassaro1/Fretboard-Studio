@@ -937,7 +937,7 @@ function cleaned(x){
   }}
  }
  const str=(s,n)=>String(typeof s==='string'?s:'').slice(0,n);
- if(Array.isArray(x.songs))ret.songs=x.songs.slice(0,200).filter(s=>s&&typeof s.id==='string'&&typeof s.title==='string'&&s.title.trim()).map(s=>({id:str(s.id,80),title:str(s.title,120),artist:str(s.artist,120),coachProgress:cleanCoachProgress(s.coachProgress,guideFor(s)),starter:s.starter==='muse'?'muse':null,notes:str(s.notes,8000),practicePlan:str(s.practicePlan,16000),excerpts:(Array.isArray(s.excerpts)?s.excerpts:[]).slice(0,50).filter(e=>e&&typeof e.id==='string'&&typeof e.text==='string').map(e=>({id:str(e.id,80),label:str(e.label,120),text:str(e.text,20000),comment:str(e.comment,3000),home:typeof e.home==='string'&&/^(auto|[0-9]{1,2}:(maj|min))$/.test(e.home)?e.home:'auto',saved:str(e.saved,40),attachments:(Array.isArray(e.attachments)?e.attachments:[]).slice(0,30).filter(f=>f&&typeof f.id==='string'&&typeof f.name==='string'&&/^[-a-z0-9]+$/i.test(f.id)).map(f=>({id:str(f.id,80),name:str(f.name,240),type:str(f.type,100),size:Math.max(0,Math.min(25*1024*1024,+f.size||0))}))}))}));
+ if(Array.isArray(x.songs))ret.songs=x.songs.slice(0,200).filter(s=>s&&typeof s.id==='string'&&typeof s.title==='string'&&s.title.trim()).map(s=>({id:str(s.id,80),title:str(s.title,120),artist:str(s.artist,120),coachProgress:cleanCoachProgress(s.coachProgress,guideFor(s)),starter:s.starter==='muse'?'muse':null,notes:str(s.notes,8000),practicePlan:str(s.practicePlan,16000),excerpts:(Array.isArray(s.excerpts)?s.excerpts:[]).slice(0,50).filter(e=>e&&typeof e.id==='string'&&typeof e.text==='string').map(e=>({id:str(e.id,80),label:str(e.label,120),text:str(e.text,20000),comment:str(e.comment,3000),home:typeof e.home==='string'&&/^(auto|[0-9]{1,2}:(maj|min))$/.test(e.home)?e.home:'auto',saved:str(e.saved,40),attachments:(Array.isArray(e.attachments)?e.attachments:[]).slice(0,30).filter(f=>f&&typeof f.id==='string'&&typeof f.name==='string'&&/^[-a-z0-9]+$/i.test(f.id)).map(f=>({id:str(f.id,80),name:str(f.name,240),type:str(f.type,100),size:Math.max(0,Math.min(25*1024*1024,+f.size||0)),scaleReport:f.scaleReport&&Array.isArray(f.scaleReport.counts)&&f.scaleReport.counts.length===12?{counts:f.scaleReport.counts.map(n=>Math.max(0,Math.min(100000,Math.floor(+n||0)))),read:Math.max(0,Math.min(30,+f.scaleReport.read||0)),total:Math.max(0,Math.min(10000,+f.scaleReport.total||0)),tuning:str(f.scaleReport.tuning,20),shift:Math.max(-1,Math.min(12,+f.scaleReport.shift||0))}:null}))}))}));
  return ret;
 }
 try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved){state=cleaned(saved);if(seedGuides(state))localStorage.setItem(KEY,JSON.stringify(state))}}catch(e){}
@@ -980,7 +980,7 @@ function attachmentsHtml(files=[],editing=false){
  if(!files.length)return '';
  return '<div class="ss-attachments"><h4>Original files</h4>'+files.map(f=>{
   const added=editing&&draft?.newFiles?.has(f.id),label=f.type==='application/pdf'?'PDF':'Image';
-  return '<div class="ss-file-row"><div><strong>'+esc(f.name)+'</strong><small>'+label+' · '+fileSize(f.size)+(added?' · Ready to save':' · Library attachment')+'</small></div><div class="ss-actions">'+btn('view-file','View '+label,'','data-id="'+esc(f.id)+'"')+(editing?btn('use-file','Use for theory','','data-id="'+esc(f.id)+'"')+btn('remove-file','Remove','warn','data-id="'+esc(f.id)+'"'):'')+'</div></div>';
+  return '<div class="ss-file-row"><div><strong>'+esc(f.name)+'</strong><small>'+label+' · '+fileSize(f.size)+(added?' · Ready to save':' · Library attachment')+'</small></div><div class="ss-actions">'+btn('view-file','View '+label,'','data-id="'+esc(f.id)+'"')+(!editing&&f.type==='application/pdf'?btn('scale-map','Scale colors','','data-id="'+esc(f.id)+'"'):'')+(editing?btn('use-file','Use for theory','','data-id="'+esc(f.id)+'"')+btn('remove-file','Remove','warn','data-id="'+esc(f.id)+'"'):'')+'</div></div>';
  }).join('')+'</div>';
 }
 function closePreview(){
@@ -1003,6 +1003,27 @@ async function showFile(id,opts={}){
   document.body.append(dialog);dialog.querySelector('#ss-file-close').onclick=closePreview;dialog.addEventListener('cancel',e=>{e.preventDefault();closePreview()});
   dialog.showModal();
  }catch(e){const msg=e?.message||'Could not open the original file.';if(opts.onError)opts.onError(msg);else{notice=msg;render()}}
+}
+async function openScaleMap(id,opts={}){
+ const s=opts.song||song(activeSong),e=s?.excerpts.find(e=>e.attachments?.some(f=>f.id===id)),meta=e?.attachments?.find(f=>f.id===id);
+ if(!meta||meta.type!=='application/pdf')return;
+ try{
+  const record=await fileRead(id);if(!record?.blob)throw Error('The saved PDF is not on this device. Attach it to the song again.');
+  let guide=guideFor(s);if(!guide&&e.text.trim()){try{const a=analysis(e.text,e.home);if(!a.empty)guide={scales:[[name(a.primary),'','',a.primary.root,a.primary.type],[name(a.parallel),'','',a.parallel.root,a.parallel.type]]}}catch(_){}}
+  if(!window.StudioScaleMap)throw Error('The scale color viewer is not loaded. Refresh the app.');
+  window.StudioScaleMap.open(record.blob,meta,{guide,page:opts.page||1,cached:record.scaleMap,onSave:async r=>{
+    const latest=await fileRead(id);if(!latest?.blob)return;
+    await fileWrite([{...latest,scaleMap:r}]).catch(()=>{});
+    meta.scaleReport={counts:r.counts,read:r.pages.filter(p=>p.marks.length).length,total:r.totalPages,tuning:r.tuning,shift:r.shift};persist();
+  }});
+ }catch(e){const msg=e?.message||'Could not open the scale color viewer.';if(opts.onError)opts.onError(msg);else{notice=msg;render()}}
+}
+function attachmentReport(f,s,e){
+ const r=f.scaleReport;if(!r||!window.StudioScaleMap)return '';
+ let g=guideFor(s);if(!g&&e.text.trim()){try{const a=analysis(e.text,e.home);if(!a.empty)g={scales:[['','','',a.primary.root,a.primary.type],['','','',a.parallel.root,a.parallel.type]]}}catch(_){}}
+ if(!g)return '<p class="ss-muted">Scale colors saved for '+esc(f.name)+'. Open Scale colors to choose your comparison.</p>';
+ const [a,b]=window.StudioScaleMap.seeds(g).map(x=>window.StudioScaleMap.build(...x));
+ return window.StudioScaleMap.gauge(r.counts,a,b,'Saved scan · '+r.read+' of '+r.total+' pages · '+r.tuning+' · pitch shift '+r.shift,true);
 }
 function discardDraft(){readDraft();return !draft||(!draft.text.trim()&&!draft.newFiles?.size)||confirm('Leave this unsaved excerpt? Unsaved files and edits will be discarded.')}
 async function saveExcerpt(s){
@@ -1413,9 +1434,9 @@ function difficultyDetails(s){
 function libraryHtml(){
  const s=song(activeSong);
  if(!s)return '<section class="ss-card"><h2>My song library</h2><p>Keep the music, theory and practice targets from every song you study. Original PDFs, images, practice plans and theory stay on this device.</p><p class="ss-difficulty-legend"><strong>Tab difficulty:</strong> 1 = easiest, 5 = advanced. Easier practice versions are rated separately. Ratings reflect the reviewed arrangement, not just the song.</p>'+btn('new-song','Add a song','primary')+'</section>'+state.songs.map(s=>'<button class="ss-songrow ss-rated-songrow" data-ss="song" data-id="'+esc(s.id)+'"><span class="ss-song-summary"><strong>'+esc(s.title)+'</strong><small>'+esc(s.artist||'Unknown artist')+' · '+s.excerpts.length+' saved excerpt'+(s.excerpts.length===1?'':'s')+' · '+s.excerpts.reduce((n,e)=>n+(e.attachments||[]).length,0)+' files'+(guideFor(s)?' · Lesson: '+coreDone(s,guideFor(s))+'/'+coreCount(guideFor(s)):'')+'</small></span>'+difficultyRow(s)+'</button>').join('')+(view==='library'&&activeSong==='new'?newSongHtml():'');
- return '<div class="ss-actions">'+btn('library-home','‹ My songs')+'</div><section class="ss-card"><h2>'+esc(s.title)+'</h2><p>'+esc(s.artist)+'</p>'+difficultyDetails(s)+btn('daily-song','Practice this song','primary')+artistLink(s.title,s.artist)+'<label class="ss-song-notes">My practice notes<textarea id="ss-songnotes" rows="2" maxlength="8000">'+esc(s.notes)+'</textarea></label>'+btn('save-song-notes','Save notes')+'</section>'+coachGuide(s)+'<details class="ss-level" '+(s.practicePlan&&!guideFor(s)?'open':'')+'><summary><span><b>ChatGPT practice plan</b><small>Personal coaching notes</small></span><span>Plan</span></summary><div class="ss-excerpt-saved"><p class="ss-muted">Upload a tab in your ChatGPT conversation, ask for a personalized plan, and paste the response here.</p><label>Practice plan<textarea id="ss-practice-plan" rows="6" maxlength="16000" placeholder="Paste your practice suggestions from ChatGPT…">'+esc(s.practicePlan||'')+'</textarea></label>'+btn('save-plan','Save practice plan','primary')+'</div></details>'+
+ return '<div class="ss-actions">'+btn('library-home','‹ My songs')+'</div><section class="ss-card"><h2>'+esc(s.title)+'</h2><p>'+esc(s.artist)+'</p>'+difficultyDetails(s)+btn('daily-song','Practice this song','primary')+artistLink(s.title,s.artist)+'<label class="ss-song-notes">My practice notes<textarea id="ss-songnotes" rows="2" maxlength="8000">'+esc(s.notes)+'</textarea></label>'+btn('save-song-notes','Save notes')+'</section>'+(window.StudioScaleMap?.overview(guideFor(s))||'')+coachGuide(s)+'<details class="ss-level" '+(s.practicePlan&&!guideFor(s)?'open':'')+'><summary><span><b>ChatGPT practice plan</b><small>Personal coaching notes</small></span><span>Plan</span></summary><div class="ss-excerpt-saved"><p class="ss-muted">Upload a tab in your ChatGPT conversation, ask for a personalized plan, and paste the response here.</p><label>Practice plan<textarea id="ss-practice-plan" rows="6" maxlength="16000" placeholder="Paste your practice suggestions from ChatGPT…">'+esc(s.practicePlan||'')+'</textarea></label>'+btn('save-plan','Save practice plan','primary')+'</div></details>'+
  '<section class="ss-card"><h3>Tab and chord excerpts</h3><p>Save a complete PDF or study each riff/section separately. Scan only when you want theory.</p>'+btn('add-excerpt','Add image / PDF / text excerpt','primary')+'</section>'+draftHtml()+
- s.excerpts.map(e=>'<details class="ss-level"><summary><span><b>'+esc(e.label)+'</b><small>Saved '+esc(e.saved.slice(0,10))+'</small></span><span>'+((e.attachments||[]).length?(e.attachments.length+' file'+(e.attachments.length===1?'':'s')):'Theory')+'</span></summary><div class="ss-excerpt-saved">'+attachmentsHtml(e.attachments)+(e.text.trim()?'<details class="ss-recognized"><summary>Recognized music</summary><pre>'+esc(e.text)+'</pre></details>':'')+(e.comment?'<p><b>My notes:</b> '+esc(e.comment)+'</p>':'')+(e.text.trim()?analysisHtml(e.text,e.home):'<p class="ss-muted">Original file saved. Edit excerpt to add notes or scan music for theory.</p>')+'<div class="ss-actions">'+btn('edit-excerpt','Edit excerpt','','data-id="'+esc(e.id)+'"')+btn('delete-excerpt','Remove excerpt','warn','data-id="'+esc(e.id)+'"')+'</div></div></details>').join('')+
+ s.excerpts.map(e=>'<details class="ss-level"><summary><span><b>'+esc(e.label)+'</b><small>Saved '+esc(e.saved.slice(0,10))+'</small></span><span>'+((e.attachments||[]).length?(e.attachments.length+' file'+(e.attachments.length===1?'':'s')):'Theory')+'</span></summary><div class="ss-excerpt-saved">'+attachmentsHtml(e.attachments)+(e.attachments||[]).map(f=>attachmentReport(f,s,e)).join('')+(e.text.trim()?'<details class="ss-recognized"><summary>Recognized music</summary><pre>'+esc(e.text)+'</pre></details>':'')+(e.comment?'<p><b>My notes:</b> '+esc(e.comment)+'</p>':'')+(e.text.trim()?analysisHtml(e.text,e.home):'<p class="ss-muted">Original file saved. Edit excerpt to add notes or scan music for theory.</p>')+'<div class="ss-actions">'+btn('edit-excerpt','Edit excerpt','','data-id="'+esc(e.id)+'"')+btn('delete-excerpt','Remove excerpt','warn','data-id="'+esc(e.id)+'"')+'</div></div></details>').join('')+
  '<div class="ss-actions">'+btn('delete-song','Remove song','warn')+'</div>'
 }
 function newSongHtml(){return '<section class="ss-card" id="ss-new"><h3>Add a song</h3><label>Song title<input id="ss-title" maxlength="120" placeholder="Song title"></label><label>Artist<input id="ss-artist" maxlength="120" placeholder="Artist"></label><div class="ss-actions">'+btn('create-song','Create song','primary')+btn('library-home','Cancel')+'</div></section>'}
@@ -1474,6 +1495,7 @@ function handle(e){
  if(a==='coach-pass'||a==='coach-repeat'){const msg=recordCoach(s,Number(b.dataset.i),a==='coach-pass');if(msg){const el=$('ss-coach');if(el){el.outerHTML=coachGuide(s,msg);const target=$('ss-coach')?.querySelector('details[open]');if(target&&a==='coach-pass'&&stageProgress(s)[Number(b.dataset.i)]===3)target.scrollIntoView({block:'nearest'});}}return}
  if(a==='save-plan'){s.practicePlan=$('ss-practice-plan').value.slice(0,16000);notice=persist()?'Practice plan saved.':'Practice plan could not be saved.';render();return}
  if(a==='view-file'){showFile(id);return}
+ if(a==='scale-map'){openScaleMap(id);return}
  if(a==='use-file'&&draft&&!scanBusy){readDraft();const d=draft,meta=d.attachments.find(f=>f.id===id);if(!meta)return;(async()=>{try{const source=d.newFiles.get(id)|| (await fileRead(id))?.blob;if(draft!==d)return;if(!source)throw new Error('Original file is missing. Reattach it from Files.');pending=[new File([source],meta.name,{type:meta.type})];draft.pageRange='';scanMsg='Ready to read '+meta.name+'. Choose the pages and tap Read files.';render()}catch(e){scanMsg=e.message;render()}})();return}
  if(a==='remove-file'&&draft&&!scanBusy){readDraft();const f=draft.attachments.find(x=>x.id===id);if(f){draft.attachments=draft.attachments.filter(x=>x.id!==id);draft.newFiles.delete(id);if(pending){pending=pending.filter(x=>x.name!==f.name||x.size!==f.size);if(!pending.length)pending=null}scanMsg='File removed from this draft. Save to apply changes.';render()}return}
  if(a==='save-song-notes'){s.notes=$('ss-songnotes').value.slice(0,8000);persist();notice='Practice notes saved.';render();return}
@@ -1625,7 +1647,7 @@ function dpBtn(action,label,cls='',attrs=''){return '<button type="button" class
 function dailyFiles(s,plan){
  const files=s.excerpts.flatMap(e=>(e.attachments||[]).map(f=>({...f,excerpt:e.label})));
  const page=Number(/pages?\s+(\d+)/i.exec(plan?.ref||'')?.[1]||0);
- return '<section class="dp-files"><h4>Practice tab</h4>'+(files.length?files.map(f=>'<div class="dp-file"><span><strong>'+esc(f.name)+'</strong><small>'+esc(f.excerpt||'Saved original')+' · '+fileSize(f.size)+'</small></span>'+dpBtn('file','Open '+(f.type==='application/pdf'?'PDF':'image'),'primary','data-id="'+esc(f.id)+'" data-page="'+page+'"')+'</div>').join(''):'<p class="ss-muted">No original tab is saved for this song on this device. Add your downloaded PDF or screenshot once; it will also appear in your song library.</p>')+
+ return '<section class="dp-files"><h4>Practice tab</h4>'+(files.length?files.map(f=>'<div class="dp-file"><span><strong>'+esc(f.name)+'</strong><small>'+esc(f.excerpt||'Saved original')+' · '+fileSize(f.size)+'</small></span>'+dpBtn('file','Open '+(f.type==='application/pdf'?'PDF':'image'),'primary','data-id="'+esc(f.id)+'" data-page="'+page+'"')+(f.type==='application/pdf'?dpBtn('scale-map','Scale colors','','data-id="'+esc(f.id)+'" data-page="'+page+'"'):'')+'</div>').join(''):'<p class="ss-muted">No original tab is saved for this song on this device. Add your downloaded PDF or screenshot once; it will also appear in your song library.</p>')+
  '<input id="dp-file-input" type="file" accept="application/pdf,.pdf,image/*" multiple hidden>'+dpBtn('attach',dp.busy?'Saving…':files.length?'Attach another tab':'Attach PDF or pictures','',dp.busy?'disabled':'')+(page&&files.length?'<p class="ss-muted">If your PDF viewer opens at the beginning, go to page '+page+' and use the measure references above.</p>':'')+'</section>';
 }
 function dailySetup(s,options,plan){
@@ -1721,6 +1743,7 @@ function dailyClick(e){
  const b=e.target.closest('[data-dp]');if(!b)return;const a=b.dataset.dp,{s,plan}=dailySelection(),r=dp.run;
  if(a==='library'){if(s)openSong(s.id);else openLibrary();return}
  if(a==='attach'){$('dp-file-input')?.click();return}
+ if(a==='scale-map'&&s){openScaleMap(b.dataset.id,{song:s,page:Number(b.dataset.page),onError:m=>{dp.notice=m;renderDaily()}});return}
  if(a==='file'&&s){showFile(b.dataset.id,{song:s,page:Number(b.dataset.page),onError:m=>{dp.notice=m;renderDaily()}});return}
  if(!s||!plan)return;
  if(a==='start'){dailyStart(s,plan);return}

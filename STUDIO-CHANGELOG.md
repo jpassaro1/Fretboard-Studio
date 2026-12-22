@@ -108,3 +108,8 @@ Based on the original GitHub main commit 3bb051216bfcb04ac402bbf393a2215d9dcb30e
 - Add original musical mood, practical chord/progression use cases, defining degrees with actual notes in the chosen key, and short ear-training experiments for all 15 scales.
 - Expand the Scale rules reference; display compact scale guides on the fretboard map (including comparisons), scale lessons, song theory cards and daily practice's individual scale selection.
 - Explain moods as tendencies, harmonic context as essential, and distinguish modal colors from parallel major or minor. No new saved data or progress migration; bump offline cache to v53.
+
+## Studio 3.7 — color-coded scale analysis
+- Add a four-color pitch-membership gauge: first scale only, second scale only, shared notes and outside both. The reviewed Muse tab has 985 printed fret-note occurrences and a four-moment harmonic explanation; only aggregate counts and original explanatory text are published, not the licensed PDF.
+- Add an on-device annotated PDF viewer for saved tab PDFs in the song library and daily practice. Choose two roots/scales, tuning and capo/down-tuning adjustment; scan embedded fret glyphs, display approximate color overlays and per-page / all-readable-page gauges, and cache the analysis alongside the local attachment. Image-only or unlocated notes are excluded, and bend targets, rests and elapsed time are not inferred.
+- Old files and progress remain unchanged. Bump offline cache to v54.

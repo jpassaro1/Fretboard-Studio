@@ -108,14 +108,14 @@
     flush();return rows;
   }
   // Find groups of equally spaced horizontal string rows, not five-line music staves.
-  function findRows(mask,count){
+  function findRows(mask,count,minCoverage=.36){
     const {w,h,ink}=mask,peaks=[];
     for(let y=0;y<h;y++){
       let sum=0,run=0,longest=0;
       for(let x=Math.round(w*.025);x<w*.975;x++){
         if(ink[y*w+x]){sum++;run++;longest=Math.max(longest,run)}else run=0;
       }
-      if(sum>=w*.36&&(longest>=w*.15||sum>=w*.55)){
+      if(sum>=w*minCoverage&&(longest>=w*Math.min(.15,minCoverage*.6)||sum>=w*Math.max(minCoverage,.55))){
         const last=peaks[peaks.length-1];
         if(last&&y-last.end<=2){last.end=y;last.y=(last.start+y)/2;last.score=Math.max(sum,last.score)}
         else peaks.push({start:y,end:y,y,score:sum});
@@ -363,6 +363,53 @@
     }
     return notes;
   }
+  function nativeTabMarks(items,viewport,groups,tuning,w,h,shift=0){
+    const marks=[],seen=new Set();
+    for(let system=0;system<groups.length;system++){
+      const group=groups[system];
+      for(const item of items){
+        const raw=item.str?.trim();if(!raw||!item.transform||!/^\(?\d{1,2}\)?(?:\s+\(?\d{1,2}\)?)*$/.test(raw))continue;
+        const [x,y]=viewport.convertToViewportPoint(item.transform[4],item.transform[5]);
+        const height=Math.abs(item.height||Math.hypot(item.transform[2],item.transform[3]))*viewport.scale;
+        if(height<group.spacing*.50||height>group.spacing*1.8||x<w*.025)continue;
+        const center=y-height*.35;
+        let row=-1,d=Infinity;group.rows.forEach((r,i)=>{const delta=Math.abs(r.y-center);if(delta<d){row=i;d=delta}});
+        if(d>group.spacing*.23)continue;
+        const spans=[...raw.matchAll(/\d{1,2}/g)],width=Math.max(height*.45,Math.abs(item.width||0)*viewport.scale),unit=width/Math.max(raw.length,1);
+        for(const m of spans){const fret=+m[0];if(fret>24)continue;
+          const left=x+m.index*unit,cy=group.rows[row].y,key=system+':'+row+':'+Math.round(left/(group.spacing*.12));
+          if(seen.has(key))continue;seen.add(key);
+          marks.push({pc:((tuning[row]+fret+shift)%12+12)%12,x:Math.max(0,(left-unit*.15)/w),y:Math.max(0,(cy-group.spacing*.40)/h),w:Math.max(2,unit*(m[0].length+.3))/w,h:group.spacing*.80/h,system:system+1});
+        }
+      }
+    }
+    return marks.sort((a,b)=>a.system-b.system||a.x-b.x||a.y-b.y);
+  }
+  async function readScaleMap(file,tuningId='guitar',shift=0,progress=()=>{},active=()=>true){
+    const pdfjs=await loadPDF();if(!active())throw Error('Scan cancelled.');
+    const task=pdfjs.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false,enableXfa:false});
+    try{
+      const doc=await task.promise,pages=[],counts=Array(12).fill(0),max=Math.min(doc.numPages,30);
+      for(let n=1;n<=max;n++){
+        if(!active())throw Error('Scan cancelled.');progress('Reading page '+n+' of '+doc.numPages+'…');
+        const p=await doc.getPage(n),base=p.getViewport({scale:1}),vp=p.getViewport({scale:Math.min(4,2600/Math.max(base.width,base.height))}),c=canvas(Math.ceil(vp.width),Math.ceil(vp.height));
+        const {items}=await p.getTextContent();await p.render({canvasContext:c.getContext('2d',{willReadFrequently:true}),viewport:vp,background:'white'}).promise;
+        const tuning=TUNINGS[tuningId]||TUNINGS.guitar,mask=binary(c),strong=findRows(mask,tuning.length),extra=findRows(mask,tuning.length,.12);
+        const similar=g=>!strong.length||strong.some(s=>Math.abs(s.spacing-g.spacing)/s.spacing<.15);
+        const groups=[...strong,...extra.filter(g=>similar(g)&&!strong.some(s=>s.rows[0].y<=g.rows.at(-1).y&&s.rows.at(-1).y>=g.rows[0].y))].sort((a,b)=>a.rows[0].y-b.rows[0].y);
+        const marks=nativeTabMarks(items,vp,groups,tuning,c.width,c.height,shift);
+        marks.forEach(m=>counts[m.pc]++);pages.push({page:n,marks});
+        c.width=1;c.height=1;p.cleanup();
+      }
+      return {v:1,counts,pages,totalPages:doc.numPages,tuning:tuningId,shift};
+    }finally{await task.destroy().catch(()=>{})}
+  }
+  async function renderPdfPage(file,n,target){
+    const pdfjs=await loadPDF(),task=pdfjs.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false,enableXfa:false});
+    try{const doc=await task.promise,p=await doc.getPage(Math.max(1,Math.min(doc.numPages,n))),base=p.getViewport({scale:1}),vp=p.getViewport({scale:Math.min(4,2400/Math.max(base.width,base.height))});
+      target.width=Math.ceil(vp.width);target.height=Math.ceil(vp.height);await p.render({canvasContext:target.getContext('2d'),viewport:vp,background:'white'}).promise;p.cleanup();
+    }finally{await task.destroy().catch(()=>{})}
+  }
   function textLines(items,viewport){
     const rows=[];
     for(const item of items){
@@ -418,5 +465,5 @@
       return {text:count||[...meta].some(m=>m.startsWith('Key:'))?text:'',count,kind,key:[...meta].some(m=>m.startsWith('Key:')),info};
     }finally{await task.destroy().catch(()=>{})}
   }
-  root.StudioScreenshot={decode,read,readPDF,isPDF,metadata,chordsFromText,tabFromText,findRows,nativeTab,pageSelection,TUNINGS};
+  root.StudioScreenshot={decode,read,readPDF,isPDF,metadata,chordsFromText,tabFromText,findRows,nativeTab,nativeTabMarks,readScaleMap,renderPdfPage,pageSelection,TUNINGS};
 })(typeof window!=='undefined'?window:globalThis);

@@ -593,3 +593,29 @@ body.m-lessons #studio-work .bar{display:none}
 .studio-scale-guide summary{cursor:pointer;font-weight:650;color:inherit;padding:6px 0;min-height:32px}
 .studio-scale-guide .scale-guide-name{display:block;margin-bottom:4px}
 #rustrip>.studio-scale-guide{flex:1 0 100%;margin:0;box-sizing:border-box}
+
+/* Studio 3.7: scale membership gauge and local annotated tab preview. */
+.sc-map-gauge{padding:10px 0;min-width:0}
+.sc-map-gauge>small{display:block;color:var(--mute);font-size:12px;line-height:1.4}
+.sc-map-bar{display:flex;width:100%;height:20px;overflow:hidden;border-radius:6px;margin:8px 0 12px;background:#39332b}
+.sc-map-bar i{display:block;height:100%;min-width:0;border-right:1px solid #231a1460}
+.sc-map-key{display:grid;gap:7px}
+.sc-map-key>div{display:grid;grid-template-columns:13px minmax(0,1fr) auto;align-items:center;gap:8px;font-size:13px}
+.sc-map-key i{width:12px;height:12px;border-radius:3px;display:block}
+.sc-map-key b{font-variant-numeric:tabular-nums}
+.sc-map-dialog .sc-map-selects{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.sc-map-dialog .sc-map-selects>div{min-width:0}
+.sc-map-dialog label{display:block;font-size:12px;color:#bcae9c;margin:4px 0}
+.sc-map-dialog select{display:block;width:100%;min-height:44px;min-width:0;background:#332820;color:#f3e7d1;border:1px solid #8a6950;border-radius:7px;padding:5px;font-size:14px}
+.sc-map-dialog [hidden]{display:none!important}
+#sm-page-controls{align-items:center;justify-content:space-between}
+#sm-sheet{overflow:auto;background:#fff;border:1px solid #644c37;border-radius:7px;max-height:65dvh}
+.sc-map-sheet{position:relative;min-width:650px;max-width:100%}
+.sc-map-sheet canvas{width:100%;height:auto;display:block}
+#sm-overlay{position:absolute;inset:0;pointer-events:none}
+.sc-map-overview .ss-muted{font-size:13px;line-height:1.45}
+.dp-file{flex-wrap:wrap}
+.sc-map-fits{margin:8px 0;border-top:1px solid var(--line);padding:8px 0}
+.sc-map-fits summary{cursor:pointer;padding:6px 0;font-weight:650;font-size:14px}
+.sc-map-fit-row{display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:13px;margin:8px 0}
+.sc-map-fit-row progress{grid-column:1/-1;width:100%;height:7px;accent-color:#ba935b}
