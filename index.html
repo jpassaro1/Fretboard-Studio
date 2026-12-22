@@ -426,7 +426,7 @@ body.m-key #neckwrap,body.m-key #staff,body.m-key #hear,body.m-guide #neckwrap,b
 .gdcard>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.gdcard b{font:700 21px "Barlow Condensed",sans-serif}.gdcard small{color:var(--mute);font-size:12px}
 .gdcard p{margin:4px 0}.gdcard ul{margin:4px 0 8px;padding-left:20px;font-size:14px}.gdcard ul li{margin:2px 0}
 </style>
-<link rel="stylesheet" href="studio.css?v=52">
+<link rel="stylesheet" href="studio.css?v=53">
 </head>
 <body class="m-name" data-stage="studio">
 <div class="wrap">
@@ -736,7 +736,8 @@ body.m-key #neckwrap,body.m-key #staff,body.m-key #hear,body.m-guide #neckwrap,b
 <script src="studio-plus.js?v=43"></script>
 <script src="key-screenshot.js?v=43"></script>
 <script src="studio-gear.js?v=47"></script>
-<script src="studio-study.js?v=52"></script>
+<script src="studio-scales.js?v=53"></script>
+<script src="studio-study.js?v=53"></script>
 <script>
 {
 const OPEN=[40,45,50,55,59,64], SN=['Low E','A','D','G','B','High E'], SL=['E','A','D','G','B','e'], TUNINGS=[];
@@ -2971,21 +2972,6 @@ function spInit(){if(spInit.done)return;spInit.done=1;
 
 // ---------- Scale & chord rules: step patterns (W W H W W W H) and formulas ----------
 const RU_GROUPS=[['Start here',['ion','aeo','Mp','mp','bl']],['The seven modes',['ion','dor','phr','lyd','mix','aeo','loc']],['More scales',['hm','mm','mbl','wt','dimwh']]];
-const RU_WHY={ion:'The do-re-mi scale. Bright and happy. Every other scale below is compared to it.',
- aeo:'The major scale started from its 6th note. Sad or serious.',
- Mp:'The major scale without its 4th and 7th. No notes clash, so it is easy to solo with.',
- mp:'The minor scale without its 2nd and 6th. The rock and blues workhorse.',
- bl:'Minor pentatonic plus the ♭5 "blue note".',
- mbl:'Major pentatonic plus the ♭3.',
- dor:'Minor with a natural 6th. The major scale started from its 2nd note.',
- phr:'Minor with a ♭2. The major scale started from its 3rd note. Spanish and metal sound.',
- lyd:'Major with a ♯4. The major scale started from its 4th note. Dreamy.',
- mix:'Major with a ♭7. The major scale started from its 5th note. Rock and blues.',
- loc:'The major scale started from its 7th note. Unstable. Used over m7♭5 chords.',
- hm:'Minor with a natural 7th. Gives the major V chord used in minor keys.',
- mm:'Minor with a natural 6th and 7th. The jazz version, played the same up and down.',
- wt:'Whole steps only. Floating and dreamy.',
- dimwh:'Whole and half steps, alternating. Used over diminished 7 chords.'};
 const RU_STEP={1:'H',2:'W',3:'W+H',4:'2W'};
 const RU_IV={1:'minor 2nd',2:'major 2nd',3:'minor 3rd',4:'major 3rd',5:'4th',6:'♭5',7:'5th',8:'♯5',9:'6th',10:'♭7',11:'7th',12:'octave'};
 function ruSteps(iv){const a=iv.concat(12);return a.slice(1).map((x,i)=>x-a[i])}
@@ -2994,7 +2980,7 @@ function ruCard(t,root){
   let pat='';
   if(isS){const st=ruSteps(t.iv);pat=`<div class="rupat">${st.map(x=>`<span class="st${x}">${RU_STEP[x]||x}</span>`).join('')}</div><p class="rufr">In frets: ${st.join(' · ')} (back to ${rn})</p>`}
   else{const st=t.iv.slice(1).map((x,i)=>x-t.iv[i]);pat=`<div class="rupat">${st.map(x=>`<span class="st${Math.min(x,4)}">+${x}</span>`).join('')}</div><p class="rufr">Half steps stacked from the root: ${t.iv.slice(1).map(x=>x+' ('+(RU_IV[x]||(x>12?'9th':x))+')').join(', ')}</p>`}
-  return `<li class="rucard"><div class="ruhd"><b>${isS?t.sh:rn+t.sh.replace(/^Major$/,'').replace(/^Minor$/,'m')} ${t.n.toLowerCase()!==t.sh.toLowerCase()?`<small>${t.n}</small>`:''}</b></div>${isS&&RU_WHY[t.id]?`<p>${RU_WHY[t.id]}</p>`:''}${pat}
+  return `<li class="rucard"><div class="ruhd"><b>${isS?t.sh:rn+t.sh.replace(/^Major$/,'').replace(/^Minor$/,'m')} ${t.n.toLowerCase()!==t.sh.toLowerCase()?`<small>${t.n}</small>`:''}</b></div>${isS?(window.StudioScaleGuide?.render(t,notes)||''):''}${pat}
   <table class="rutab"><tr><th>Formula</th>${t.d.map(d=>`<td>${d}</td>`).join('')}</tr><tr><th>In ${rn}</th>${notes.map(n=>`<td>${n}</td>`).join('')}</tr></table>
   <div class="seg"><button class="btn" data-ruplay="${t.id}">▶ Play</button><button class="btn" data-rumap="${t.id}">${isS?'Show on neck':'Arpeggio on neck'}</button></div></li>`}
 function ruBuild(root){
@@ -3029,7 +3015,7 @@ function ruRender(){
   v.querySelectorAll('[data-rutab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rutab===S.ru.tab));
   $('ruroot').value=String(root);
   let h='';
-  if(S.ru.tab==='s'){h=`<p class="note"><b>W</b> = whole step = 2 frets. <b>H</b> = half step = 1 fret. <b>W+H</b> = 3 frets. Formulas compare each scale to the major scale: ♭3 means one fret lower than the major scale's 3rd.</p>`;
+  if(S.ru.tab==='s'){h=`<p class="note"><b>W</b> = whole step = 2 frets. <b>H</b> = half step = 1 fret. <b>W+H</b> = 3 frets. Formulas compare each scale to the major scale: ♭3 means one fret lower than the major scale's 3rd.</p><p class="note">Mood is a tendency, not a rule. Harmony, tempo, phrasing and the note that feels like home all matter. Compare scales on the same root over a suitable chord to hear their distinctive notes.</p>`;
     for(const [g,ids] of RU_GROUPS)h+=`<h3 class="kfh">${g}</h3><ul class="gdl">${ids.map(id=>ruCard(TT(id),root)).join('')}</ul>`}
   else{h=`<p class="note">Chords are built by stacking notes from the root. Play those notes one at a time and you have an arpeggio: tap Arpeggio on neck to see one. Numbers are half steps (frets) between each chord tone. Formulas use the major scale's numbers: 1 3 5 is the 1st, 3rd and 5th notes of the major scale.</p>${ruBuild(root)}<ul class="gdl">${TYPES.filter(t=>t.k==='c').map(t=>ruCard(t,root)).join('')}</ul>`}
   $('rulist').innerHTML=h;
@@ -3052,7 +3038,7 @@ function ruStrip(){const el=$('rustrip');if(!el)return;let t=null,r=0;
   if(!t){el.hidden=true;return}
   const n=spell(t,r),st=t.k==='s'?ruSteps(t.iv):null;
   el.hidden=false;
-  el.innerHTML=`<b>${t.k==='s'?n[0]+' '+t.sh:n[0]+' '+(S.mode==='map'?t.n.replace(/ chord$/,' arpeggio'):t.n)}</b>`+(t.k==='c'?`<span class="rupat">${t.iv.slice(1).map((x,i)=>`<span class="st${Math.min(x-t.iv[i],4)}">+${x-t.iv[i]}</span>`).join('')}</span>`:'')+(st?`<span class="rupat">${st.map(x=>`<span class="st${x}">${RU_STEP[x]||x}</span>`).join('')}</span>`:'')+`<span class="rufm">${t.d.map((d,i)=>`<i>${d}<small>${n[i]}</small></i>`).join('')}</span><button class="chip" data-rugo="${t.k}">All rules</button>`}
+  el.innerHTML=`<b>${t.k==='s'?n[0]+' '+t.sh:n[0]+' '+(S.mode==='map'?t.n.replace(/ chord$/,' arpeggio'):t.n)}</b>`+(t.k==='c'?`<span class="rupat">${t.iv.slice(1).map((x,i)=>`<span class="st${Math.min(x-t.iv[i],4)}">+${x-t.iv[i]}</span>`).join('')}</span>`:'')+(st?`<span class="rupat">${st.map(x=>`<span class="st${x}">${RU_STEP[x]||x}</span>`).join('')}</span>`:'')+`<span class="rufm">${t.d.map((d,i)=>`<i>${d}<small>${n[i]}</small></i>`).join('')}</span><button class="chip" data-rugo="${t.k}">All rules</button>`+(window.StudioScaleGuide?.render(t,n,{compact:true})||'')+(S.mode==='map'&&S.mp.cmp?(window.StudioScaleGuide?.render(TT(S.mp.cmp),spell(TT(S.mp.cmp),S.mp.cr),{compact:true,label:true})||''):'')}
 // ---------- My tabs: write tabs by tapping, listening, pasting tab, or typing notes; save and play back ----------
 const TBMAX=17;// highest fret used when choosing frets
 let TBS=(()=>{const x=load('fbstudio-beta-tabs');return tbClean(x)})();

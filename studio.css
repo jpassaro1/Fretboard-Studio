@@ -580,3 +580,16 @@ body.m-lessons #studio-work .bar{display:none}
 .dp-general>summary{cursor:pointer;font-weight:650;color:#e7c692;padding:12px}
 #studio-song-practice .btn{min-height:44px}
 @media(min-width:580px){.dp-preview{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Studio 3.6: practical scale character, with deeper guidance on demand. */
+.studio-scale-guide{margin:8px 0 10px;padding:10px 12px;border:1px solid var(--line);border-left:3px solid #b88b55;border-radius:9px;background:var(--card);font-size:13px;line-height:1.5;min-width:0;overflow-wrap:break-word}
+.studio-scale-guide.compact{padding:8px 10px;margin:5px 0}
+.studio-scale-guide p{margin:5px 0;color:inherit;font-size:inherit;line-height:inherit}
+.studio-scale-guide .scale-guide-mood{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px}
+.scale-guide-mood>span{font-size:11px;text-transform:uppercase;letter-spacing:.055em;color:var(--mute)}
+.scale-guide-mood>strong{font-size:14px;color:var(--ink)}
+.studio-scale-guide .scale-guide-tones{font-size:12px}
+.studio-scale-guide details{margin-top:4px}
+.studio-scale-guide summary{cursor:pointer;font-weight:650;color:inherit;padding:6px 0;min-height:32px}
+.studio-scale-guide .scale-guide-name{display:block;margin-bottom:4px}
+#rustrip>.studio-scale-guide{flex:1 0 100%;margin:0;box-sizing:border-box}

@@ -1238,7 +1238,7 @@ function coachTheory(g){
 
 function theoryCard(s,i){
  const x=spec(s);
- return '<div class="ss-theory"><div class="ss-theory-head"><h3>'+esc(name(s))+'</h3>'+btn('demo','Hear '+(x.t.k==='c'?'arpeggio':'scale'),'','data-i="'+i+'"')+(x.t.k==='c'?btn('hear-chord','Hear chord','','data-i="'+i+'"'):'')+'</div><div class="ss-tiles" aria-label="Notes and scale degrees">'+x.notes.map((n,j)=>'<div '+(j===0?'class="ss-root"':'')+' id="study-demo-'+x.pcs[j]+'"><small>'+esc(x.degrees[j])+'</small><strong>'+esc(n)+'</strong></div>').join('')+'</div><p><b>Formula:</b> '+esc(x.degrees.join(' – '))+(x.t.k==='s'?'<br><b>Steps:</b> '+esc(intervalWords(x.t.iv))+' <span class="ss-muted">(W = whole, H = half)</span>':'<br><b>Semitones from root:</b> '+x.t.iv.join(' – '))+'</p>'+courseReference(x,getLesson(lessonId))+btn('map','Explore on full fretboard','','data-i="'+i+'"')+'</div>'
+ return '<div class="ss-theory"><div class="ss-theory-head"><h3>'+esc(name(s))+'</h3>'+btn('demo','Hear '+(x.t.k==='c'?'arpeggio':'scale'),'','data-i="'+i+'"')+(x.t.k==='c'?btn('hear-chord','Hear chord','','data-i="'+i+'"'):'')+'</div><div class="ss-tiles" aria-label="Notes and scale degrees">'+x.notes.map((n,j)=>'<div '+(j===0?'class="ss-root"':'')+' id="study-demo-'+x.pcs[j]+'"><small>'+esc(x.degrees[j])+'</small><strong>'+esc(n)+'</strong></div>').join('')+'</div><p><b>Formula:</b> '+esc(x.degrees.join(' – '))+(x.t.k==='s'?'<br><b>Steps:</b> '+esc(intervalWords(x.t.iv))+' <span class="ss-muted">(W = whole, H = half)</span>':'<br><b>Semitones from root:</b> '+x.t.iv.join(' – '))+'</p>'+(window.StudioScaleGuide?.render(x.t,x.notes,{compact:true})||'')+courseReference(x,getLesson(lessonId))+btn('map','Explore on full fretboard','','data-i="'+i+'"')+'</div>'
 }
 function songCards(ids){
  return ids.map(id=>{const s=suggestions[id];return '<div class="ss-song-suggestion"><strong>'+esc(s[0])+' <span class="ss-muted">· '+esc(s[1])+'</span></strong><p>'+esc(s[2])+'</p><div class="ss-actions">'+artistLink(s[0],s[1])+btn('save-suggestion','Open in library','','data-id="'+id+'"')+'</div></div>'}).join('')
@@ -1304,7 +1304,7 @@ function songScaleCard(s,{title=name(s),context='',fit='',button='Show on fretbo
   '<div class="ss-scale-formula"><span>Degree formula</span><strong>'+esc(s.degrees.join(' – '))+'</strong></div>'+
   (isChord?'<div class="ss-scale-formula"><span>Semitones between chord tones</span><strong>'+steps.join(' – ')+'</strong></div><div class="ss-scale-formula"><span>Semitones from root</span><strong>'+s.t.iv.join(' – ')+'</strong></div>':
   '<div class="ss-scale-formula"><span>Whole / half step rule</span><strong>'+esc(steps.map(stepLabel).join(' – '))+'</strong></div><div class="ss-scale-formula"><span>Fret distances (one string)</span><strong>'+steps.join(' – ')+'</strong></div>')+
-  (rule?'<p class="ss-scale-build"><strong>How to build it:</strong> '+esc(rule)+'</p>':'')+(fit?'<p class="ss-muted ss-scale-fit">'+esc(fit)+'</p>':'')+
+  (rule?'<p class="ss-scale-build"><strong>How to build it:</strong> '+esc(rule)+'</p>':'')+(window.StudioScaleGuide?.render(s.t,s.notes,{compact:true})||'')+(fit?'<p class="ss-muted ss-scale-fit">'+esc(fit)+'</p>':'')+
   (reference?(isChord?chordDiagram(s)+chordScaleReference(s,related):scaleTab(s)):'')+ (button?btn('scale',button,'','data-root="'+s.root+'" data-type="'+s.type+'"'):'')+'</div>';
 }
 function coachGuide(s,message=''){
@@ -1630,12 +1630,14 @@ function dailyFiles(s,plan){
 }
 function dailySetup(s,options,plan){
  const g=guideFor(s),p=g?stageProgress(s):[],active=g?dailyDefault(s):0;
+ const focused=plan?.specs?.[Number(dp.focus)];
  const noteOptions=dailyNotes(plan,dp.focus),limit=Math.min(24,Math.max(0,A.maxF())),open=A.open();
  const playable=new Set(dailyPositions(noteOptions,open,limit).map(n=>n.pc));
  const picked=dp.chosen===null?noteOptions.filter(n=>playable.has(n.pc)).map(n=>n.pc):dp.chosen.filter(n=>playable.has(n));
  return '<section class="ss-card dp-setup"><h2>Practice a song</h2><label>Choose a song<select id="dp-song" aria-label="Practice song" '+(dp.busy?'disabled':'')+'>'+state.songs.map(x=>'<option value="'+esc(x.id)+'" '+(x.id===s.id?'selected':'')+'>'+esc(x.title+' — '+(x.artist||'Unknown artist'))+'</option>').join('')+'</select></label>'+
  (options.length?'<label>Choose a section<select id="dp-section" aria-label="Practice section">'+options.map((o,i)=>'<option value="'+i+'" '+(i===dp.section?'selected':'')+'>'+esc((g?(p[i]===3?'✓ Mastered · ':i===active?'Next · ':'Review · '):'')+o.title)+'</option>').join('')+'</select></label>':'<p>No reviewed lesson or saved excerpt yet. Add a tab and recognized notes to the song library, or ask for a personalized song guide.</p>')+
  (plan?'<div class="dp-section-ref"><small>Today’s tab section</small><strong>'+esc(plan.ref)+'</strong><span>'+esc(plan.tempo)+'</span></div><label>Note focus<select id="dp-focus" aria-label="Note focus"><option value="all" '+(dp.focus==='all'?'selected':'')+'>Recommended: '+esc(plan.reviewed?'scale + relevant chord tones':'recognized scales')+'</option>'+plan.specs.map((sp,i)=>'<option value="'+i+'" '+(dp.focus===String(i)?'selected':'')+'>'+esc(sp.t.k==='c'?chordName(sp)+' chord tones':name(sp))+'</option>').join('')+'</select></label>'+
+ (focused?(window.StudioScaleGuide?.render(focused.t,focused.notes,{compact:true})||''):'')+
  '<div class="dp-note-pick" aria-label="Choose notes to practice">'+noteOptions.map(n=>'<label class="dp-note-chip '+(n.chord?'chord':'')+'"><input type="checkbox" data-dp-note="'+n.pc+'" '+(picked.includes(n.pc)?'checked':'')+' '+(!playable.has(n.pc)?'disabled':'')+'><span>'+esc(n.note)+'</span></label>').join('')+'</div><small class="ss-muted">Gold = chord tone in this section. Note drill uses your selected tuning, frets 0–'+limit+'. '+(playable.size<noteOptions.length?'Some notes are unavailable in this range; adjust settings if needed.':'')+'</small><div class="dp-preview"><div><b>1 · Notes (4 min)</b><small>Find and play the selected pitches.</small></div><div><b>2 · Chords &amp; technique (4 min)</b><small>'+esc(plan.title)+'</small></div><div><b>3 · Tab loops (8 min)</b><small>'+esc(plan.ref)+'</small></div></div>'+dpBtn('start','Start song practice','primary',!picked.length?'disabled':'')+(!noteOptions.length?'<p class="ss-muted">No reliable note set yet. Add recognized notes or a reviewed lesson first.</p>':''):'')+
  '<div class="ss-actions">'+dpBtn('library','Open song lesson')+'</div>'+dailyFiles(s,plan)+'</section>';
 }

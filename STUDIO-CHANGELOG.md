@@ -103,3 +103,8 @@ Based on the original GitHub main commit 3bb051216bfcb04ac402bbf393a2215d9dcb30e
 - Continue to the section-specific chord/technique drill and exact page/measure loop references from the reviewed guide. Log a clean pass or repeat using existing song mastery; finishing increments daily practice sessions and streak without altering the old general practice level.
 - Access saved original PDFs/images from daily practice; attach originals directly once to the device-local library. PDF previews attempt to start at the relevant page. Do not bundle licensed or private source files into the public repository.
 - Preserve the original general seven-step routine under a disclosure. No saved song/attachment migration; bump cache to v52.
+
+## Studio 3.6 — understand the sound of every scale
+- Add original musical mood, practical chord/progression use cases, defining degrees with actual notes in the chosen key, and short ear-training experiments for all 15 scales.
+- Expand the Scale rules reference; display compact scale guides on the fretboard map (including comparisons), scale lessons, song theory cards and daily practice's individual scale selection.
+- Explain moods as tendencies, harmonic context as essential, and distinguish modal colors from parallel major or minor. No new saved data or progress migration; bump offline cache to v53.
