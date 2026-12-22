@@ -113,3 +113,9 @@ Based on the original GitHub main commit 3bb051216bfcb04ac402bbf393a2215d9dcb30e
 - Add a four-color pitch-membership gauge: first scale only, second scale only, shared notes and outside both. The reviewed Muse tab has 985 printed fret-note occurrences and a four-moment harmonic explanation; only aggregate counts and original explanatory text are published, not the licensed PDF.
 - Add an on-device annotated PDF viewer for saved tab PDFs in the song library and daily practice. Choose two roots/scales, tuning and capo/down-tuning adjustment; scan embedded fret glyphs, display approximate color overlays and per-page / all-readable-page gauges, and cache the analysis alongside the local attachment. Image-only or unlocated notes are excluded, and bend targets, rests and elapsed time are not inferred.
 - Old files and progress remain unchanged. Bump offline cache to v54.
+
+## Studio 3.8 — Scale & chord builder
+- Added a new game and a direct Practice tile. Build any of the existing scale or chord formulas one degree at a time.
+- Guided mode shows pitch labels and Recall mode removes unearned labels. Select a string/fret, name the pitch, then check both. Accepted degrees are marked; hints and errors do not count toward a clean mastery round.
+- Switch strings when possible, or turn that challenge off. The game uses all strings, the configured fret range, and a selectable tuning for guitar or either ukulele. Any octave counts; this is degree location rather than a fixed ascending fingering or simultaneous chord shape.
+- Persist three-clean-Recall-round mastery per tuning, root, formula, fret range and string-switch setting. Include progress in the existing backup export/import. Keep all existing games and user data. Offline cache v55.
