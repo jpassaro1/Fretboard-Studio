@@ -125,3 +125,9 @@ Based on the original GitHub main commit 3bb051216bfcb04ac402bbf393a2215d9dcb30e
 - Add an advanced two-octave range with consecutive pitches, octave checkpoints and indicated hand position shifts. When a complete path is unavailable, explain how to adjust range or tuning; never skip pitches.
 - Build a real chord voicing string by string, including repeated degrees and muted strings. Prefer common open shapes in standard guitar tuning; search complete low-stretch shapes in other tunings. Let the player hear the actual completed fingering or strummed chord. No incomplete extended voicing is silently substituted.
 - Preserve prior game data; use separate mastery for the new playable exercises. Offline cache v56.
+
+## Studio 4.0 — whole-neck scale discovery
+- Add Whole neck as a third scale range, defaulting to frets 0–12 independently of the ordinary drill range; choose 0–5, 0–7, 0–12, 0–15, 0–17 or 0–22.
+- Find every scale-note location once, in any octave or string, and name it. Guided and Recall both work; solved notes retain note and degree labels, with roots distinguished in brass.
+- Focus by string, degree or fret region before attempting free search. Fret-region jump buttons show coverage counts and enable practicing 5–8 followed by 0–4. Counts per degree, region and overall location update as you find notes.
+- Keep separate mastery and recent in-progress maps per range/focus/tuning, included in backups. Prior one-/two-octave and chord exercises unchanged. Offline cache v57.

@@ -663,3 +663,23 @@ body.m-games.g-builder #studio-work .bar,body.m-games.g-builder #neckwrap,body.m
 .sb-plan-detail{margin-top:-4px!important;margin-bottom:10px!important}
 .sb-degree.complete.current{border-color:var(--brass);box-shadow:0 0 0 1px var(--brass)}
 .sb-chord-tab b{font-family:monospace;color:var(--brass);letter-spacing:1px}
+
+/* Studio 4.0: whole-neck discovery, regional navigation and progress. */
+.sb-mapsettings{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#211a15;border:1px solid var(--line);border-radius:10px;padding:10px}
+.sb-mapsettings label{display:flex;gap:7px;align-items:center;color:var(--mute);font-size:13px;min-width:0}
+.sb-mapsettings select{font-size:14px;min-height:44px;min-width:0;max-width:100%}
+.sb-mapsettings small{color:var(--mute);font-size:12px;flex:1 0 100%}
+.sb-zonebar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.sb-zone{flex:1 1 58px;min-height:44px;border:1px solid #67503b;background:#2b2119;color:var(--ink);border-radius:8px;padding:5px 6px;font:600 14px Barlow,sans-serif;cursor:pointer}
+.sb-zone small{display:block;color:var(--mute);font-size:12px;font-weight:500}
+.sb-zone[aria-pressed=true]{border:2px solid var(--brass);background:#44301d;padding:4px 5px}
+.sb-zone.complete{background:#284333;border-color:#5b996d}.sb-zone.complete small{color:#d4f3dc}
+.sb-whole-board .sb-string,.sb-whole-board .sb-axis:first-child{position:sticky;left:0;z-index:3;background:#201813}
+.sb-whole-board .sb-string.sb-target{background:#4b3623}
+.sb-whole-board .sb-fret.solved span{height:36px;min-width:34px;display:flex;flex-direction:column;justify-content:center;line-height:1.04;font-size:13px;gap:1px}
+.sb-whole-board .sb-fret.solved span small{font-size:10px;line-height:1.1;color:#e0f7e5}
+.sb-whole-board .sb-fret.sb-root span{background:#d8a45e;color:#21160e}
+.sb-whole-board .sb-fret.sb-root span small{color:#39261c}
+.sb-whole-board .sb-fret:disabled{cursor:default}
+.sb-degree .sb-degree-count{margin-top:2px;font-size:11px;font-variant-numeric:tabular-nums}
+@media(max-width:580px){.sb-mapsettings{gap:6px}.sb-mapsettings label{flex:1 1 100%;justify-content:space-between}.sb-mapsettings select{flex:1;max-width:72%}.sb-octave{width:100%}.sb-octave select{flex:1;min-width:0}}
