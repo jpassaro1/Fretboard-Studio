@@ -119,3 +119,9 @@ Based on the original GitHub main commit 3bb051216bfcb04ac402bbf393a2215d9dcb30e
 - Guided mode shows pitch labels and Recall mode removes unearned labels. Select a string/fret, name the pitch, then check both. Accepted degrees are marked; hints and errors do not count toward a clean mastery round.
 - Switch strings when possible, or turn that challenge off. The game uses all strings, the configured fret range, and a selectable tuning for guitar or either ukulele. Any octave counts; this is degree location rather than a fixed ascending fingering or simultaneous chord shape.
 - Persist three-clean-Recall-round mastery per tuning, root, formula, fret range and string-switch setting. Include progress in the existing backup export/import. Keep all existing games and user data. Offline cache v55.
+
+## Studio 3.9 — playable scale paths and chord shapes
+- Replace pitch-class jumps with a concrete ascending fingering from the root to its octave. Prefer neighboring strings, open/low positions, one-finger-per-fret windows and minimal shifts. Show the next string; distinguish correct pitch in the wrong octave from the chosen fingering.
+- Add an advanced two-octave range with consecutive pitches, octave checkpoints and indicated hand position shifts. When a complete path is unavailable, explain how to adjust range or tuning; never skip pitches.
+- Build a real chord voicing string by string, including repeated degrees and muted strings. Prefer common open shapes in standard guitar tuning; search complete low-stretch shapes in other tunings. Let the player hear the actual completed fingering or strummed chord. No incomplete extended voicing is silently substituted.
+- Preserve prior game data; use separate mastery for the new playable exercises. Offline cache v56.

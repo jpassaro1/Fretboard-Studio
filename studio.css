@@ -650,3 +650,16 @@ body.m-games.g-builder #studio-work .bar,body.m-games.g-builder #neckwrap,body.m
 .sb-review{margin-top:12px}.sb-review>div:not(.sb-actions){display:flex;gap:6px;flex-wrap:wrap;margin:7px 0}.sb-review>div>span{display:grid;gap:3px;background:#1e1915;border:1px solid var(--line);border-radius:8px;padding:7px 9px}.sb-review small{font-size:12px;color:var(--mute)}
 .sb-mastery{display:flex;align-items:center;justify-content:space-between;gap:10px}.sb-mastery small{display:block;color:var(--mute);font-size:12px}.sb-mastery-dots{display:flex;gap:6px;flex:none}.sb-mastery-dots i{width:18px;height:18px;border-radius:50%;border:1px solid #8a745c;background:#352a21}.sb-mastery-dots i.on{background:var(--ok);border-color:var(--ok)}
 @media(max-width:580px){.sb-settings{grid-template-columns:1.5fr .65fr}.sb-field:last-child{grid-column:1/-1}.sb-modes .seg{width:100%;flex-wrap:nowrap}.sb-modes .seg button{font-size:12px;padding:7px}.sb-rule,.sb-task,.sb-mastery{padding:10px}.sb-boardscroll{padding:2px}.sb-board{grid-template-columns:30px repeat(var(--frets),minmax(42px,1fr));min-width:calc(30px + var(--frets)*42px)}.sb-string{gap:2px}.sb-string b{font-size:13px}.sb-fret{height:43px}.sb-notes{grid-template-columns:repeat(6,minmax(0,1fr))}.sb-answerhead{align-items:flex-start}.sb-degree{min-width:35px;flex-basis:35px}}
+
+/* Studio 3.9: playable fingerings and octave routes */
+.sb-octave{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:13px}
+.sb-octave select{min-height:44px;max-width:100%;font-size:14px}
+.sb-string.sb-target{color:#ffcf91;background:#4b3623;border-radius:5px}
+.sb-string.sb-target b{color:#ffcf91}
+.sb-fret.sb-target{background:linear-gradient(125deg,#67432c,#493026)}
+.sb-fret.sb-target.sb-open{background:#413327}
+.sb-string.sb-muted-string,.sb-fret.sb-muted-string{opacity:.38}
+.sb-string small{font-size:14px;color:var(--bad)}
+.sb-plan-detail{margin-top:-4px!important;margin-bottom:10px!important}
+.sb-degree.complete.current{border-color:var(--brass);box-shadow:0 0 0 1px var(--brass)}
+.sb-chord-tab b{font-family:monospace;color:var(--brass);letter-spacing:1px}
