@@ -426,7 +426,7 @@ body.m-key #neckwrap,body.m-key #staff,body.m-key #hear,body.m-guide #neckwrap,b
 .gdcard>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.gdcard b{font:700 21px "Barlow Condensed",sans-serif}.gdcard small{color:var(--mute);font-size:12px}
 .gdcard p{margin:4px 0}.gdcard ul{margin:4px 0 8px;padding-left:20px;font-size:14px}.gdcard ul li{margin:2px 0}
 </style>
-<link rel="stylesheet" href="studio.css?v=59">
+<link rel="stylesheet" href="studio.css?v=60">
 </head>
 <body class="m-name" data-stage="studio">
 <div class="wrap">
@@ -539,7 +539,7 @@ body.m-key #neckwrap,body.m-key #staff,body.m-key #hear,body.m-guide #neckwrap,b
         <button class="btn" data-a4="-1" aria-label="Lower reference pitch">−</button><span id="tua4" class="bpmv"></span><button class="btn" data-a4="1" aria-label="Raise reference pitch">+</button></div>
     </div>
     <div id="gmbar">
-      <div class="seg" id="gmsel" role="group" aria-label="Game"><button data-g="builder">Scale &amp; chord builder</button><button data-g="navigator">Chord Tone Navigator</button><button data-g="octaves">Octave shapes</button><button data-g="sixty">60-second challenge</button><button data-g="call">Call and response</button><button data-g="ear">Chord ear</button></div>
+      <div class="seg" id="gmsel" role="group" aria-label="Game"><button data-g="builder">Scale &amp; chord builder</button><button data-g="navigator">Chord Tone Navigator</button><button data-g="octaves">Octave shapes</button><button data-g="dexterity">Technique &amp; dexterity</button><button data-g="sixty">60-second challenge</button><button data-g="call">Call and response</button><button data-g="ear">Chord ear</button></div>
       <div class="seg" id="gmear"><div class="seg" id="earlvl" role="group" aria-label="Level"><button data-v="1">Level 1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button></div><button class="btn primary" id="earplay">▶ New chord</button></div>
       <div class="seg" id="gm60"><div class="seg" id="gmtask" role="group" aria-label="Challenge type"><button data-t="name">Name it</button><button data-t="find">Find it</button></div><button class="btn primary" id="gmgo">Start</button></div>
       <div class="seg" id="gmcr"><select id="crkey" aria-label="Key"></select><button class="btn primary" id="crplay">▶ New lick</button><button class="btn" id="crmic">Listen</button>
@@ -548,6 +548,7 @@ body.m-key #neckwrap,body.m-key #staff,body.m-key #hear,body.m-guide #neckwrap,b
     <div id="studio-builder"></div>
     <div id="studio-chordnav"></div>
     <div id="studio-octaves"></div>
+    <div id="studio-dexterity"></div>
     <div id="sobar">
       <select id="solist" aria-label="Choose a solo"></select>
       <div class="seg"><select id="sokey" aria-label="Key"></select>
@@ -736,7 +737,7 @@ body.m-key #neckwrap,body.m-key #staff,body.m-key #hear,body.m-guide #neckwrap,b
   <button data-studio-page="settings" aria-label="Settings and backup"><span aria-hidden="true">⚙</span>Settings</button>
 </div></nav>
 
-<script src="studio-plus.js?v=59"></script>
+<script src="studio-plus.js?v=60"></script>
 <script src="key-screenshot.js?v=54"></script>
 <script src="studio-gear.js?v=47"></script>
 <script src="studio-scales.js?v=53"></script>
@@ -745,6 +746,7 @@ body.m-key #neckwrap,body.m-key #staff,body.m-key #hear,body.m-guide #neckwrap,b
 <script src="studio-builder.js?v=57"></script>
 <script src="studio-chordnav.js?v=58"></script>
 <script src="studio-octaves.js?v=59"></script>
+<script src="studio-dexterity.js?v=60"></script>
 <script>
 {
 const OPEN=[40,45,50,55,59,64], SN=['Low E','A','D','G','B','High E'], SL=['E','A','D','G','B','e'], TUNINGS=[];
@@ -2326,12 +2328,13 @@ function syncGm(){
 }
 function gmIdle(){gmStop();if(CR.phase==='playing')CR.phase='turn';dots=S.gm.g==='call'&&CR.shown?dots:[];$('fb').className='';
   $('fb').textContent=S.gm.g==='sixty'?'Answer as many as you can in 60 seconds. Wrong answers cost time, not points.':S.gm.g==='ear'?'Tap New chord, listen, then pick its type. Each type has its own feel.':'Listen to the lick, then play it back on your guitar.';
-  if(S.gm.g==='ear')setTimeout(renderEar,0);if(S.gm.g==='builder'){micStop();StudioBuilder.mount()}if(S.gm.g==='navigator'){micStop();StudioChordNav.mount()}if(S.gm.g==='octaves'){micStop();StudioOctaves.mount()}
+  if(S.gm.g==='ear')setTimeout(renderEar,0);if(S.gm.g==='builder'){micStop();StudioBuilder.mount()}if(S.gm.g==='navigator'){micStop();StudioChordNav.mount()}if(S.gm.g==='octaves'){micStop();StudioOctaves.mount()}if(S.gm.g==='dexterity'){micStop();StudioDexterity.mount()}else StudioDexterity.pause()
   $('crtab').innerHTML=S.gm.g==='call'&&CR.shown?crTab():'';syncGm();render()}
 function gmPrompt(){
   if(S.gm.g==='builder')return['<span>Build a scale or chord</span>','Use the interval rule to find and name every degree.'];
   if(S.gm.g==='navigator')return['<span>Chord Tone Navigator</span>','Find roots, thirds and fifths as the harmony changes.'];
   if(S.gm.g==='octaves')return['<span>Octave shapes</span>','Find every copy of a note and learn movable octave shapes.'];
+  if(S.gm.g==='dexterity')return['<span>Technique &amp; dexterity</span>','Play progressively challenging original finger exercises.'];
   if(S.gm.g==='sixty'){
     if(GM.on&&GM.Q)return[S.gm.task==='name'?`<small>60-second challenge</small><span>${SN[GM.Q.s]} string · ${GM.Q.f?'fret '+GM.Q.f:'open'}</span>`
       :`<small>60-second challenge</small><span>Find <b class="big">${nm(GM.Q.pc)}</b> on the ${SN[GM.Q.s]} string</span>`,gmStats()];
@@ -3516,6 +3519,7 @@ function scanRender(){
   $('tbscanmsg').textContent=SCAN.msg}
 
 function go(){
+  if(S.mode!=='games'||S.gm.g!=='dexterity')StudioDexterity.pause();
   if(S.mode!=='lessons')StudioStudy.pause();
   kfInit();gdInit();spInit();ruInit();tbInit();lsInit();scanInit();renderKeys();$('next').hidden=true;staffNotes=[];cur=[];
   document.querySelectorAll('#keys button').forEach(b=>b.className='');
@@ -3571,7 +3575,7 @@ $('strs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
   S.str[s]=S.str[s]?0:1;if(!S.str.some(Boolean))S.str[s]=1;changed()});
 $('inst').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.inst===S.inst||!INSTS[b.dataset.inst])return;setInst(b.dataset.inst)});
 function setInst(id){
-  StudioStudy.pause();
+  StudioDexterity.pause();StudioStudy.pause();
   try{micStop();tpStop();bkStop();tbStop();if(typeof kpStop==='function')kpStop();if(typeof ctStop==='function')ctStop()}catch(e){}
   save(STK(),ST);S.inst=id;applyInst();ST=load(STK())||{};Object.assign(sess,{ok:0,n:0,streak:0,best:0,t:0});
   if(!TUNINGS.some(t=>t.id===S.tu.t))S.tu.t='std';S.tu.str=-1;
@@ -3611,7 +3615,7 @@ $('reset').addEventListener('click',e=>{const b=e.currentTarget;
   Object.assign(TS,{ok:0,n:0,streak:0,best:0});go()});
 
 $('bcopy').addEventListener('click',()=>{
-  const txt=JSON.stringify({app:'fretboard-trainer',v:1,saved:new Date().toISOString(),settings:TD?TD.saved:S,stats:ST,today:TDY,games:GB,tabs:TBS,lessons:{done:LS.done,cur:LS.cur},studio:StudioPlus.backup(),study:StudioStudy.backup(),builder:StudioBuilder.backup(),chordnav:StudioChordNav.backup(),octaves:StudioOctaves.backup()});
+  const txt=JSON.stringify({app:'fretboard-trainer',v:1,saved:new Date().toISOString(),settings:TD?TD.saved:S,stats:ST,today:TDY,games:GB,tabs:TBS,lessons:{done:LS.done,cur:LS.cur},studio:StudioPlus.backup(),study:StudioStudy.backup(),builder:StudioBuilder.backup(),chordnav:StudioChordNav.backup(),octaves:StudioOctaves.backup(),dexterity:StudioDexterity.backup()});
   $('btext').value=txt;
   const done=()=>{$('bmsg').textContent='Copied. Paste it into Notes or a message to yourself to keep it safe.'};
   try{navigator.clipboard.writeText(txt).then(done,()=>{$('btext').select();$('bmsg').textContent='Copy the text in the box above and keep it somewhere safe.'})}
@@ -3633,7 +3637,7 @@ $('brest').addEventListener('click',()=>{
     const mt=x.mt;if(mt&&typeof mt==='object'){if(Number.isInteger(mt.bpm)&&mt.bpm>=30&&mt.bpm<=250)S.mt.bpm=mt.bpm;if(TSIGS.some(t=>t[0]===mt.sig))S.mt.sig=mt.sig;
       if([1,2,3,4].includes(mt.sub))S.mt.sub=mt.sub;if(bool(mt.acc))S.mt.acc=mt.acc}
     const tu=x.tu;if(tu&&typeof tu==='object'){if(TUNINGS.some(t=>t.id===tu.t))S.tu.t=tu.t;if(['auto','chrom'].includes(tu.mode))S.tu.mode=tu.mode;if(Number.isInteger(tu.a4)&&tu.a4>=430&&tu.a4<=450)S.tu.a4=tu.a4}
-    const gm=x.gm;if(gm&&typeof gm==='object'){if(['sixty','call','ear','builder','navigator','octaves'].includes(gm.g))S.gm.g=gm.g;if(['name','find'].includes(gm.task))S.gm.task=gm.task;if(Number.isInteger(gm.key)&&gm.key>=0&&gm.key<12)S.gm.key=gm.key}
+    const gm=x.gm;if(gm&&typeof gm==='object'){if(['sixty','call','ear','builder','navigator','octaves','dexterity'].includes(gm.g))S.gm.g=gm.g;if(['name','find'].includes(gm.task))S.gm.task=gm.task;if(Number.isInteger(gm.key)&&gm.key>=0&&gm.key<12)S.gm.key=gm.key}
     const so=x.so;if(so&&typeof so==='object'){if(SOLOS.some(s=>s.id===so.id))S.so.id=so.id;if(Number.isInteger(so.key)&&so.key>=0&&so.key<12)S.so.key=so.key;
       if([0.5,0.75,1].includes(so.speed))S.so.speed=so.speed;if(bool(so.back))S.so.back=so.back;if(bool(so.loop))S.so.loop=so.loop}
     if(x.gt&&['string','any','staff'].includes(x.gt.tgt))S.gt.tgt=x.gt.tgt;
@@ -3669,7 +3673,7 @@ $('brest').addEventListener('click',()=>{
     if(g.minute&&typeof g.minute==='object'){for(const [k,v] of Object.entries(g.minute))if(/^[A-Za-z0-9#-]{1,20}$/.test(k)&&I(v))GB.minute[k]=v}if(I(g.crBest)&&g.crBest<=6)GB.crBest=g.crBest;save('fbstudio-beta-games',GB)}
   if(d.tabs&&typeof d.tabs==='object'){const nt=tbClean(d.tabs);if(nt.list.length){const have=new Set(TBS.list.map(x=>x.id));nt.list.forEach(x=>{if(!have.has(x.id))TBS.list.push(x)});TBS.list=TBS.list.slice(0,100);if(!TBS.cur)TBS.cur=TBS.list[0].id;tbSave()}}
   if(d.lessons&&typeof d.lessons==='object'&&d.lessons.done&&typeof d.lessons.done==='object'){for(const k of Object.keys(d.lessons.done))if(LSN.some(l=>l.id===k))LS.done[k]=1;lsSave()}
-  if(d.studio)StudioPlus.restore(d.studio);if(d.study)StudioStudy.restore(d.study);if(d.builder)StudioBuilder.restore(d.builder);if(d.chordnav)StudioChordNav.restore(d.chordnav);if(d.octaves)StudioOctaves.restore(d.octaves);
+  if(d.studio)StudioPlus.restore(d.studio);if(d.study)StudioStudy.restore(d.study);if(d.builder)StudioBuilder.restore(d.builder);if(d.chordnav)StudioChordNav.restore(d.chordnav);if(d.octaves)StudioOctaves.restore(d.octaves);if(d.dexterity)StudioDexterity.restore(d.dexterity);
   $('bmsg').textContent=`Restored ${Object.keys(clean).length} practice records.`;$('btext').value='';
   syncSettings();go();
 });
@@ -3701,9 +3705,9 @@ function studioRoute(m,view){
  if(['tuner','metro','guide'].includes(m))return 'tools';
  return 'practice';
 }
-function studioTitle(m,view){if(m==='games'&&(view||S.gm.g)==='octaves')return 'Octave shapes';if(m==='games'&&(view||S.gm.g)==='navigator')return 'Chord Tone Navigator';if(m==='games'&&(view||S.gm.g)==='builder')return 'Scale & chord builder';return m==='map'?((STUDIO_MAP[view||S.mp.show]||STUDIO_MODES.map)[0]):(STUDIO_MODES[m]||['Practice'])[0]}
+function studioTitle(m,view){if(m==='games'&&(view||S.gm.g)==='dexterity')return 'Technique & dexterity';if(m==='games'&&(view||S.gm.g)==='octaves')return 'Octave shapes';if(m==='games'&&(view||S.gm.g)==='navigator')return 'Chord Tone Navigator';if(m==='games'&&(view||S.gm.g)==='builder')return 'Scale & chord builder';return m==='map'?((STUDIO_MAP[view||S.mp.show]||STUDIO_MODES.map)[0]):(STUDIO_MODES[m]||['Practice'])[0]}
 function studioTile(m,view){
- const t=m==='games'&&view==='octaves'?['Octave shapes','Find every copy of a note across the neck','↕']:m==='games'&&view==='navigator'?['Chord Tone Navigator','Find roots, thirds and fifths as chords change','△']:m==='games'&&view==='builder'?['Scale & chord builder','Playable fingerings · guided or blank neck','＋']:view?STUDIO_MAP[view]:STUDIO_MODES[m];if(!t)return '';
+ const t=m==='games'&&view==='dexterity'?['Technique & dexterity','Five-minute warm-ups · clean notes and timing','✦']:m==='games'&&view==='octaves'?['Octave shapes','Find every copy of a note across the neck','↕']:m==='games'&&view==='navigator'?['Chord Tone Navigator','Find roots, thirds and fifths as chords change','△']:m==='games'&&view==='builder'?['Scale & chord builder','Playable fingerings · guided or blank neck','＋']:view?STUDIO_MAP[view]:STUDIO_MODES[m];if(!t)return '';
  return `<button class="studio-tile" data-studio-tool="${m}"${view?` data-studio-view="${view}"`:''}><span class="tile-icon" aria-hidden="true">${t[2]}</span><span><strong>${t[0]}</strong><small>${t[1]}</small></span><span class="tile-chevron" aria-hidden="true">›</span></button>`;
 }
 function studioGroup(title,items,wide=false){
@@ -3725,7 +3729,7 @@ function studioRefresh(){
  $('studio-resume').innerHTML=`<div><span>${last.mode==='lessons'?'Your course':'Last opened'}</span><strong>${studioTitle(last.mode,last.view)}</strong></div><button class="chip" data-studio-tool="${last.mode}"${(last.mode==='map'||last.mode==='games')&&last.view?` data-studio-view="${last.view}"`:''}>Continue</button>`;
  $('studio-quick').innerHTML=studioTile('name')+studioTile('map','scale')+studioTile('tuner')+studioTile('metro');
  $('studio-explore-list').innerHTML=studioGroup('Fretboard library',[['map','notes'],['map','scale'],['map','shapes'],['map','build'],...(isGtr()?[['map','short'],['map','caged'],['map','triads']]:[]),['map','keys'],['games','octaves'],['games','navigator']])+studioGroup('Music theory',['rules','theory','key'])+studioSongLibraryTile();
- $('studio-practice-list').innerHTML=studioGroup('Guided learning',['today','lessons'])+studioSongLibraryTile()+studioGroup('Fretboard drills',[['games','builder'],['games','octaves'],['games','navigator'],'name','find','steps','read','tempo'])+studioGroup('Play & create',['guitar',...(isGtr()?['solos']:[]),'tabs'])+studioGroup('Rhythm & ear',['chords','games']);
+ $('studio-practice-list').innerHTML=studioGroup('Guided learning',[['games','dexterity'],'today','lessons'])+studioSongLibraryTile()+studioGroup('Fretboard drills',[['games','builder'],['games','octaves'],['games','navigator'],'name','find','steps','read','tempo'])+studioGroup('Play & create',['guitar',...(isGtr()?['solos']:[]),'tabs'])+studioGroup('Rhythm & ear',['chords','games']);
  $('studio-tools-list').innerHTML=studioGroup('On your instrument',['tuner','metro'])+studioGroup('Studio reference',['key','tabs','guide'])+studioSongLibraryTile();
  $('studio-progress-list').innerHTML=studioGroup('Review your skills',[['map','progress'],'lessons','today'],true);StudioPlus.refresh();
 }
@@ -3737,7 +3741,7 @@ function studioSyncWork(){
  const opts=views.map(b=>`<option value="${b.dataset.v}">${b.textContent}</option>`).join('');
  if(picker.dataset.opts!==opts){picker.innerHTML=opts;picker.dataset.opts=opts}picker.value=S.mp.show;
  $('studio-work-title').textContent=studioTitle(S.mode);
- $('studio-inst').textContent=IN().n;const fretQuick=$('studio-fret-quick');if(fretQuick){fretQuick.textContent='Drill frets: 0–'+S.maxF;fretQuick.hidden=S.mode==='games'&&['navigator','octaves'].includes(S.gm.g)||!['name','find','read','steps','guitar','tempo','games','today'].includes(S.mode)}StudioPlus.sync();
+ $('studio-inst').textContent=IN().n;const fretQuick=$('studio-fret-quick');if(fretQuick){fretQuick.textContent='Drill frets: 0–'+S.maxF;fretQuick.hidden=S.mode==='games'&&['navigator','octaves','dexterity'].includes(S.gm.g)||!['name','find','read','steps','guitar','tempo','games','today'].includes(S.mode)}StudioPlus.sync();
  if(document.body.dataset.stage==='work'){studioReturn=studioRoute(S.mode);studioNavActive(studioReturn);if(!TD){studioLast={mode:S.mode,view:S.mode==='map'?S.mp.show:S.mode==='games'?S.gm.g:undefined};save('fbstudio-beta-studio-last',studioLast)}}
 }
 function studioEnterWork(m){
@@ -3747,7 +3751,7 @@ function studioEnterWork(m){
 function studioPause(){
  StudioStudy.pause();
  if(TD){if(!confirm('End this guided practice session and return to the studio?'))return false;tdEnd(false)}
- clearTimeout(timer);micStop();tpStop();bkOff();kpStop();gmStop();ctStop();mStop();soloStop();tbStop();return true;
+ StudioDexterity.pause();clearTimeout(timer);micStop();tpStop();bkOff();kpStop();gmStop();ctStop();mStop();soloStop();tbStop();return true;
 }
 function studioShow(page){
  const stage=document.body.dataset.stage;
@@ -3764,7 +3768,7 @@ function studioOpenSettings(){
 function studioLaunch(m,view){
  if(!STUDIO_MODES[m])return;
  if(TD&&m!==S.mode&&!confirm('End this guided practice session?'))return;
- if(m==='games'&&['builder','navigator','octaves','sixty','call','ear'].includes(view))S.gm.g=view;else if(m==='map'&&view)S.mp.show=view;else if(m==='map'&&S.mp.show==='progress')S.mp.show='scale';
+ if(m==='games'&&['builder','navigator','octaves','dexterity','sixty','call','ear'].includes(view))S.gm.g=view;else if(m==='map'&&view)S.mp.show=view;else if(m==='map'&&S.mp.show==='progress')S.mp.show='scale';
  setMode(m);if(m!=='name')window.scrollTo(0,0);
 }
 function studioInit(){
@@ -3793,11 +3797,12 @@ StudioBuilder.init({types:TYPES,inst:()=>S.inst,tunings:()=>TUNINGS,tuner:()=>S.
  rootName:(id,r)=>rootName(TT(id),r),spell:(id,r)=>spell(TT(id),r),play:pluck,sequence:playSeq,strum,voicings:(type,root,max)=>chordVoicings(type,root,max),answer:ok=>StudioPlus.logAnswer(ok)});
 StudioOctaves.init({inst:()=>S.inst,tunings:()=>TUNINGS,tuner:()=>S.tu.t,flip:()=>!!S.flip,lefty:()=>!!S.lefty,flat:()=>S.acc==='flat',play:pluck,answer:ok=>StudioPlus.logAnswer(ok)});
 StudioChordNav.init({inst:()=>S.inst,tunings:()=>TUNINGS,tuner:()=>S.tu.t,flip:()=>!!S.flip,lefty:()=>!!S.lefty,flat:()=>S.acc==='flat',play:pluck,strum,answer:ok=>StudioPlus.logAnswer(ok)});
+StudioDexterity.init({inst:()=>S.inst,tunings:()=>TUNINGS,tuner:()=>S.tu.t,flip:()=>!!S.flip,lefty:()=>!!S.lefty,flat:()=>S.acc==='flat',play:pluck,detect:detectPitch,unlock:audioOn,click:accent=>{if(ac)clickAt(ac.currentTime,accent)}});
 syncSettings();go();studioInit();
 StudioPlus.init({
  isGtr, instId:()=>S.inst, instName:()=>IN().n, draw,
- tile:studioTile,toolInfo:(m,v)=>m==='games'&&v==='octaves'?['Octave shapes','Find every copy of a note across the neck','↕']:m==='games'&&v==='navigator'?['Chord Tone Navigator','Find roots, thirds and fifths as chords change','△']:v?STUDIO_MAP[v]:STUDIO_MODES[m],
- currentKey:()=>S.mode==='map'?'map:'+S.mp.show:S.mode==='games'&&['navigator','octaves'].includes(S.gm.g)?'games:'+S.gm.g:S.mode,
+ tile:studioTile,toolInfo:(m,v)=>m==='games'&&v==='dexterity'?['Technique & dexterity','Five-minute warm-ups · clean notes and timing','✦']:m==='games'&&v==='octaves'?['Octave shapes','Find every copy of a note across the neck','↕']:m==='games'&&v==='navigator'?['Chord Tone Navigator','Find roots, thirds and fifths as chords change','△']:v?STUDIO_MAP[v]:STUDIO_MODES[m],
+ currentKey:()=>S.mode==='map'?'map:'+S.mp.show:S.mode==='games'&&['navigator','octaves','dexterity'].includes(S.gm.g)?'games:'+S.gm.g:S.mode,
  switchInstrument(id){if(!Object.hasOwn(INSTS,id))return false;if(id===S.inst)return true;
  if(TD){if(!confirm('Switch instrument and end this guided session?'))return false;tdEnd(false)}
  setInst(id);studioRefresh();return true}
