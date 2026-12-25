@@ -135,3 +135,8 @@ Based on the original GitHub main commit 3bb051216bfcb04ac402bbf393a2215d9dcb30e
 ## Studio 4.1 — Chord Tone Navigator
 - Explore all seven diatonic triads in 12 major or natural minor keys. The fretboard distinguishes the chord root, chord tones and other key notes. Hear the chord and tap any fret to identify its function. Choose a fret region, whole range, instrument tuning, free chord or common example progression. Manual chord changes show shared tones. Guided and blank-neck quizzes ask for root, third and fifth, recording accuracy locally and in the existing daily goal. Backups include Navigator settings and lifetime scores.
 - Add Practice and Explore shortcuts, search/pinning, and resume support; refresh offline assets.
+
+## Studio 4.2 — octave shapes
+- New Practice and Explore tool: drill movable octave shapes with a fixed or random note and a known starting fret. Learn the shape in either direction; practice two-string diagonals, same-string 12-fret jumps, outer-string two-octave patterns and adjacent-string unisons. Derive exact pitch relationships from the selected tuning, including alternate tunings and ukulele.
+- Find every copy starts from a selectable anchor, asks the player to identify every other fret/string location with the same pitch class, and labels each found note by its octave displacement (or unison). Feedback relates new locations to the nearest known note.
+- Guided and blank-neck recall; selectable range up to fret 22; independent mastery, daily answer tracking, search/pinning and existing backup integration. Preserve all existing user data. Offline cache v59.
